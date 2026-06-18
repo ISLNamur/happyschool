@@ -47,7 +47,7 @@ from rest_framework.filters import OrderingFilter
 from rest_framework import status
 
 from core.models import ClasseModel, StudentModel, ResponsibleModel, NotificationLogModel
-from core.utilities import get_menu, get_scholar_year, check_student_photo
+from core.utilities import get_menu, get_current_scholar_year, check_student_photo
 from core.people import get_classes, People
 from core.email import send_email, get_resp_emails
 from core.serializers import StudentSerializer
@@ -287,12 +287,12 @@ class ExcludeStudentAPI(APIView):
         exclusion.save()
 
         # Check if total count triggers a mail sending.
-        scholar_year = get_scholar_year()
+        scholar_year = get_current_scholar_year()
         core_settings = get_core_settings()
         student_exclusions = StudentAbsenceTeacherModel.objects.filter(
             student=student,
             status=StudentAbsenceTeacherModel.EXCLUDED,
-            date_absence__gte=f"{scholar_year}-{core_settings.month_scholar_year_start}-{core_settings.day_scholar_year_start}",
+            date_absence__gte=scholar_year.date_start,
         )
         student_exclusions_count = student_exclusions.count()
 
@@ -758,16 +758,12 @@ class NoJustificationCountAPI(APIView):
             return Response(status=status.HTTP_404_NOT_FOUND)
 
         core_settings = get_core_settings()
-        start = timezone.datetime(
-            year=get_scholar_year(),
-            month=core_settings.month_scholar_year_start,
-            day=core_settings.day_scholar_year_start,
-        )
+        scholar_year = get_current_scholar_year()
         count = StudentAbsenceEducModel.objects.filter(
             justificationmodel__isnull=True,
             student__matricule=student,
             status="A",
-            date_absence__gte=start,
+            date_absence__gte=scholar_year.date_start,
         ).count()
         return Response(data={"count": count, "student": int(student)})
 
@@ -783,16 +779,12 @@ class JustificationCountAPI(APIView):
             return Response(status=status.HTTP_404_NOT_FOUND)
 
         core_settings = get_core_settings()
-        start = timezone.datetime(
-            year=get_scholar_year(),
-            month=core_settings.month_scholar_year_start,
-            day=core_settings.day_scholar_year_start,
-        )
+        scholar_year = get_current_scholar_year()
         total_absences_with_just = StudentAbsenceEducModel.objects.filter(
             justificationmodel__isnull=False,
             student__matricule=student,
             status="A",
-            date_absence__gte=start,
+            date_absence__gte=scholar_year.date_start,
         )
 
         justified = (
@@ -1272,11 +1264,11 @@ class TopExclusionsAPI(APIView):
     def get(self, request, format=None):
         own_classes = request.GET.get("own_classes", False) == "true"
 
-        scholar_year = get_scholar_year()
+        scholar_year = get_current_scholar_year()
         core_settings = get_core_settings()
         student_exclusions = StudentAbsenceTeacherModel.objects.filter(
             status=StudentAbsenceTeacherModel.EXCLUDED,
-            date_absence__gte=f"{scholar_year}-{core_settings.month_scholar_year_start}-{core_settings.day_scholar_year_start}",
+            date_absence__gte=scholar_year.date_start,
         )
 
         if own_classes:

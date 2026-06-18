@@ -19,11 +19,11 @@
 
 from django import template
 
-from core.utilities import get_scholar_year
+from core.utilities import get_current_scholar_year
 
 register = template.Library()
 
 
 @register.simple_tag
 def current_scholar_year():
-    return str(get_scholar_year())
+    return get_current_scholar_year().label

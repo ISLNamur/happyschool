@@ -57,7 +57,7 @@ from core.views import (
     PageNumberSizePagination,
 )
 from core.utilities import get_menu
-from core.utilities import get_scholar_year, check_student_photo
+from core.utilities import get_current_scholar_year, check_student_photo
 from core.models import StudentModel, ResponsibleModel, NotificationLogModel
 from core.people import People, get_classes
 from core.email import send_email, get_resp_emails
@@ -140,8 +140,7 @@ class BaseDossierEleveView(LoginRequiredMixin, PermissionRequiredMixin, Template
         )
         context["menu"] = json.dumps(get_menu(self.request, "dossier_eleve"))
         context["filters"] = json.dumps(self.filters)
-        scholar_year = get_scholar_year()
-        context["current_year"] = json.dumps("%i-%i" % (scholar_year, scholar_year + 1))
+        context["current_year"] = json.dumps(get_current_scholar_year().label)
         context["can_set_sanction"] = json.dumps(
             self.request.user.has_perm("dossier_eleve.set_sanction")
         )
@@ -594,8 +593,7 @@ class StatisticAPI(APIView):
         cas_info = queryset.filter(sanction_decision=None, student=student)
 
         if not all_years:
-            current_scolar_year = get_scholar_year()
-            limit_date = timezone.make_aware(timezone.datetime(current_scolar_year, 8, 15))
+            limit_date = get_current_scholar_year().date_end
             cas_discip = cas_discip.filter(datetime_encodage__gte=limit_date)
             cas_info = cas_info.filter(datetime_encodage__gte=limit_date)
 

@@ -38,15 +38,15 @@ from rest_framework.response import Response
 
 from django_filters import rest_framework as filters
 
-from core.utilities import get_menu, get_scholar_year
+from core.utilities import get_current_scholar_year, get_menu
 from core.views import (
     BaseModelViewSet,
     get_app_settings,
-    get_core_settings,
     BaseUploadFileView,
     LargePageSizePagination,
     BaseFilters,
 )
+from scripts.local.retenues_stats import date_start
 
 from . import models
 from . import serializers
@@ -194,8 +194,7 @@ class BaseGoalFilters(filters.FilterSet):
         if not value:
             return queryset
 
-        core_settings = get_core_settings()
-        date_start = f"{get_scholar_year()}-{core_settings.month_scholar_year_start}-{core_settings.day_scholar_year_start}"
+        date_start = get_current_scholar_year().date_start
 
         return queryset.filter(date_start__gte=date_start)
 
@@ -504,10 +503,8 @@ class ReportPDFView(LoginRequiredMixin, PermissionRequiredMixin, WeasyTemplateVi
         context = super().get_context_data(**kwargs)
         filter_date_from = ""
         if "current_year" in kwargs and kwargs["current_year"]:
-            year = get_scholar_year()
-            month = get_core_settings().month_scholar_year_start
-            day = get_core_settings().day_scholar_year_start
-            filter_date_from = f"{year}-{month:02d}-{day:02d}"
+            scholar_year = get_current_scholar_year()
+            filter_date_from = scholar_year.date_end.isoformat()
 
         context["date_filter"] = filter_date_from
 

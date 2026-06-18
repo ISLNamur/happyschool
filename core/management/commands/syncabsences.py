@@ -25,7 +25,7 @@ from django.core.management.base import BaseCommand
 from django.core.exceptions import ObjectDoesNotExist, MultipleObjectsReturned
 from django.db.models import Q
 
-from core.utilities import get_scholar_year
+from core.utilities import get_current_scholar_year
 from core.models import TeachingModel, StudentModel
 from student_absence_teacher.models import (
     JustificationModel,
@@ -42,10 +42,12 @@ class Command(BaseCommand):
         from libreschoolfdb.absences import get_all_absences, get_all_justifications
 
         proecos = settings.SYNC_FDB_SERVER
-        current_year = get_scholar_year()
+        scholar_year = get_current_scholar_year()
 
         for proeco in proecos:
-            absences = get_all_absences(23, fdb_server=proeco["server"])
+            absences = get_all_absences(
+                scholar_year=scholar_year.date_start.year, fdb_server=proeco["server"]
+            )
 
             for matricule, absences_stud in absences.items():
                 try:
@@ -85,7 +87,9 @@ class Command(BaseCommand):
                     pk__in=absences_processed
                 ).delete()
 
-            justifications = get_all_justifications(23, fdb_server=proeco["server"])
+            justifications = get_all_justifications(
+                scholar_year=scholar_year.date_start.year, fdb_server=proeco["server"]
+            )
             for matricule, just in justifications.items():
                 try:
                     student = StudentModel.objects.get(matricule=matricule)

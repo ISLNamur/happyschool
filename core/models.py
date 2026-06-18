@@ -17,12 +17,16 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with HappySchool.  If not, see <http://www.gnu.org/licenses/>.
 
+from time import timezone
 import uuid
 
 from django.conf import settings
 from django.db import models
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVector
+from django.views.generic.dates import timezone_today
+
+from scripts.local.retenues_stats import date_start
 
 from .ldap import get_ldap_connection
 
@@ -88,6 +92,15 @@ class CoreSettingsModel(models.Model):
     )
 
 
+class ScholarYearModel(models.Model):
+    label = models.CharField(max_length=9, unique=True)
+    date_start = models.DateField()
+    date_end = models.DateField()
+
+    def __str__(self):
+        return f"{self.label}"
+
+
 class TeachingModel(models.Model):
     display_name = models.CharField(max_length=100)
     name = models.CharField(max_length=100, help_text="Nom simple pour la programmation.")
@@ -96,10 +109,30 @@ class TeachingModel(models.Model):
         return "%s (%s)" % (self.display_name, self.name)
 
 
-class ClasseModel(models.Model):
-    year = models.IntegerField()
-    letter = models.CharField(max_length=20)
+class ClasseGroupModel(models.Model):
+    label = models.CharField(max_length=120)
     teaching = models.ForeignKey(TeachingModel, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f"{self.label} – {self.teaching.display_name}"
+
+
+class ClasseModel(models.Model):
+    year = models.PositiveSmallIntegerField()
+    letter = models.CharField(max_length=20)
+    form = models.CharField(max_length=50, blank=True)
+    channel = models.CharField(max_length=50, blank=True)
+    orientation = models.CharField(max_length=200, blank=True)
+
+    classe_group = models.ForeignKey(ClasseGroupModel, on_delete=models.PROTECT, null=True)
+    teaching = models.ForeignKey(TeachingModel, on_delete=models.CASCADE)  # Deprecated
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                name="unique_classe", fields=["year", "letter", "classe_group", "teaching"]
+            )
+        ]
 
     def __str__(self):
         return str(self.year) + self.letter.upper() + " – " + str(self.teaching.display_name)
@@ -119,8 +152,17 @@ class CourseModel(models.Model):
 
 
 class GivenCourseModel(models.Model):
+    def _get_current_scholar_year():
+        from .utilities import get_current_scholar_year
+
+        return get_current_scholar_year().pk
+
     course = models.ForeignKey(CourseModel, on_delete=models.CASCADE)
     group = models.CharField(max_length=100, default="", blank=True)
+    scholar_year = models.ForeignKey(
+        ScholarYearModel, on_delete=models.RESTRICT, default=_get_current_scholar_year
+    )
+    hours_per_week = models.PositiveSmallIntegerField(default=0)
 
     def __str__(self):
         name = self.course.long_name if self.course.long_name else self.course.short_name
@@ -213,7 +255,9 @@ class StudentModel(models.Model):
     last_name = models.CharField(max_length=200)
     matricule = models.PositiveIntegerField(unique=True, primary_key=True)
     teaching = models.ForeignKey(TeachingModel, on_delete=models.CASCADE)
-    classe = models.ForeignKey(ClasseModel, on_delete=models.SET_NULL, null=True, blank=True)
+    classe = models.ForeignKey(
+        ClasseModel, on_delete=models.SET_NULL, null=True, blank=True
+    )  # Deprecated.
     courses = models.ManyToManyField(GivenCourseModel, default=None, blank=True)
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True
@@ -252,6 +296,54 @@ class StudentModel(models.Model):
     @property
     def display(self):
         return self.__str__()
+
+    @property
+    def current_classe(self) -> ClasseModel:
+        from core.utilities import get_current_scholar_year
+
+        return StudentLevelModel.objects.get(
+            student=self, scholar_year=get_current_scholar_year()
+        ).classe
+
+    @property
+    def current_courses(self) -> models.QuerySet[GivenCourseModel]:
+        from core.utilities import get_current_scholar_year
+
+        student_level = StudentLevelModel.objects.get(
+            student=self, scholar_year=get_current_scholar_year()
+        )
+
+        today = timezone_today()
+        student_level_courses = StudentLevelCourseModel.objects.filter(
+            student_level=student_level, date_start__lte=today, date_end__gte=today
+        )
+        return GivenCourseModel.objects.filter(studentlevelcoursemodel__in=student_level_courses)
+
+
+class StudentLevelModel(models.Model):
+    student = models.ForeignKey(StudentModel, on_delete=models.CASCADE)
+    classe = models.ForeignKey(ClasseModel, on_delete=models.PROTECT)
+    scholar_year = models.ForeignKey(ScholarYearModel, on_delete=models.PROTECT)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                name="unique_student_level", fields=["student", "classe", "scholar_year"]
+            )
+        ]
+
+    def __str__(self):
+        return (
+            f"{self.student.first_name} {self.student.last_name} {self.classe} {self.scholar_year}"
+        )
+
+
+class StudentLevelCourseModel(models.Model):
+    student_level = models.ForeignKey(StudentLevelModel, on_delete=models.CASCADE)
+    course = models.ForeignKey(GivenCourseModel, on_delete=models.CASCADE)
+
+    date_start = models.DateField()
+    date_end = models.DateField()
 
 
 class AdditionalStudentInfo(models.Model):

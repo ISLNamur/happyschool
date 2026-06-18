@@ -21,6 +21,7 @@ import csv
 import re
 from typing import Union, TextIO
 from datetime import date
+from django.views.generic.dates import timezone_today
 from unidecode import unidecode
 
 from django.core.exceptions import ObjectDoesNotExist, MultipleObjectsReturned
@@ -29,6 +30,9 @@ from django.conf import settings
 from django.contrib.auth.models import User, Group
 
 from core.models import (
+    ScholarYearModel,
+    StudentLevelCourseModel,
+    StudentLevelModel,
     StudentModel,
     TeachingModel,
     ClasseModel,
@@ -42,7 +46,7 @@ from core.models import (
     GENDER_MALE,
 )
 from core.ldap import get_ldap_connection, get_django_dict_from_ldap
-from core.utilities import get_scholar_year
+from core.utilities import get_current_scholar_year
 
 
 class ImportBase:
@@ -50,8 +54,9 @@ class ImportBase:
 
     sync_course = True
 
-    def __init__(self, teaching: TeachingModel) -> None:
+    def __init__(self, teaching: TeachingModel, scholar_year: ScholarYearModel = None) -> None:
         self.teaching = teaching
+        self.scholar_year = scholar_year if scholar_year else get_current_scholar_year()
 
     def _sync(self, iterable) -> None:
         pass
@@ -85,8 +90,8 @@ class ImportResponsible(ImportBase):
     username_attribute = "username"
     base_dn = None
 
-    def __init__(self, teaching: TeachingModel) -> None:
-        super().__init__(teaching)
+    def __init__(self, teaching: TeachingModel, scholar_year: ScholarYearModel = None) -> None:
+        super().__init__(teaching, scholar_year)
 
     def get_responsible(self, entry):
         matricule = int(self.get_value(entry, "matricule"))
@@ -308,8 +313,8 @@ class ImportResponsibleLDAP(ImportResponsible):
     search_login_directory = False
     has_inactivity = True
 
-    def __init__(self, teaching: TeachingModel) -> None:
-        super().__init__(teaching=teaching)
+    def __init__(self, teaching: TeachingModel, scholar_year: ScholarYearModel = None) -> None:
+        super().__init__(teaching=teaching, scholar_year=scholar_year)
         self.connection = get_ldap_connection()
         self.base_dn = settings.AUTH_LDAP_USER_SEARCH.base_dn
 
@@ -351,8 +356,9 @@ class ImportResponsibleCSV(ImportResponsible):
         column_index: dict = None,
         is_teacher: bool = False,
         is_educator: bool = False,
+        scholar_year: ScholarYearModel = None,
     ) -> None:
-        super().__init__(teaching=teaching)
+        super().__init__(teaching=teaching, scholar_year=scholar_year)
         self.is_teacher = is_teacher
         self.is_educator = is_educator
         self.column_map = column_map
@@ -428,8 +434,9 @@ class ImportResponsibleFDB(ImportResponsible):
         classe_format="%C",
         username_attribute=None,
         sync_course=True,
+        scholar_year: ScholarYearModel = None,
     ) -> None:
-        super().__init__(teaching)
+        super().__init__(teaching, scholar_year)
         self.server = fdb_server
         self.teaching_type = teaching_type
         self.search_login_directory = search_login_directory
@@ -442,10 +449,13 @@ class ImportResponsibleFDB(ImportResponsible):
     def sync(self) -> None:
         from libreschoolfdb.reader import get_teachers, get_educators
 
-        year = get_scholar_year()
+        scholar_year = get_current_scholar_year()
         self.print_log("Collecting teachers from ProEco database…")
         teachers = get_teachers(
-            year, self.server, self.teaching_type, classe_format=self.classe_format
+            scholar_year.date_start.year,
+            self.server,
+            self.teaching_type,
+            classe_format=self.classe_format,
         )
         self.is_teacher = True
         self.is_educator = False
@@ -571,12 +581,18 @@ class ImportStudent(ImportBase):
         "mobile",
         "email",
     ]
+    scholar_year = None
 
     ldap_connection = None
     base_dn = None
 
-    def __init__(self, teaching: TeachingModel, search_login_directory: bool = False) -> None:
-        super().__init__(teaching)
+    def __init__(
+        self,
+        teaching: TeachingModel,
+        scholar_year: ScholarYearModel = None,
+        search_login_directory: bool = False,
+    ) -> None:
+        super().__init__(teaching, scholar_year)
         self.search_login_directory = search_login_directory
 
     def format_value(self, value: Union[int, str], column: str) -> Union[int, str, date, None]:
@@ -665,38 +681,88 @@ class ImportStudent(ImportBase):
                 classe = ClasseModel(year=year, letter=classe_letter, teaching=self.teaching)
                 classe.save()
 
+            # Deprecated.
             student.classe = classe
             student.save()
+
+            # Check if StudentLevelModel already exists.
+            student_level, _ = StudentLevelModel.objects.get_or_create(
+                student=student, classe=classe, scholar_year=self.scholar_year
+            )
 
             # Check if student's courses already exists.
             if student.matricule not in student_synced:
                 student.courses.remove(*student.courses.filter(course__teaching=self.teaching))
-            courses = self.get_value(entry, "courses") if self.sync_course else None
-            if courses and type(courses) != list:
-                courses = [courses]
-            if courses:
-                for c in courses:
-                    try:
-                        course_model = CourseModel.objects.get(id=c["id"])
-                        course_model.short_name = c["short_name"]
-                        course_model.long_name = c["long_name"] if "long_name" in c else ""
-                        course_model.save()
-                    except ObjectDoesNotExist:
-                        course_model = CourseModel(
-                            id=c["id"],
-                            short_name=c["short_name"],
-                            long_name=c["long_name"] if "long_name" in c else "",
-                            teaching=self.teaching,
-                        )
-                        course_model.save()
-                    try:
-                        given_course = GivenCourseModel.objects.get(
-                            course=course_model, group=c["group"]
-                        )
-                    except ObjectDoesNotExist:
-                        given_course = GivenCourseModel(course=course_model, group=c["group"])
-                        given_course.save()
-                    student.courses.add(given_course)
+            if self.sync_course:
+                # Get list of existing courses.
+                now = timezone_today()
+                # If we import given courses before scholar year date start, set as scholar year date start.
+                date_start = (
+                    now if self.scholar_year.date_start < now else self.scholar_year.date_start
+                )
+
+                existing_courses = StudentLevelCourseModel.objects.filter(
+                    student_level=student_level, date_start__lte=now, date_end__gte=now
+                ).values_list("id", flat=True)
+                actual_courses = []
+
+                courses = self.get_value(entry, "courses")
+                if courses and type(courses) != list:
+                    courses = [courses]
+                if courses:
+                    for c in courses:
+                        try:
+                            course_model = CourseModel.objects.get(id=c["id"])
+                            course_model.short_name = c["short_name"]
+                            course_model.long_name = c["long_name"] if "long_name" in c else ""
+                            course_model.save()
+                        except ObjectDoesNotExist:
+                            course_model = CourseModel(
+                                id=c["id"],
+                                short_name=c["short_name"],
+                                long_name=c["long_name"] if "long_name" in c else "",
+                                teaching=self.teaching,
+                            )
+                            course_model.save()
+                        try:
+                            given_course = GivenCourseModel.objects.get(
+                                course=course_model,
+                                group=c["group"],
+                                scholar_year=self.scholar_year,
+                            )
+                        except ObjectDoesNotExist:
+                            given_course = GivenCourseModel(
+                                course=course_model,
+                                group=c["group"],
+                                scholar_year=self.scholar_year,
+                            )
+                            given_course.save()
+
+                        # Deprecated.
+                        student.courses.add(given_course)
+
+                        try:
+                            # Check if it already exists. If yes, do nothing.
+                            student_level_course = StudentLevelCourseModel.objects.get(
+                                student_level=student_level,
+                                course=given_course,
+                            )
+                        except ObjectDoesNotExist:
+                            student_level_course = StudentLevelCourseModel.objects.create(
+                                student_level=student_level,
+                                course=given_course,
+                                date_start=date_start,
+                                date_end=self.scholar_year.date_end,
+                            )
+                        actual_courses.append(student_level_course.pk)
+
+                    # Set an end date for former given courses in the present scholar year
+                    for e_c in existing_courses:
+                        if e_c not in actual_courses:
+                            s_l_c = StudentLevelCourseModel.objects.get(id=e_c)
+                            s_l_c.date_end = now
+                            s_l_c.save()
+
             student.save()
 
             student_synced.add(student.matricule)
@@ -1029,9 +1095,13 @@ class ImportStudent(ImportBase):
 
 class ImportStudentCSV(ImportStudent):
     def __init__(
-        self, teaching: TeachingModel, column_map: dict = None, column_index: dict = None
+        self,
+        teaching: TeachingModel,
+        scholar_year: ScholarYearModel = None,
+        column_map: dict = None,
+        column_index: dict = None,
     ) -> None:
-        super().__init__(teaching=teaching, search_login_directory=False)
+        super().__init__(teaching=teaching, scholar_year=scholar_year, search_login_directory=False)
         self.column_map = column_map
         if not column_index:
             self.column_to_index = {
@@ -1085,8 +1155,8 @@ class ImportStudentCSV(ImportStudent):
 
 
 class ImportStudentLDAP(ImportStudent):
-    def __init__(self, teaching: TeachingModel) -> None:
-        super().__init__(teaching=teaching, search_login_directory=False)
+    def __init__(self, teaching: TeachingModel, scholar_year: ScholarYearModel = None) -> None:
+        super().__init__(teaching=teaching, scholar_year=scholar_year, search_login_directory=False)
         self.connection = get_ldap_connection()
         self.base_dn = settings.AUTH_LDAP_USER_SEARCH.base_dn
 
@@ -1130,7 +1200,6 @@ class ImportStudentFDB(ImportStudent):
         "mother_first_name": "mother_firstname",
         "mother_mobile": "mother_gsm",
     }
-    scholar_year = None
     overwrites = {
         "students": {},
         "columns": {},
@@ -1144,13 +1213,13 @@ class ImportStudentFDB(ImportStudent):
         teaching_type,
         classe_format="%C",
         sync_course=True,
+        scholar_year: ScholarYearModel = None,
     ) -> None:
-        super().__init__(teaching, search_login_directory)
+        super().__init__(teaching, scholar_year, search_login_directory)
         self.server = fdb_server
         self.teaching_type = teaching_type
         self.classe_format = classe_format
         self.sync_course = sync_course
-        self.scholar_year = get_scholar_year()
 
         if "proeco" in settings.INSTALLED_APPS:
             from proeco.models import OverwriteDataModel
@@ -1176,7 +1245,7 @@ class ImportStudentFDB(ImportStudent):
 
         self.print_log("Collecting students informations from ProEco database.")
         students = get_students(
-            year=self.scholar_year,
+            year=self.scholar_year.date_start.year,
             fdb_server=self.server,
             teaching=self.teaching_type,
             absences_info=False,
@@ -1203,7 +1272,7 @@ class ImportStudentFDB(ImportStudent):
         elif column == "username" or column == "password":
             return None
         elif column == "scholar_year":
-            return self.scholar_year
+            return self.scholar_year.date_start.year
         elif column == "medical_information":
             medical_information = entry[1][self.column_map["medical_information"]]
             if "last_medical_visit" in entry[1]:
@@ -1277,8 +1346,14 @@ class SyncCourses(ImportBase):
 
 
 class EDTTextSyncCourses(SyncCourses):
-    def __init__(self, teaching: TeachingModel, path_to_group_file: str = None):
-        self.teaching = teaching
+    def __init__(
+        self,
+        teaching: TeachingModel,
+        scholar_year: ScholarYearModel = None,
+        path_to_group_file: str = None,
+    ):
+        super.__init__(teaching, scholar_year)
+
         with open(path_to_group_file, "r") as csvfile:
             self.student_group_relation = {int(r[0]): r[1] for r in list(csv.reader(csvfile))}
 

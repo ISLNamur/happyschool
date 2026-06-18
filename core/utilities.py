@@ -25,8 +25,9 @@ import datetime
 from django.utils import timezone
 from django.conf import settings
 from django.http import HttpRequest
+from django.db.models import ObjectDoesNotExist
 
-from core.models import MenuEntryModel
+from core.models import MenuEntryModel, ScholarYearModel
 
 EXCLUDED_APPS = [
     "daphne",
@@ -54,72 +55,46 @@ EXCLUDED_APPS = [
 ]
 
 
-def get_scholar_year() -> int:
-    """Get current scholar year. The scholar year starts from core settings."""
-
-    from core.views import get_core_settings as get_settings
-
+def get_current_scholar_year() -> ScholarYearModel:
+    """Get the current scholar year. If it does not exist, create it."""
     current_date = timezone.now()
-    year = current_date.year
-    month = current_date.month
-    day = current_date.day
+    try:
+        scholar_year = ScholarYearModel.objects.get(
+            date_start__lte=current_date, date_end__gte=current_date
+        )
+    except ObjectDoesNotExist:
+        # Set the first of August as the start of the scholar year.
+        change_date = datetime.date(current_date.year, 8, 1)
+        if current_date >= change_date:
+            year = current_date.year
+        else:
+            year = current_date.year - 1
 
-    core_settings = get_settings()
-    if month < core_settings.month_scholar_year_start:
-        return year - 1
-    elif (
-        month == core_settings.month_scholar_year_start
-        and day < core_settings.day_scholar_year_start
-    ):
-        return year - 1
+        scholar_year = ScholarYearModel(
+            label=f"{year}-{year + 1}",
+            date_start=datetime.date(current_date.year, 8, 1),
+            date_end=datetime.date(current_date.year + 1, 7, 31),
+        )
+        scholar_year.save()
 
-    return year
+    return scholar_year
 
 
 def get_current_scholar_year_interval() -> tuple:
     """Get the starting and ending date of the current scholar
     year."""
-    from core.views import get_core_settings as get_settings
+    scholar_year = get_current_scholar_year()
 
-    scholar_year = get_scholar_year()
-    core_settings = get_settings()
-
-    start_date = datetime.date(
-        scholar_year, core_settings.month_scholar_year_start, core_settings.day_scholar_year_start
-    )
-    return (start_date, start_date + datetime.timedelta(days=364))
+    return (scholar_year.date_start, scholar_year.date_end)
 
 
 def in_scholar_year(date) -> bool:
     """Determines whether a given date falls within the current
     scholar year."""
-    from core.views import get_core_settings as get_settings
 
-    current_year = get_scholar_year()
-    if date.year < current_year:
-        return False
+    scholar_year = get_current_scholar_year()
 
-    core_settings = get_settings()
-
-    if date.year == current_year:
-        if date.month > core_settings.month_scholar_year_start:
-            return True
-        if (
-            date.month == core_settings.month_scholar_year_start
-            and date.day >= core_settings.day_scholar_year_start
-        ):
-            return True
-
-    if date.year == current_year + 1:
-        if date.month < core_settings.month_scholar_year_start:
-            return True
-        if (
-            date.month == core_settings.month_scholar_year_start
-            and date.day < core_settings.day_scholar_year_start
-        ):
-            return True
-
-    return False
+    return date >= scholar_year.date_start and date <= scholar_year.date_end
 
 
 def get_menu(request: HttpRequest, active_app: str = "") -> dict:

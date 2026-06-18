@@ -21,7 +21,7 @@ from django.db import models
 from django.contrib.auth.models import User, Group
 
 from core.models import StudentModel, TeachingModel, ClasseModel, GivenCourseModel
-from core.utilities import extract_day_of_week, get_scholar_year
+from core.utilities import extract_day_of_week, get_current_scholar_year
 from core.views import get_core_settings
 
 
@@ -118,15 +118,12 @@ class StudentAbsenceTeacherModel(models.Model):
 
     @property
     def excluded_count(self):
-        core_settings = get_core_settings()
-        month_start = core_settings.month_scholar_year_start
-        day_start = core_settings.day_scholar_year_start
-        year_start = get_scholar_year()
+        scholar_year = get_current_scholar_year()
 
         return StudentAbsenceTeacherModel.objects.filter(
             student=self.student,
             status="excluded",
-            datetime_creation__gte=f"{year_start}-{month_start}-{day_start}",
+            datetime_creation__gte=scholar_year.date_start,
         ).count()
 
     class Meta:

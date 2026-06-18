@@ -48,7 +48,7 @@ from rest_framework.renderers import JSONRenderer
 from django_weasyprint import WeasyTemplateView
 from unidecode import unidecode
 
-from core.utilities import get_menu, check_student_photo, get_scholar_year
+from core.utilities import get_current_scholar_year, get_menu, check_student_photo
 from core.email import get_resp_emails
 from core.people import People, get_classes
 from core.models import (
@@ -716,13 +716,9 @@ class SummaryPDF(WeasyTemplateView, PermissionRequiredMixin):
         context["date_from"] = date_from
         context["date_to"] = date_to
 
-        core_settings = get_core_settings()
-        scholar_year_start = timezone.datetime(
-            year=get_scholar_year(),
-            month=core_settings.month_scholar_year_start,
-            day=core_settings.day_scholar_year_start,
-        )
-        scholar_year_end = scholar_year_start + timezone.timedelta(days=350)
+        scholar_year = get_current_scholar_year()
+        scholar_year_start = scholar_year.date_start
+        scholar_year_end = scholar_year.date_end
 
         try:
             student = StudentModel.objects.get(matricule=kwargs["id"])

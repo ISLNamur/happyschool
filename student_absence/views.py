@@ -46,10 +46,10 @@ from rest_framework.permissions import IsAuthenticated, DjangoModelPermissions
 from rest_framework.viewsets import ReadOnlyModelViewSet, ModelViewSet
 from rest_framework.filters import OrderingFilter
 
-from core.utilities import get_menu, get_scholar_year
+from core.utilities import get_current_scholar_year, get_menu
 from core.people import get_classes
 from core.models import ResponsibleModel, StudentModel
-from core.views import BaseFilters, PageNumberSizePagination, get_app_settings, get_core_settings
+from core.views import BaseFilters, PageNumberSizePagination, get_app_settings
 
 from .models import (
     StudentAbsenceModel,
@@ -265,10 +265,12 @@ class AbsenceCountAPI(APIView):
         teachings = ResponsibleModel.objects.get(user=self.request.user).teaching.all()
         classes = get_classes(list(map(lambda t: t.name, teachings)), True, self.request.user)
         students = StudentModel.objects.filter(classe__in=classes)
-        limit = self._get_scholar_year_limit()
+        scholar_year = get_current_scholar_year()
         absence_count = (
             StudentAbsenceModel.objects.filter(
-                student__in=students, date_absence__gte=limit[0], date_absence__lt=limit[1]
+                student__in=students,
+                date_absence__gte=scholar_year.date_start,
+                date_absence__lt=scholar_year.date_end,
             )
             .annotate(Count("student"))
             .order_by("-student__count")
@@ -290,22 +292,6 @@ class AbsenceCountAPI(APIView):
         # half_days = list(map(lambda s: {**s, 'student': StudentModel.objects.get(matricule=s['matricule']).fullname_classe},
         #                      half_days[:15]))
         return Response(half_days)
-
-    def _get_scholar_year_limit(self):
-        start_year = get_scholar_year()
-        end_year = start_year + 1
-        core_settings = get_core_settings()
-        start = timezone.datetime(
-            year=start_year,
-            month=core_settings.month_scholar_year_start,
-            day=core_settings.day_scholar_year_start,
-        )
-        end = timezone.datetime(
-            year=end_year,
-            month=core_settings.month_scholar_year_start,
-            day=core_settings.day_scholar_year_start,
-        )
-        return (start, end)
 
 
 class ClasseNoteViewSet(ModelViewSet):

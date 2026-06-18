@@ -28,7 +28,17 @@ from django.db.models import Q, QuerySet, Model
 from django.contrib.postgres.search import SearchQuery, SearchRank, SearchVector
 from django.db.utils import OperationalError, ProgrammingError
 
-from .models import ResponsibleModel, StudentModel, TeachingModel, ClasseModel, CoreSettingsModel
+from core.utilities import get_current_scholar_year
+
+from .models import (
+    ResponsibleModel,
+    ScholarYearModel,
+    StudentLevelModel,
+    StudentModel,
+    TeachingModel,
+    ClasseModel,
+    CoreSettingsModel,
+)
 
 # Person type:
 STUDENT = "student"
@@ -303,7 +313,7 @@ class People:
     @staticmethod
     def get_students_by_classe(classe: object, teaching: list = ("all",)) -> QuerySet:
         """
-        Get students that are in a classe.
+        Get students that are in a classe in the current scholar_year.
         :param classe: A string that describes the classe or a ClasseModel object.
         :param teaching:  A list of teaching that the students belong.
         :return: A QuerySet of students
@@ -311,15 +321,20 @@ class People:
         if not classe:
             return StudentModel.objects.none()
 
-        students = StudentModel.objects.all().order_by("last_name", "first_name")
+        scholar_year = get_current_scholar_year()
+        students = StudentLevelModel.objects.filter(scholar_year=scholar_year).order_by(
+            "student__last_name", "student__first_name"
+        )
+        # students = StudentModel.objects.all().order_by("last_name", "first_name")
         if "all" not in teaching:
             if type(teaching[0]) == TeachingModel:
-                students = students.filter(teaching__in=teaching)
+                students = students.filter(student__teaching__in=teaching)
             else:
-                students = students.filter(teaching__name__in=teaching)
+                students = students.filter(student__teaching__name__in=teaching)
 
         if type(classe) == ClasseModel:
-            return students.filter(classe=classe)
+            students = students.filter(classe=classe)
+            return StudentModel.objects.filter(studentlevelmodel__in=students)
 
         # classe is a string.
         if classe[0].isdigit():
@@ -330,9 +345,10 @@ class People:
             return StudentModel.objects.none()
 
         if len(classe) > 1:
-            return students.filter(classe__letter__istartswith=classe[1:])
+            students = students.filter(classe__letter__istartswith=classe[1:])
+            return StudentModel.objects.filter(studentlevelmodel__in=students)
 
-        return students
+        return StudentModel.objects.filter(studentlevelmodel__in=students)
 
 
 def get_classes(
@@ -473,20 +489,20 @@ def check_access_to_student(
     # Coordinators have by years access.
     if privileged_group == settings.COORDONATOR_GROUP:
         if user.groups.filter(name__istartswith=settings.COORD_GROUP).exists():
-            return student.classe.year in _get_years_by_group(user)
+            return student.current_classe.year in _get_years_by_group(user)
 
     # Educators have by years or by classes access.
     if privileged_group == settings.EDUCATOR_GROUP:
         if user.groups.filter(name__istartswith=settings.EDUC_GROUP).exists():
             if educ_by_years:
-                return student.classe.year in _get_years_by_group(user)
+                return student.current_classe.year in _get_years_by_group(user)
             else:
-                return responsible.classe.filter(id=student.classe.id).exists()
+                return responsible.classe.filter(id=student.current_classe.id).exists()
 
     # Teachers have by tenure or by classes access.
     if privileged_group == settings.TEACHER_GROUP:
         if tenure_class_only:
-            return responsible.tenure.filter(id=student.classe.id).exists()
+            return responsible.tenure.filter(id=student.current_classe.id).exists()
         else:
             teachers = get_teachers_from_student(student)
             return responsible in teachers
@@ -506,7 +522,9 @@ def get_teachers_from_student(stud: StudentModel) -> QuerySet:
     stud_teach_rel = get_core_settings().student_teacher_relationship
 
     if stud_teach_rel == CoreSettingsModel.BY_CLASSES:
-        return ResponsibleModel.objects.filter(Q(classe=stud.classe) | Q(tenure=stud.classe))
+        return ResponsibleModel.objects.filter(
+            Q(classe=stud.current_classe) | Q(tenure=stud.current_classe)
+        )
     elif stud_teach_rel == CoreSettingsModel.BY_COURSES:
         courses = stud.courses.values_list("id")
         return ResponsibleModel.objects.filter(courses__id__in=courses)

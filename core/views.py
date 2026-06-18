@@ -67,6 +67,9 @@ from core.models import (
     ParentSettingModel,
     ParentNotificationSettingsModel,
     ColumnToFieldImportModel,
+    ScholarYearModel,
+    ClasseGroupModel,
+    StudentLevelModel,
 )
 from core.people import get_classes
 from core.permissions import IsSecretaryPermission
@@ -88,8 +91,11 @@ from core.serializers import (
     GivenCourseSerializer,
     ParentSettingsNotificationSerializer,
     ColumnToFieldImportSerializer,
+    ScholarYearSerializer,
+    ClasseGroupSerializer,
+    StudentLevelSerializer,
 )
-from core.utilities import get_scholar_year, get_menu
+from core.utilities import get_current_scholar_year, get_menu
 
 
 def get_app_settings(SettingsModel):
@@ -456,7 +462,8 @@ class ScholarYearAPI(APIView):
     permission_classes = (IsAuthenticated,)
 
     def get(self, format=None):
-        current_year = get_scholar_year()
+        scholar_year = get_current_scholar_year()
+        current_year = scholar_year.date_start.year
         options = []
         for y in reversed(range(current_year - 10, current_year + 1)):
             options.append("%i-%i" % (y, y + 1))
@@ -650,9 +657,10 @@ class ScholarCalendarAPI(APIView):
     permission_classes = (IsAuthenticated,)
 
     def get(self, format=None):
-        start_year = get_scholar_year()
-        start_month = get_core_settings().month_scholar_year_start
-        start_day = get_core_settings().day_scholar_year_start
+        scholar_year = get_current_scholar_year()
+        start_year = scholar_year.date_start.year
+        start_month = scholar_year.date_start.month
+        start_day = scholar_year.date_start.day
         cal = calendar.Calendar()
         day_of_week = {
             0: "Lu",
@@ -821,3 +829,26 @@ class ColumnToFieldImportViewSet(ModelViewSet):
         IsAuthenticated,
         DjangoModelPermissions,
     )
+
+
+class ScholarYearViewSet(ModelViewSet):
+    queryset = ScholarYearModel.objects.all()
+    serializer_class = ScholarYearSerializer
+    filter_backends = [filters.DjangoFilterBackend]
+    permission_classes = [DjangoModelPermissions]
+    # filterset_fields = ["label"]
+
+
+class ClasseGroupViewSet(ModelViewSet):
+    queryset = ClasseGroupModel.objects.all()
+    serializer_class = ClasseGroupSerializer
+    permission_classes = [DjangoModelPermissions]
+    # filterset_fields = ['studyYear']
+
+
+class StudentLevelViewSet(ModelViewSet):
+    queryset = StudentLevelModel.objects.all()
+    serializer_class = StudentLevelSerializer
+    filter_backends = [filters.DjangoFilterBackend]
+    filterset_fields = ["scholar_year", "classe__classe"]
+    permission_classes = [DjangoModelPermissions]
