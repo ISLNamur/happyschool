@@ -187,7 +187,7 @@ export default {
                     this.$emit("update", resp.data);
                 });
         },
-        updateMissingCard: function (event) {
+        updateMissingCard: function () {
             axios.put(
                 `/lateness/api/lateness/${this.lateness.id}/`,
                 { missing_card: this.missingCard },
