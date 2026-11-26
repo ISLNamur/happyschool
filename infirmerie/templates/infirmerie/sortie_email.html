@@ -14,6 +14,7 @@
 	<p>L'équipe de l'infirmerie.</p>
 	</div>
 	<div>
+		<div align='justify'><p align='center'><img src='cid:{{ eleve.matricule }}.jpg' width='90' height='136'></p></div>
 	<div>
 		<h3>{{ eleve.first_name }} {{ eleve.last_name }}</h3>
 	</div>
@@ -100,10 +101,6 @@
 		<td>{% if eleve.additionalstudentinfo.mutual_number %}{{ eleve.additionalstudentinfo.mutual_number }}{% endif %}<br /> {% if eleve.additionalstudentinfo.medical_information %}{{ eleve.additionalstudentinfo.medical_information }}{% endif %}</td>
 		</tr>
 	</table>
-
-	<div>
-		<img src="cid:{{ eleve.matricule }}.jpg"></img>
-	</div>
 </div>
 
 {% endblock %}
