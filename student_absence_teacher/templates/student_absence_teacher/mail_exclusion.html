@@ -4,6 +4,7 @@
     {% autoescape off %}
     {{ mail_content }}
     {% endautoescape %}
+    <div align='justify'><p align='center'><img src='cid:{{ exclusions.0.student.matricule }}.jpg' width='90' height='136'></p></div>
     <p>Voici la liste des précédentes exclusions cette année scolaire :</p>
     <ul>
         {% for excl in exclusions %}

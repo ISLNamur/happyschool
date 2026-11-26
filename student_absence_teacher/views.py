@@ -35,6 +35,7 @@ from django.views.generic import TemplateView
 from django.contrib.auth.mixins import PermissionRequiredMixin, LoginRequiredMixin
 from django.http import HttpResponse
 from django.utils import timezone
+from django.templatetags.static import static
 
 from django_filters import rest_framework as filters
 
@@ -46,7 +47,7 @@ from rest_framework.filters import OrderingFilter
 from rest_framework import status
 
 from core.models import ClasseModel, StudentModel, ResponsibleModel, NotificationLogModel
-from core.utilities import get_menu, get_scholar_year
+from core.utilities import get_menu, get_scholar_year, check_student_photo
 from core.people import get_classes, People
 from core.email import send_email, get_resp_emails
 from core.serializers import StudentSerializer
@@ -299,14 +300,20 @@ class ExcludeStudentAPI(APIView):
             for trig in MailTriggerModel.objects.all():
                 if student_exclusions_count % trig.exclusion_count_trigger == 0:
                     responsibles = get_resp_emails(student)
+                    if check_student_photo(student, copy=False):
+                        image = static("/photos/" + str(student.matricule) + ".jpg")
+                    else:
+                        image = static("/photos/unknown.jpg")
                     send_email(
                         to=responsibles,
                         subject=f"[Sanction] Exclusions concernant {student.fullname_classe}",
                         email_template="student_absence_teacher/mail_exclusion.html",
                         context={
                             "exclusions": student_exclusions,
+                            "student": student,
                             "mail_content": trig.mail_content,
                         },
+                        images=[image]
                     )
 
         if "lateness" in settings.INSTALLED_APPS:
