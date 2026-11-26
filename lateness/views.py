@@ -33,6 +33,7 @@ from django.db.models import ObjectDoesNotExist, Count, Q
 from django.utils import timezone
 from django.conf import settings
 from django.template import Template, Context
+from django.templatetags.static import static
 
 from django_filters import rest_framework as filters
 
@@ -49,7 +50,7 @@ from core.models import (
     NotificationLogModel,
     ParentNotificationSettingsModel,
 )
-from core.utilities import get_menu
+from core.utilities import get_menu, check_student_photo
 from core.views import BaseModelViewSet, BaseFilters, BinaryFileRenderer, get_core_settings
 from core.email import get_resp_emails, send_email
 from core.people import get_classes
@@ -365,6 +366,10 @@ class LatenessViewSet(BaseModelViewSet):
                 "warning": sanction_next if not has_parent_notif else False,
                 "core_settings": get_core_settings(),
             }
+            if check_student_photo(lateness.student, copy=False):
+                image = static("/photos/" + str(lateness.student.matricule) + ".jpg")
+            else:
+                image = static("/photos/unknown.jpg")
             send_email(
                 responsibles,
                 "[Retard]%s  %s %s"
@@ -375,6 +380,7 @@ class LatenessViewSet(BaseModelViewSet):
                 ),
                 "lateness/lateness_email.html",
                 context=context,
+                images=[image]
             )
 
         # Student absence teacher.

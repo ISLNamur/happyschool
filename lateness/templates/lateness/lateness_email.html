@@ -21,6 +21,7 @@
                 {% if lateness.has_sanction and not lateness.sanction_id %}
                 <p><strong>Avec ce nombre de retards, une sanction devrait être demandée.</strong></p>
                 {% endif %}
+                <div align='justify'><p align='center'><img src='cid:{{ lateness.student.matricule }}.jpg' width='90' height='136'></p></div>
                 <p>Bonne journée,</p>
                 <p>L'équipe éducative.</p>
             </div>
