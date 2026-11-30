@@ -164,7 +164,7 @@
                                             id="responsible-1"
                                             :internal-search="false"
                                             :options="responsibleOptions"
-                                            @search-change="getPeople"
+                                            @search-change="getPeople($event, 'responsible')"
                                             placeholder="Choisir un ou plusieurs parrains/marraines"
                                             select-label=""
                                             selected-label="Sélectionné"
@@ -799,7 +799,6 @@ export default {
             });
         },
         getPeople: function (searchQuery, person) {
-            person = person.split("-")[0];
             this.searchId += 1;
             let currentSearch = this.searchId;
 
