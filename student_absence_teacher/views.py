@@ -310,10 +310,9 @@ class ExcludeStudentAPI(APIView):
                         email_template="student_absence_teacher/mail_exclusion.html",
                         context={
                             "exclusions": student_exclusions,
-                            "student": student,
                             "mail_content": trig.mail_content,
                         },
-                        images=[image]
+                        images=[image],
                     )
 
         if "lateness" in settings.INSTALLED_APPS:

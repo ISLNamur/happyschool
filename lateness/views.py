@@ -380,7 +380,7 @@ class LatenessViewSet(BaseModelViewSet):
                 ),
                 "lateness/lateness_email.html",
                 context=context,
-                images=[image]
+                images=[image],
             )
 
         # Student absence teacher.
