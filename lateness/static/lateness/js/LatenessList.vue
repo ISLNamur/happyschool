@@ -335,6 +335,7 @@ export default {
             printer: null,
             availablePrinters: [],
             store: latenessStore(),
+            webSocket: null,
         };
     },
     methods: {
@@ -439,6 +440,11 @@ export default {
                         title: "Sanction !",
                     });
                     this.addingStudent = false;
+
+                    // Send message through WebSocket about new lateness.
+                    this.webSocket.send(JSON.stringify({
+                        datetime: response.data.datetime_creation,
+                    }));
                     // Reload entries.
                     this.search = null;
                     this.loadEntries();
@@ -488,6 +494,19 @@ export default {
                 this.showFilters = true;
             }
         },
+        initWebSocket: function () {
+            // Open a websocket.
+            const protocol = window.location.protocol === "http:" ? "ws" : "wss";
+            this.webSocket = new WebSocket(`${protocol}://${window.location.host}/ws/lateness/update_lateness/`);
+
+            // Update entries if new latenesses.
+            this.webSocket.onmessage = (event) => {
+                const datetime_last_update = JSON.parse(event.data)["last_lateness"];
+                if (this.latenesses[0].datetime_creation < datetime_last_update) {
+                    this.loadEntries();
+                }
+            };
+        },
     },
     mounted: function () {
         this.countDate = this.store.settings.date_count_start;
@@ -506,6 +525,8 @@ export default {
                 };
             });
         this.printer = this.availablePrinters ? this.availablePrinters[0].value : null;
+
+        this.initWebSocket();
     },
     components: {
         "multiselect": Multiselect,
