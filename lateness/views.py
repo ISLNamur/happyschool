@@ -180,7 +180,11 @@ class LatenessViewSet(BaseModelViewSet):
             try:
                 period = PeriodModel.objects.get(start__lt=time, end__gte=time)
             except ObjectDoesNotExist:
-                return
+                next_period = PeriodModel.objects.filter(start__gte=time).order_by("start")
+                if next_period.exists():
+                    period = next_period.first()
+                else:
+                    return
 
             try:
                 return StudentAbsenceTeacherModel.objects.get(
