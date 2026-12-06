@@ -33,7 +33,7 @@ from django.conf import settings
 from rest_framework import status
 from rest_framework.filters import OrderingFilter
 from rest_framework.viewsets import ReadOnlyModelViewSet, ModelViewSet
-from rest_framework.permissions import DjangoModelPermissions
+from rest_framework.permissions import DjangoModelPermissions, IsAuthenticated
 from rest_framework.response import Response
 
 from django_filters import rest_framework as filters
@@ -287,24 +287,28 @@ class ClassCouncilPIAViewSet(ModelViewSet):
 class DisorderViewSet(ReadOnlyModelViewSet):
     queryset = models.DisorderModel.objects.all()
     serializer_class = serializers.DisorderSerializer
+    permission_classes = (IsAuthenticated,)
     pagination_class = LargePageSizePagination
 
 
 class DisorderResponseViewSet(ReadOnlyModelViewSet):
     queryset = models.DisorderResponseModel.objects.all()
     serializer_class = serializers.DisorderResponseSerializer
+    permission_classes = (IsAuthenticated,)
     pagination_class = LargePageSizePagination
 
 
 class SelectedDisorderResponseViewSet(ModelViewSet):
     queryset = models.SelectedDisorderResponseModel.objects.all()
     serializer_class = serializers.SelectedDisorderResponseSerializer
+    permission_classes = (IsAuthenticated,)
     pagination_class = LargePageSizePagination
 
 
 class SelectedDisorderResponseNewViewSet(ModelViewSet):
     queryset = models.SelectedDisorderResponseNewModel.objects.all()
     serializer_class = serializers.SelectedDisorderResponseNewSerializer
+    permission_classes = (IsAuthenticated,)
     pagination_class = LargePageSizePagination
 
     filter_backends = [
@@ -316,6 +320,7 @@ class SelectedDisorderResponseNewViewSet(ModelViewSet):
 class DisorderCareViewSet(ModelViewSet):
     queryset = models.DisorderCareModel.objects.all()
     serializer_class = serializers.DisorderCareSerializer
+    permission_classes = (IsAuthenticated,)
     filter_backends = [
         filters.DjangoFilterBackend,
         OrderingFilter,
@@ -328,6 +333,7 @@ class DisorderCareViewSet(ModelViewSet):
 class OtherAdjustmentsViewSet(ModelViewSet):
     queryset = models.OtherAdjustmentsModel.objects.all()
     serializer_class = serializers.OtherAdjustmentsSerializer
+    permission_classes = (IsAuthenticated,)
     filter_backends = [
         filters.DjangoFilterBackend,
         OrderingFilter,
@@ -342,12 +348,14 @@ class ScheduleAdjustmentViewSet(ReadOnlyModelViewSet):
 
     queryset = models.ScheduleAdjustmentModel.objects.all()
     serializer_class = serializers.ScheduleAdjustmentSerializer
+    permission_classes = (IsAuthenticated,)
     pagination_class = LargePageSizePagination
 
 
 class ScheduleAdjustmentPlanViewSet(ModelViewSet):
     queryset = models.ScheduleAdjustmentPlanModel.objects.all()
     serializer_class = serializers.ScheduleAdjustmentPlanSerializer
+    permission_classes = (IsAuthenticated,)
     filter_backends = [
         filters.DjangoFilterBackend,
         OrderingFilter,
@@ -360,6 +368,7 @@ class ScheduleAdjustmentPlanViewSet(ModelViewSet):
 class ActivitySupportViewSet(ModelViewSet):
     queryset = models.ActivitySupportModel.objects.all()
     serializer_class = serializers.ActivitySupportSerializer
+    permission_classes = (IsAuthenticated,)
     filter_backends = [
         filters.DjangoFilterBackend,
         OrderingFilter,
@@ -372,6 +381,7 @@ class ActivitySupportViewSet(ModelViewSet):
 class CourseReinforcementViewSet(ModelViewSet):
     queryset = models.CourseReinforcementModel.objects.all()
     serializer_class = serializers.CourseReinforcementSerializer
+    permission_classes = (IsAuthenticated,)
     filter_backends = [
         filters.DjangoFilterBackend,
         OrderingFilter,
@@ -384,24 +394,28 @@ class CourseReinforcementViewSet(ModelViewSet):
 class CrossGoalItemViewSet(ReadOnlyModelViewSet):
     queryset = models.CrossGoalItemModel.objects.all()
     serializer_class = serializers.CrossGoalItemSerializer
+    permission_classes = (IsAuthenticated,)
     pagination_class = LargePageSizePagination
 
 
 class AssessmentViewSet(ReadOnlyModelViewSet):
     queryset = models.AssessmentModel.objects.all()
     serializer_class = serializers.AssessmentSerializer
+    permission_classes = (IsAuthenticated,)
     pagination_class = LargePageSizePagination
 
 
 class BranchViewSet(ReadOnlyModelViewSet):
     queryset = models.BranchModel.objects.all()
     serializer_class = serializers.BranchSerializer
+    permission_classes = (IsAuthenticated,)
     pagination_class = LargePageSizePagination
 
 
 class BranchGoalItemViewSet(ReadOnlyModelViewSet):
     queryset = models.BranchGoalItemModel.objects.all()
     serializer_class = serializers.BranchGoalItemSerializer
+    permission_classes = (IsAuthenticated,)
     pagination_class = LargePageSizePagination
 
 
@@ -483,6 +497,7 @@ class StudentStateViewSet(ModelViewSet):
 class ResourceDifficultyViewSet(ReadOnlyModelViewSet):
     queryset = models.ResourceDifficultyModel.objects.all()
     serializer_class = serializers.ResourceDifficultySerializer
+    permission_classes = (IsAuthenticated,)
     pagination_class = LargePageSizePagination
 
 
