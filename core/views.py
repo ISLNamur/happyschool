@@ -117,6 +117,7 @@ class BaseFilters(filters.FilterSet):
 
     unique = filters.CharFilter("unique_by", method="unique_by")
     scholar_year = filters.CharFilter(method="scholar_year_by")
+    classe_id = filters.NumberFilter(method="classe_id_by")
     activate_own_classes = filters.BooleanFilter(method="activate_own_classes_by")
 
     class Meta:
@@ -149,16 +150,19 @@ class BaseFilters(filters.FilterSet):
             return queryset
 
     def scholar_year_by(self, queryset, field_name, value):
-        start_year = int(value[:4])
-        core_settings = get_core_settings()
-        start = timezone.datetime(
-            year=start_year,
-            month=core_settings.month_scholar_year_start,
-            day=core_settings.day_scholar_year_start,
-        )
-        end = start + timezone.timedelta(days=355)
+        if not value:
+            return queryset.none()
+
+        try:
+            scholar_year = ScholarYearModel.objects.get(id=value)
+        except ObjectDoesNotExist:
+            return queryset.none()
+
         return queryset.filter(
-            **{self.datetime_field + "__gte": start, self.datetime_field + "__lte": end}
+            **{
+                self.datetime_field + "__gte": scholar_year.date_start,
+                self.datetime_field + "__lte": scholar_year.date_end,
+            }
         )
 
     def classe_by(self, queryset, field_name, value):
@@ -170,13 +174,28 @@ class BaseFilters(filters.FilterSet):
         classe = value.split(",") if "," in value else [value]
         query_filter = Q()
         for c in classe:
-            current_filter = Q(**{self.student_field + "__classe__year": c[0]})
+            current_filter = Q(**{self.student_field + "__studentlevelmodel__classe__year": c[0]})
             if len(c) > 1:
                 current_filter = current_filter & Q(
-                    **{self.student_field + "__classe__letter__istartswith": c[1:]}
+                    **{
+                        self.student_field
+                        + "__studentlevelmodel__classe__letter__istartswith": c[1:]
+                    }
                 )
             query_filter = query_filter | current_filter
         return queryset.filter(query_filter)
+
+    def classe_id_by(self, queryset, field_name, value):
+        if not value:
+            return queryset
+
+        resp = ResponsibleModel.objects.get(user=self.request.user)
+        return queryset.filter(
+            **{
+                f"{self.student_field}__studentlevelmodel__scholar_year": resp.last_scholar_year_access,
+                f"{self.student_field}__studentlevelmodel__classe__id": value,
+            }
+        )
 
     def people_name_by(self, queryset, name, value):
         tokens = value.split(" ")
@@ -237,7 +256,12 @@ class BaseFilters(filters.FilterSet):
             educ_by_years="both",
         ).order_by("year", "letter")
 
-        return queryset.filter(**{f"{self.student_field}__classe__id__in": [c.id for c in classes]})
+        return queryset.filter(
+            **{
+                f"{self.student_field}__studentlevelmodel__classe__id__in": [c.id for c in classes],
+                f"{self.student_field}__studentlevelmodel__scholar_year": resp.last_scholar_year_access,
+            }
+        )
 
 
 class PageNumberSizePagination(PageNumberPagination):
@@ -292,6 +316,7 @@ class BaseModelViewSet(ModelViewSet):
     pagination_class = PageNumberSizePagination
     user_field = None
     username_field = "user"
+    student_field: str = "student"
 
     def get_queryset(self):
         if self.request.user.groups.intersection(self.get_group_all_access()).exists():
@@ -309,22 +334,50 @@ class BaseModelViewSet(ModelViewSet):
                         self.request.user,
                         tenure_class_only=self.is_only_tenure(),
                     ).values_list("id")
+
                     try:
-                        queryset = self.queryset.filter(student__classe__id__in=classes)
+                        # Select allowed scholar_year.
+                        queryset = self.queryset.filter(
+                            student__studentlevelmodel__scholar_year__label__lte=responsible.last_scholar_year_access.label,
+                        )
+                        # Filter student that have a classe in the responsible last scholar year.
+                        queryset = queryset.filter(
+                            student__studentlevelmodel__classe__id__in=classes,
+                            student__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                        ).distinct()
+
                     except FieldError:
-                        queryset = self.queryset.filter(matricule__classe__id__in=classes)
+                        # Select allowed scholar_year.
+                        queryset = self.queryset.filter(
+                            matricule__studentlevelmodel__scholar_year__label__lte=responsible.last_scholar_year_access.label,
+                        )
+                        # Filter student that have a classe in the responsible last scholar year.
+                        queryset = queryset.filter(
+                            matricule__studentlevelmodel__classe__id__in=classes,
+                            matricule__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                        ).distinct()
                         warnings.warn(
                             "Use *student* as field name instead of matricule", DeprecationWarning
                         )
                 elif stud_teach_rel == CoreSettingsModel.BY_COURSES:
                     try:
+                        # Select allowed scholar_year.
                         queryset = self.queryset.filter(
-                            student__courses__in=responsible.courses.all()
+                            student__studentlevelmodel__scholar_year__label__lte=responsible.last_scholar_year_access.label,
                         )
+                        queryset = queryset.filter(
+                            student__studentlevelmodel__studentlevelcoursemodel__course__in=responsible.courses.all(),
+                            student__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                        ).distinct()
                     except FieldError:
+                        # Select allowed scholar_year.
                         queryset = self.queryset.filter(
-                            matricule__courses__in=responsible.courses.all()
+                            matricule__studentlevelmodel__scholar_year__label__lte=responsible.last_scholar_year_access.label,
                         )
+                        queryset = queryset.filter(
+                            matricule__studentlevelmodel__studentlevelcoursemodel__course__in=responsible.courses.all(),
+                            matricule__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                        ).distinct()
                         warnings.warn(
                             "Use *student* as field name instead of matricule", DeprecationWarning
                         )
@@ -336,12 +389,41 @@ class BaseModelViewSet(ModelViewSet):
                         self.request.user,
                         tenure_class_only=self.is_only_tenure(),
                     ).values_list("id")
-                    queryset = self.queryset.filter(
-                        Q(matricule__classe__id__in=classes)
-                        | Q(matricule__courses__in=responsible.courses.all())
-                    )
+
+                    try:
+                        queryset = self.queryset.filter(
+                            student__studentlevelmodel__scholar_year__label__lte=responsible.last_scholar_year_access.label,
+                        )
+                        queryset = queryset.filter(
+                            Q(
+                                student__studentlevelmodel__classe__id__in=classes,
+                                student__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                            )
+                            | Q(
+                                student__studentlevelmodel__studentlevelcoursemodel__course__in=responsible.courses.all(),
+                                student__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                            )
+                        ).distinct()
+                    except FieldError:
+                        queryset = self.queryset.filter(
+                            matricule__studentlevelmodel__scholar_year__label__lte=responsible.last_scholar_year_access.label,
+                        )
+                        queryset = queryset.filter(
+                            Q(
+                                matricule__studentlevelmodel__classe__id__in=classes,
+                                matricule__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                            )
+                            | Q(
+                                matricule__studentlevelmodel__studentlevelcoursemodel__course__in=responsible.courses.all(),
+                                matricule__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                            )
+                        ).distinct()
+                        warnings.warn(
+                            "Use *student* as field name instead of matricule", DeprecationWarning
+                        )
             except ObjectDoesNotExist:
                 return self.queryset.none()
+
             return queryset
 
     def perform_create(self, serializer):
@@ -364,6 +446,30 @@ class BaseModelViewSet(ModelViewSet):
 
     def is_only_tenure(self):
         return True
+
+    def filter_queryset(self, queryset):
+        queryset = super().filter_queryset(queryset)
+        ordering_by = self.request.query_params.get("ordering", None)
+        if ordering_by and "classes" in ordering_by:
+            try:
+                resp = ResponsibleModel.objects.get(user=self.request.user)
+            except ObjectDoesNotExist:
+                return queryset
+
+            # Remove abstract "classes" ordering.
+            ordering_by: list[str] = ordering_by.split(",")
+            classes_index: int = ordering_by.index("classes")
+            ordering_by[classes_index] = f"{self.student_field}__studentlevelmodel__classe__year"
+            ordering_by.insert(
+                classes_index + 1, f"{self.student_field}__studentlevelmodel__classe__letter"
+            )
+
+            scholar_year = resp.last_scholar_year_access
+            return queryset.filter(
+                **{f"{self.student_field}__studentlevelmodel__scholar_year": scholar_year}
+            ).order_by(*ordering_by)
+
+        return queryset
 
 
 class MembersView(LoginRequiredMixin, PermissionRequiredMixin, TemplateView):
@@ -458,16 +564,29 @@ class MembersAPI(ModelViewSet):
             return ResponsibleModel.objects.filter(is_teacher=False, is_educator=False)
 
 
-class ScholarYearAPI(APIView):
-    permission_classes = (IsAuthenticated,)
+class ScholarYearFilter(filters.FilterSet):
+    class Meta:
+        model = ScholarYearModel
+        fields = {"label": ["icontains"]}
 
-    def get(self, format=None):
-        scholar_year = get_current_scholar_year()
-        current_year = scholar_year.date_start.year
-        options = []
-        for y in reversed(range(current_year - 10, current_year + 1)):
-            options.append("%i-%i" % (y, y + 1))
-        return Response(options)
+
+class ScholarYearViewSet(ModelViewSet):
+    queryset = ScholarYearModel.objects.all()
+    serializer_class = ScholarYearSerializer
+    filter_backends = [filters.DjangoFilterBackend]
+    permission_classes = [DjangoModelPermissions]
+
+    filterset_class = ScholarYearFilter
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        try:
+            resp = ResponsibleModel.objects.get(user=self.request.user)
+        except ObjectDoesNotExist:
+            return queryset.none()
+
+        queryset.filter(label__lte=resp.last_scholar_year_access.label).order_by("-label")
+        return queryset
 
 
 class TeachingViewSet(ModelViewSet):
@@ -629,16 +748,17 @@ class BirthdayAPI(APIView):
         birthday = []
         today = timezone.now()
         if people == "student":
+            scholar_year = get_current_scholar_year()
             students = StudentModel.objects.filter(
                 additionalstudentinfo__birth_date__month=today.month,
                 additionalstudentinfo__birth_date__day=today.day,
-                classe__isnull=False,
+                studentlevelmodel__scholar_year=scholar_year,
             ).order_by("teaching")
             students = students.values_list(
                 "last_name",
                 "first_name",
-                "classe__year",
-                "classe__letter",
+                "studentlevelmodel__classe__year",
+                "studentlevelmodel__classe__letter",
                 "teaching__display_name",
             )
             birthday += [
@@ -829,14 +949,6 @@ class ColumnToFieldImportViewSet(ModelViewSet):
         IsAuthenticated,
         DjangoModelPermissions,
     )
-
-
-class ScholarYearViewSet(ModelViewSet):
-    queryset = ScholarYearModel.objects.all()
-    serializer_class = ScholarYearSerializer
-    filter_backends = [filters.DjangoFilterBackend]
-    permission_classes = [DjangoModelPermissions]
-    # filterset_fields = ["label"]
 
 
 class ClasseGroupViewSet(ModelViewSet):

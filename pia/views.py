@@ -46,7 +46,6 @@ from core.views import (
     LargePageSizePagination,
     BaseFilters,
 )
-from scripts.local.retenues_stats import date_start
 
 from . import models
 from . import serializers
@@ -150,8 +149,6 @@ class PIAViewSet(BaseModelViewSet):
     queryset = models.PIAModel.objects.all()
     serializer_class = serializers.PIASerializer
     ordering_fields = (
-        "student__classe__year",
-        "student__classe__letter",
         "student__last_name",
         "datetime_updated",
     )

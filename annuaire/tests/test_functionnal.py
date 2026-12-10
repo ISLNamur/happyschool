@@ -18,6 +18,7 @@
 # along with HappySchool.  If not, see <http://www.gnu.org/licenses/>.
 
 import time
+import datetime
 
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from selenium.webdriver.firefox.webdriver import WebDriver
@@ -25,6 +26,8 @@ from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
+
+from core.models import ScholarYearModel
 
 
 class SeleniumTestBase(StaticLiveServerTestCase):
@@ -37,6 +40,12 @@ class SeleniumTestBase(StaticLiveServerTestCase):
         options.add_argument("--headless")
         cls.selenium = WebDriver(options=options)
         cls.selenium.implicitly_wait(10)
+
+        # Ensure we are working in the correct scholar year.
+        scholar_year = ScholarYearModel.objects.get(pk=1)
+        scholar_year.date_start = datetime.datetime.now().date()
+        scholar_year.date_end = datetime.datetime.now().date()
+        scholar_year.save()
 
     @classmethod
     def tearDownClass(cls):

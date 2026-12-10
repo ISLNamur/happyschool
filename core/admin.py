@@ -51,22 +51,26 @@ class StudentCoreAdmin(admin.ModelAdmin):
         "matricule",
         "last_name",
         "first_name",
-        "classe",
+        "studentlevelmodel__classe",
     )
     search_fields = ["last_name", "first_name", "matricule"]
-    list_filter = ["classe"]
+    list_filter = ["studentlevelmodel__classe"]
     list_select_related = True
-    ordering = ["classe__year", "classe__letter", "last_name", "first_name"]
-    raw_id_fields = ["courses"]
+    ordering = [
+        "studentlevelmodel__classe__year",
+        "studentlevelmodel__classe__letter",
+        "last_name",
+        "first_name",
+    ]
 
 
 class AdditionalStudentInfoCoreAdmin(admin.ModelAdmin):
     list_display = ["student", "resp_email", "mother_email", "father_email"]
     search_fields = ["student__last_name", "student__first_name", "student__matricule"]
-    list_filter = ["student__classe"]
+    list_filter = ["student__studentlevelmodel__classe"]
     ordering = [
-        "student__classe__year",
-        "student__classe__letter",
+        "student__studentlevelmodel__classe__year",
+        "student__studentlevelmodel__classe__letter",
         "student__last_name",
         "student__first_name",
     ]
@@ -131,6 +135,15 @@ class CourseScheduleAdmin(admin.ModelAdmin):
     filter_horizontal = ["given_course"]
 
 
+class StudentLevelAdmin(admin.ModelAdmin):
+    list_display = ["student__matricule", "student__last_name", "student__first_name", "classe"]
+    search_fields = ["student__last_name", "student__first_name"]
+
+
+class StudentLevelCourseAdmin(admin.ModelAdmin):
+    list_display = ["student_level", "course", "date_start", "date_end"]
+
+
 admin.site.register(StudentModel, StudentCoreAdmin)
 admin.site.register(TeachingModel)
 admin.site.register(ResponsibleModel, ResponsibleCoreAdmin)
@@ -152,6 +165,6 @@ admin.site.register(ContactModel)
 admin.site.register(ParentSettingModel)
 admin.site.register(ParentNotificationSettingsModel)
 admin.site.register(ScholarYearModel)
-admin.site.register(StudentLevelModel)
-admin.site.register(StudentLevelCourseModel)
+admin.site.register(StudentLevelModel, StudentLevelAdmin)
+admin.site.register(StudentLevelCourseModel, StudentLevelCourseAdmin)
 admin.site.register(ClasseGroupModel)

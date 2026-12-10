@@ -249,16 +249,12 @@ class People:
         students = self._get_people_by_name_by_model(
             StudentModel, name=name, teaching=teaching, active=active
         )[0]
-        if type(classes) == QuerySet:
-            if active:
-                students = students.filter(classe__id__in=classes.values_list("id"))
-            else:
-                # Inactive students have no class.
-                students = students.filter(
-                    Q(classe__id__in=classes.values_list("id")) | Q(classe__isnull=True)
-                )
 
-        return students
+        if isinstance(classes, QuerySet):
+            if active:
+                students = students.filter(studentlevelmodel__classe__in=classes)
+
+        return students.distinct()
 
     def get_teachers_by_name(
         self, name: str, teaching: list = ("all",), active: bool = True
@@ -311,44 +307,36 @@ class People:
         )[0]
 
     @staticmethod
-    def get_students_by_classe(classe: object, teaching: list = ("all",)) -> QuerySet:
+    def get_students_by_classe(classes: object, teaching: list = ("all",)) -> QuerySet:
         """
         Get students that are in a classe in the current scholar_year.
-        :param classe: A string that describes the classe or a ClasseModel object.
+        :param classes: A ClasseModel object.
         :param teaching:  A list of teaching that the students belong.
         :return: A QuerySet of students
         """
-        if not classe:
+        if not classes:
             return StudentModel.objects.none()
+
+        if isinstance(classes, ClasseModel):
+            classes = [classes]
+
+        if not hasattr(classes, "__iter__"):
+            raise TypeError(
+                f"classe should be a list or a query of ClasseModel not {type(classes)}"
+            )
+
+        if not isinstance(classes[0], ClasseModel):
+            raise TypeError(
+                f"objects within classes should be a ClasseModel not a {type(classes[0])}"
+            )
 
         scholar_year = get_current_scholar_year()
-        students = StudentLevelModel.objects.filter(scholar_year=scholar_year).order_by(
-            "student__last_name", "student__first_name"
+        students = StudentLevelModel.objects.filter(scholar_year=scholar_year)
+
+        students = students.filter(classe__in=classes)
+        return StudentModel.objects.filter(studentlevelmodel__in=students).order_by(
+            "last_name", "first_name"
         )
-        # students = StudentModel.objects.all().order_by("last_name", "first_name")
-        if "all" not in teaching:
-            if type(teaching[0]) == TeachingModel:
-                students = students.filter(student__teaching__in=teaching)
-            else:
-                students = students.filter(student__teaching__name__in=teaching)
-
-        if type(classe) == ClasseModel:
-            students = students.filter(classe=classe)
-            return StudentModel.objects.filter(studentlevelmodel__in=students)
-
-        # classe is a string.
-        if classe[0].isdigit():
-            students = students.filter(classe__year=int(classe[0])).order_by(
-                "last_name", "first_name"
-            )
-        else:
-            return StudentModel.objects.none()
-
-        if len(classe) > 1:
-            students = students.filter(classe__letter__istartswith=classe[1:])
-            return StudentModel.objects.filter(studentlevelmodel__in=students)
-
-        return StudentModel.objects.filter(studentlevelmodel__in=students)
 
 
 def get_classes(
@@ -553,15 +541,18 @@ def get_students_from_teacher(resp: ResponsibleModel) -> QuerySet:
 
     if stud_teach_rel == CoreSettingsModel.BY_CLASSES:
         classes = resp.classe.values_list("id").union(resp.tenure.values_list("id"))
-        return StudentModel.objects.filter(Q(classe__id__in=classes))
+        return StudentModel.objects.filter(studentlevelmodel__classe__in=classes)
     elif stud_teach_rel == CoreSettingsModel.BY_COURSES:
         courses = resp.courses.values_list("id")
-        return StudentModel.objects.filter(courses__id__in=courses)
+        return StudentModel.objects.filter(
+            studentlevelmodel__studentlevelcoursemodel__course__id__in=courses
+        )
     elif stud_teach_rel == CoreSettingsModel.BY_CLASSES_COURSES:
         classes = resp.classe.values_list("id").union(resp.tenure.values_list("id"))
         courses = resp.courses.values_list("id")
         return StudentModel.objects.filter(
-            Q(classe__id__in=classes) | Q(courses__id__in=courses)
+            Q(studentlevelmodel__classe__in=classes)
+            | Q(studentlevelmodel__studentlevelcoursemodel__course__id__in=courses)
         ).distinct()
 
     return StudentModel.objects.none()

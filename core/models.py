@@ -19,16 +19,21 @@
 
 from time import timezone
 import uuid
+import datetime
+import logging
 
 from django.conf import settings
 from django.db import models
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVector
 from django.views.generic.dates import timezone_today
+from django.core.exceptions import ObjectDoesNotExist
 
-from scripts.local.retenues_stats import date_start
 
 from .ldap import get_ldap_connection
+
+logger: logging.Logger = logging.getLogger(__name__)
+
 
 GENDER_MALE = "M"
 GENDER_FEMALE = "F"
@@ -40,6 +45,41 @@ GENDER_CHOICES = [
     (GENDER_OTHER, "Other"),
     (GENDER_UNKNOWN, "Unknown"),
 ]
+
+
+def default_scholar_year_start() -> datetime.date:
+    now = datetime.datetime.now()
+    if now.month > 8:
+        return datetime.date(now.year, 9, 1)
+
+    return datetime.date(now.year - 1, 9, 1)
+
+
+def default_scholar_year_end() -> datetime.date:
+    return default_scholar_year_start() + datetime.timedelta(days=364)
+
+
+def default_scholar_year_label() -> str:
+    start_year = default_scholar_year_start().year
+    return f"{start_year}-{start_year + 1}"
+
+
+class ScholarYearModel(models.Model):
+    label = models.CharField(max_length=9, unique=True, default=default_scholar_year_label)
+    date_start = models.DateField(default=default_scholar_year_start)
+    date_end = models.DateField(default=default_scholar_year_end)
+
+    def __str__(self):
+        return f"{self.label}"
+
+
+def get_last_scholar_year() -> int:
+    last_scholar_year = ScholarYearModel.objects.order_by("-date_start")
+    if last_scholar_year.exists():
+        return last_scholar_year.first().pk
+
+    scholar_year = ScholarYearModel.objects.create()
+    return scholar_year.pk
 
 
 class CoreSettingsModel(models.Model):
@@ -61,6 +101,9 @@ class CoreSettingsModel(models.Model):
     school_phone = models.CharField(max_length=50, default="", blank=True)
     school_fax = models.CharField(max_length=50, default="", blank=True)
     school_it_support_email = models.EmailField(max_length=254, default="", blank=True)
+    default_scholar_year = models.ForeignKey(
+        ScholarYearModel, default=get_last_scholar_year, on_delete=models.PROTECT
+    )
     day_scholar_year_start = models.PositiveSmallIntegerField(default=20)
     month_scholar_year_start = models.PositiveSmallIntegerField(default=8)
     student_teacher_relationship = models.CharField(
@@ -90,15 +133,6 @@ class CoreSettingsModel(models.Model):
         null=True,
         default=None,
     )
-
-
-class ScholarYearModel(models.Model):
-    label = models.CharField(max_length=9, unique=True)
-    date_start = models.DateField()
-    date_end = models.DateField()
-
-    def __str__(self):
-        return f"{self.label}"
 
 
 class TeachingModel(models.Model):
@@ -170,7 +204,12 @@ class GivenCourseModel(models.Model):
 
     @property
     def classes(self):
-        return ", ".join({s.classe.compact_str for s in self.studentmodel_set.distinct("classe")})
+        return ", ".join(
+            {
+                s.student_level.classe.compact_str
+                for s in self.studentlevelcoursemodel_set.distinct("student_level__classe")
+            }
+        )
 
     @property
     def has_multiple_classes(self):
@@ -255,10 +294,6 @@ class StudentModel(models.Model):
     last_name = models.CharField(max_length=200)
     matricule = models.PositiveIntegerField(unique=True, primary_key=True)
     teaching = models.ForeignKey(TeachingModel, on_delete=models.CASCADE)
-    classe = models.ForeignKey(
-        ClasseModel, on_delete=models.SET_NULL, null=True, blank=True
-    )  # Deprecated.
-    courses = models.ManyToManyField(GivenCourseModel, default=None, blank=True)
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True
     )
@@ -276,10 +311,11 @@ class StudentModel(models.Model):
 
     def __str__(self):
         """Return the full name with the last name first."""
-        if self.inactive_from:
+        current_classe = self.current_classe
+        if self.inactive_from or not current_classe:
             return "%s %s (%s)" % (self.last_name, self.first_name, "ancien")
         else:
-            return "%s %s %s" % (self.last_name, self.first_name, str(self.classe))
+            return "%s %s %s" % (self.last_name, self.first_name, str(current_classe))
 
     @property
     def fullname(self):
@@ -290,7 +326,7 @@ class StudentModel(models.Model):
         return "%s %s %s" % (
             self.last_name,
             self.first_name,
-            self.classe.compact_str if self.classe else "Ancien",
+            self.current_classe.compact_str if self.current_classe else "Ancien",
         )
 
     @property
@@ -298,20 +334,39 @@ class StudentModel(models.Model):
         return self.__str__()
 
     @property
-    def current_classe(self) -> ClasseModel:
+    def current_student_level(self):
+        """Get the current student level model at the present time."""
         from core.utilities import get_current_scholar_year
 
-        return StudentLevelModel.objects.get(
-            student=self, scholar_year=get_current_scholar_year()
-        ).classe
+        try:
+            now = datetime.datetime.now().date()
+            return StudentLevelModel.objects.get(
+                student=self,
+                scholar_year=get_current_scholar_year(),
+                date_start__lte=now,
+                date_end__gte=now,
+            )
+        except ObjectDoesNotExist:
+            return None
 
     @property
-    def current_courses(self) -> models.QuerySet[GivenCourseModel]:
-        from core.utilities import get_current_scholar_year
+    def current_classe(self) -> ClasseModel:
+        student_level = self.current_student_level
+        if not student_level:
+            return None
 
-        student_level = StudentLevelModel.objects.get(
-            student=self, scholar_year=get_current_scholar_year()
-        )
+        return student_level.classe
+
+    @property
+    def classe(self) -> ClasseModel:
+        return self.current_classe
+
+    @property
+    def courses(self) -> models.QuerySet[GivenCourseModel]:
+        student_level = self.current_student_level
+
+        if not student_level:
+            return GivenCourseModel.objects.none()
 
         today = timezone_today()
         student_level_courses = StudentLevelCourseModel.objects.filter(
@@ -319,11 +374,38 @@ class StudentModel(models.Model):
         )
         return GivenCourseModel.objects.filter(studentlevelcoursemodel__in=student_level_courses)
 
+    @property
+    def current_courses(self) -> models.QuerySet[GivenCourseModel]:
+        return self.courses()
+
+    @property
+    def last_scholar_year(self) -> ScholarYearModel:
+        student_levels = StudentLevelModel.objects.filter(student=self).order_by(
+            "-scholar_year__label"
+        )
+        if student_levels.exists():
+            return student_levels.first().scholar_year
+
+        return ScholarYearModel.objects.none()
+
+    @property
+    def previous_classe(self) -> ClasseModel:
+        student_levels = StudentLevelModel.objects.filter(student=self).order_by(
+            "-scholar_year__label"
+        )
+        if student_levels.count() >= 2:
+            return student_levels[1].classe
+
+        return ClasseModel.objects.none()
+
 
 class StudentLevelModel(models.Model):
     student = models.ForeignKey(StudentModel, on_delete=models.CASCADE)
     classe = models.ForeignKey(ClasseModel, on_delete=models.PROTECT)
     scholar_year = models.ForeignKey(ScholarYearModel, on_delete=models.PROTECT)
+
+    date_start = models.DateField()
+    date_end = models.DateField()
 
     class Meta:
         constraints = [
@@ -342,8 +424,8 @@ class StudentLevelCourseModel(models.Model):
     student_level = models.ForeignKey(StudentLevelModel, on_delete=models.CASCADE)
     course = models.ForeignKey(GivenCourseModel, on_delete=models.CASCADE)
 
-    date_start = models.DateField()
-    date_end = models.DateField()
+    date_start = models.DateField(default=default_scholar_year_start)
+    date_end = models.DateField(default=default_scholar_year_end)
 
 
 class AdditionalStudentInfo(models.Model):
@@ -417,6 +499,13 @@ class StudentRelativeModel(models.Model):
         return f"{self.last_name} {self.first_name} ({self.relationship}) {str(list(self.students.all()))}"
 
 
+def get_default_scholar_year() -> int:
+    if CoreSettingsModel.objects.all().exists():
+        return CoreSettingsModel.objects.all().first().default_scholar_year.pk
+
+    return ScholarYearModel.objects.get_or_create()[0].pk
+
+
 class ResponsibleModel(models.Model):
     first_name = models.CharField(max_length=200)
     last_name = models.CharField(max_length=200)
@@ -425,11 +514,16 @@ class ResponsibleModel(models.Model):
     email = models.EmailField(blank=True, null=True)
     email_school = models.EmailField(blank=True, null=True)
     phone = models.CharField(max_length=200, blank=True)
+
+    last_scholar_year_access = models.ForeignKey(
+        ScholarYearModel, on_delete=models.CASCADE, default=get_default_scholar_year
+    )
     classe = models.ManyToManyField(ClasseModel, default=None, blank=True)
     courses = models.ManyToManyField(GivenCourseModel, default=None, blank=True)
     tenure = models.ManyToManyField(
         ClasseModel, blank=True, default=None, related_name="tenure_classe"
     )
+
     is_teacher = models.BooleanField(default=False)
     is_educator = models.BooleanField(default=False)
     is_secretary = models.BooleanField(default=False)
@@ -463,7 +557,10 @@ class ResponsibleModel(models.Model):
     @property
     def password(self) -> str:
         if settings.USE_LDAP_INFO:
-            password = self._get_ldap_properties()[settings.AUTH_LDAP_USER_ATTR_MAP["password"]]
+            ldap_data = self._get_ldap_properties()
+            if not ldap_data:
+                return ""
+            password = ldap_data[settings.AUTH_LDAP_USER_ATTR_MAP["password"]]
             if type(password) == list:
                 password = password[0]
             return password
@@ -482,7 +579,8 @@ class ResponsibleModel(models.Model):
             if len(connection.response) > 0:
                 return connection.response[0]["attributes"]
 
-            raise Exception("Teacher not found in the LDAP directory.")
+            logger.warning(f"Teacher ({self.user.username}) not found in the LDAP directory.")
+            return None
         else:
             return None
 

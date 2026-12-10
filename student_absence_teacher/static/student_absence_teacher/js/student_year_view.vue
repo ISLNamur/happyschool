@@ -119,12 +119,12 @@ export default {
             }
 
             const currentYear = getCurrentScholarYear();
-            const from = `${currentYear}-08-02`;
-            const to = `${currentYear + 1}-08-01`;
+            const from = currentYear.date_start;
+            const to = currentYear.date_end;
             Promise.all([
                 axios.get("/core/api/scholar_calendar/"),
                 axios.get(`/student_absence_teacher/api/absence_educ/?student__matricule=${this.studentId}&date_absence__gte=${from}&date_absence__lt=${to}&page_size=1000&ordering=period__start`),
-                axios.get(`/student_absence_teacher/api/justification/?student__matricule=${this.studentId}&scholar_year=${currentYear}-${currentYear + 1}&page_size=1000`),
+                axios.get(`/student_absence_teacher/api/justification/?student__matricule=${this.studentId}&scholar_year=${currentYear.id}&page_size=1000`),
             ])
                 .then((resps) => {
                     const firstDate = resps[0].data[0][0];

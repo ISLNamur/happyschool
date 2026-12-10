@@ -466,7 +466,11 @@ class TopLatenessAPI(APIView):
                 tenure_class_only=True,
                 educ_by_years="both",
             ).values_list("id")
-            latenesses = latenesses.filter(student__classe__id__in=classes)
+            resp = ResponsibleModel.objects.get(user=self.request.user)
+            latenesses = latenesses.filter(
+                student__studentlevelmodel__classe__id__in=classes,
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            )
         top_list = (
             latenesses.values("student")
             .annotate(count_lateness=Count("student"))

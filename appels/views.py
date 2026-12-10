@@ -125,7 +125,6 @@ class AppelFilter(BaseFilters):
         fields_to_filter = (
             "name",
             "matricule_id",
-            "matricule__classe",
             "object",
             "motive",
             "object__display",

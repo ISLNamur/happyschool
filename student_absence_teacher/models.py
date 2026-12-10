@@ -21,8 +21,7 @@ from django.db import models
 from django.contrib.auth.models import User, Group
 
 from core.models import StudentModel, TeachingModel, ClasseModel, GivenCourseModel
-from core.utilities import extract_day_of_week, get_current_scholar_year
-from core.views import get_core_settings
+from core.utilities import get_current_scholar_year
 
 
 class StudentAbsenceTeacherSettingsModel(models.Model):

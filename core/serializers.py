@@ -135,8 +135,27 @@ class ResponsibleRemoteSerializer(serializers.ModelSerializer):
         )
 
 
+class ClasseSerializer(serializers.ModelSerializer):
+    id = serializers.IntegerField(label="ID", read_only=False)
+
+    # Enable showing/hiding teaching
+    def __init__(self, *args, **kwargs):
+        show_teaching = kwargs.pop("show_teaching", True)
+        if not show_teaching:
+            self.source_type = "compact_str"
+        else:
+            self.source_type = "__str__"
+        super().__init__(*args, **kwargs)
+        self.fields["display"] = serializers.CharField(source=self.source_type, read_only=True)
+
+    class Meta:
+        model = ClasseModel
+        fields = "__all__"
+
+
 class StudentSerializer(serializers.ModelSerializer):
     courses = GivenCourseSerializer(read_only=True, many=True)
+    classe = ClasseSerializer(read_only=True)
     group = serializers.CharField(source="additionalstudentinfo.group")
 
     class Meta:
@@ -148,8 +167,8 @@ class StudentSerializer(serializers.ModelSerializer):
             "display",
             "classe",
             "teaching",
-            "user",
             "courses",
+            "user",
             "group",
             "uuid",
         )
@@ -162,6 +181,12 @@ class StudentSerializer(serializers.ModelSerializer):
 
         if no_course:
             self.fields.pop("courses")
+
+
+class StudentLevelSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = StudentLevelModel
+        fields = "__all__"
 
 
 class StudentWriteSerializer(serializers.ModelSerializer):
@@ -246,33 +271,9 @@ class StudentMedicalInfoSerializer(serializers.ModelSerializer):
         )
 
 
-class ClasseSerializer(serializers.ModelSerializer):
-    id = serializers.IntegerField(label="ID", read_only=False)
-
-    # Enable showing/hiding teaching
-    def __init__(self, *args, **kwargs):
-        show_teaching = kwargs.pop("show_teaching", True)
-        if not show_teaching:
-            self.source_type = "compact_str"
-        else:
-            self.source_type = "__str__"
-        super().__init__(*args, **kwargs)
-        self.fields["display"] = serializers.CharField(source=self.source_type, read_only=True)
-
-    class Meta:
-        model = ClasseModel
-        fields = "__all__"
-
-
 class ClasseGroupSerializer(serializers.ModelSerializer):
     class Meta:
         model = ClasseGroupModel
-        fields = "__all__"
-
-
-class StudentLevelSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = StudentLevelModel
         fields = "__all__"
 
 

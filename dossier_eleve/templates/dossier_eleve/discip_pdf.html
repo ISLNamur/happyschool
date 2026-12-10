@@ -78,10 +78,10 @@
 <body>
     <h1>JOURNALIER ET DOSSIER DISCIPLINAIRE DE L'ÉLÈVE</h1>
     <p id="subtitle">
-        Année scolaire : <strong>{{ student.additionalstudentinfo.scholar_year }}-{{ student.additionalstudentinfo.scholar_year|add:"1" }}</strong>  
+        Année scolaire : <strong>{{ student.last_scholar_year.label }}</strong>  
         Classe : <strong>{{ student.classe.compact_str|upper }}</strong>  
-        Classe précédente : <strong>{% if student.additionalstudentinfo.previous_classe %}
-        {{ student.additionalstudentinfo.previous_classe|upper }}
+        Classe précédente : <strong>{% if student.previous_classe %}
+        {{ student.previous_classe.compact_str }}
         {% else %}—{% endif %}
         {% if student.orientation %}Orientation : {{ student.additionalstudentinfo.orientation }}{% endif %}</strong>  
         Titulaire : <strong>{{ tenure }}</strong>

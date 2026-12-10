@@ -681,18 +681,31 @@ class ImportStudent(ImportBase):
                 classe = ClasseModel(year=year, letter=classe_letter, teaching=self.teaching)
                 classe.save()
 
-            # Deprecated.
-            student.classe = classe
             student.save()
-
             # Check if StudentLevelModel already exists.
-            student_level, _ = StudentLevelModel.objects.get_or_create(
-                student=student, classe=classe, scholar_year=self.scholar_year
-            )
+            student_level = student.current_student_level
+            if not student_level:
+                now = timezone.now().date()
+                start = now if now > self.scholar_year.date_start else self.scholar_year.date_start
+
+                # Check if a student level already exist for this year but has been already endend.
+                try:
+                    student_level = StudentLevelModel.objects.get(
+                        student=student, scholar_year=self.scholar_year
+                    )
+                    student_level.classe = classe
+                    student_level.date_end = self.scholar_year.date_end
+                    student_level.save()
+                except ObjectDoesNotExist:
+                    student_level = StudentLevelModel.objects.create(
+                        student=student,
+                        classe=classe,
+                        scholar_year=self.scholar_year,
+                        date_start=start,
+                        date_end=self.scholar_year.date_end,
+                    )
 
             # Check if student's courses already exists.
-            if student.matricule not in student_synced:
-                student.courses.remove(*student.courses.filter(course__teaching=self.teaching))
             if self.sync_course:
                 # Get list of existing courses.
                 now = timezone_today()
@@ -737,9 +750,6 @@ class ImportStudent(ImportBase):
                                 scholar_year=self.scholar_year,
                             )
                             given_course.save()
-
-                        # Deprecated.
-                        student.courses.add(given_course)
 
                         try:
                             # Check if it already exists. If yes, do nothing.
@@ -1086,8 +1096,20 @@ class ImportStudent(ImportBase):
         for s in all_students:
             if s.matricule not in student_synced:
                 s.inactive_from = timezone.make_aware(timezone.datetime.now())
-                s.classe = None
-                s.courses.clear()
+
+                # Set end date to student level and student level course models.
+                current_student_level = s.current_student_level
+                if current_student_level:
+                    the_end = timezone.now().date()
+                    current_student_level.date_end = the_end
+                    current_student_level.save()
+
+                    for s_l_c in StudentLevelCourseModel.objects.filter(
+                        student_level=current_student_level
+                    ):
+                        s_l_c.date_end = the_end
+                        s_l_c.save()
+
                 s.save()
 
         self.print_log("Import done.")

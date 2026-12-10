@@ -245,7 +245,7 @@ export default {
         },
         /** Load or reload PIA entries. */
         loadEntries: function () {
-            const ordering = "ordering=student__classe__year,student__classe__letter,student__last_name";
+            const ordering = "ordering=classes,student__last_name";
             const advanced = this.filterAdvanced === null ? "" : `&advanced=${this.filterAdvanced}`;
             axios.get("/pia/api/pia/?" + ordering + "&page=" + this.currentPage + advanced)
                 .then((resp) => {

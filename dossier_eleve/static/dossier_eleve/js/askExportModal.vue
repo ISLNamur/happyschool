@@ -225,7 +225,7 @@ export default {
             let orderingFields = [];
             const isSanctionTab = this.store.settings.enable_disciplinary_council ? this.tabIndex == 1 : true;
             if (this.sortBySanction && isSanctionTab) orderingFields.push("sanction_decision__sanction_decision");
-            if (this.sortByClasse && isSanctionTab) orderingFields.push("student__classe__year,student__classe__letter");
+            if (this.sortByClasse && isSanctionTab) orderingFields.push("classes");
             orderingFields.push("student__last_name");
             path += `&ordering=${orderingFields.toString()}`;
             path += "&page_size=500";

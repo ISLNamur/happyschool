@@ -360,13 +360,10 @@ class StudentClasseAPI(APIView):
     def get(self, request, format=None):
         classe_id = request.GET.get("classe", None)
         gender = request.GET.get("gender", None)
-        print(gender)
         if not classe_id or not classe_id.isdigit:
             return Response([])
 
-        students = StudentModel.objects.filter(classe__id=classe_id).order_by(
-            "last_name", "first_name"
-        )
+        students = People().get_students_by_classe(ClasseModel.objects.get(id=classe_id))
         if gender:
             students = students.filter(additionalstudentinfo__gender=gender)
 
@@ -380,8 +377,10 @@ class StudentGivenCourseAPI(APIView):
     def get(self, request, given_course_id, format=None):
         try:
             given_course = GivenCourseModel.objects.get(id=given_course_id)
+            scholar_year = get_current_scholar_year()
             students = StudentModel.objects.filter(
-                courses=given_course, classe__isnull=False
+                studentlevelmodel__studentlevelcoursemodel__course=given_course,
+                studentlevelmodel__scholar_year=scholar_year,
             ).order_by("last_name", "first_name")
             serializer = StudentSerializer(students, many=True)
             return Response(serializer.data)
@@ -416,6 +415,20 @@ class StudentInfoViewSet(ReadOnlyModelViewSet):
     serializer_class = StudentSerializer
     permission_classes = (IsAuthenticated,)
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+
+        annuaire_settings = get_settings()
+        if not annuaire_settings.can_see_inactives.all().intersection(
+            self.request.user.groups.all()
+        ):
+            resp = ResponsibleModel.objects.get(user=self.request.user)
+            queryset = queryset.filter(
+                studentlevelmodel__scholar_year=resp.last_scholar_year_access
+            )
+
+        return queryset
+
     def get_serializer(self, *args, **kwargs):
         serializer_class = self.get_serializer_class()
         kwargs["context"] = self.get_serializer_context()
@@ -449,6 +462,20 @@ class StudentGeneralInfoViewSet(ReadOnlyModelViewSet):
     serializer_class = StudentGeneralInfoSerializer
     permission_classes = (IsAuthenticated,)
 
+    def get_queryset(self):
+        queryset = super().get_queryset()
+
+        annuaire_settings = get_settings()
+        if not annuaire_settings.can_see_inactives.all().intersection(
+            self.request.user.groups.all()
+        ):
+            resp = ResponsibleModel.objects.get(user=self.request.user)
+            queryset = queryset.filter(
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access
+            )
+
+        return queryset
+
 
 class StudentSensitiveInfoViewSet(ReadOnlyModelViewSet):
     queryset = AdditionalStudentInfo.objects.all()
@@ -473,7 +500,17 @@ class StudentContactInfoViewSet(ReadOnlyModelViewSet):
         if not self.request.user.groups.intersection(allowed_groups).exists():
             return AdditionalStudentInfo.objects.none()
 
-        return super().get_queryset()
+        queryset = super().get_queryset()
+        annuaire_settings = get_settings()
+        if not annuaire_settings.can_see_inactives.all().intersection(
+            self.request.user.groups.all()
+        ):
+            resp = ResponsibleModel.objects.get(user=self.request.user)
+            queryset = queryset.filter(
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access
+            )
+
+        return queryset
 
 
 class StudentMedicalInfoViewSet(ReadOnlyModelViewSet):
@@ -515,13 +552,13 @@ class ClasseListExcelView(LoginRequiredMixin, View):
                 # Class not found
                 return render(request, "dossier_eleve/no_student.html")
 
-            students = StudentModel.objects.filter(classe=classe).order_by(
-                "last_name", "first_name"
-            )
+            students = People().get_students_by_classe(classe).order_by("last_name", "first_name")
             file_name = "classes_%s_%s%s.xlsx" % (classe.teaching.name, classe.year, classe.letter)
         elif course_id:
             given_course = GivenCourseModel.objects.get(id=course_id)
-            students = StudentModel.objects.filter(courses=given_course)
+            students = StudentModel.objects.filter(
+                studentlevelmodel__studentlevelcoursemodel__course=given_course
+            )
             file_name = f"cours_{given_course.course.short_name.replace(' ', '-')}.xlsx"
 
         output = BytesIO()
@@ -539,7 +576,7 @@ class ClasseListExcelView(LoginRequiredMixin, View):
         worksheet.write_row(0, 0, headers)
         row_number += 1
         for s in students:
-            row = [s.last_name, s.first_name, s.classe.compact_str]
+            row = [s.last_name, s.first_name, s.current_classe.compact_str]
             if not s.additionalstudentinfo:
                 worksheet.write(row_number, 0, row)
             else:
@@ -581,9 +618,9 @@ class ClasseListPDF(WeasyTemplateView, LoginRequiredMixin):
             context["classe"] = None
             return context
 
-        context["students"] = StudentModel.objects.filter(classe=classe).order_by(
-            "last_name", "first_name"
-        )
+        context["students"] = StudentModel.objects.filter(
+            studentlevelmodel__classe=classe
+        ).order_by("last_name", "first_name")
         context["students_numb"] = len(context["students"])
         context["tenures"] = ResponsibleModel.objects.filter(tenure=classe)
 
@@ -602,7 +639,7 @@ class ClassePhotosView(LoginRequiredMixin, WeasyTemplateView):
         if classe_id:
             try:
                 classe = ClasseModel.objects.get(id=classe_id)
-                students = StudentModel.objects.filter(classe=classe)
+                students = People().get_students_by_classe(classe)
                 title = classe.compact_str
                 tenures = ResponsibleModel.objects.filter(tenure=classe)
 

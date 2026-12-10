@@ -240,7 +240,6 @@ export default {
                 });
         },
         updateEducatorAbsence: function (payload) {
-            console.log("coucou");
             const data = payload[0];
             const periodIndex = payload[1];
             this.student.absence_educators[periodIndex] = data;
@@ -251,7 +250,7 @@ export default {
                 axios.get("/student_absence_teacher/api/period_teacher/"),
                 axios.get("/student_absence_teacher/api/period_educ/"),
                 // eslint-disable-next-line no-undef
-                axios.get(`/student_absence_teacher/api/justification/?student__matricule=${this.studentId}&ordering=date_just_start&scholar_year=${current_scholar_year}-${current_scholar_year + 1}&page_size=500`),
+                axios.get(`/student_absence_teacher/api/justification/?student__matricule=${this.studentId}&ordering=date_just_start&scholar_year=${current_scholar_year.id}&page_size=500`),
                 axios.get("/student_absence_teacher/api/just_motive/"),
             ];
             if (this.date !== "null") {

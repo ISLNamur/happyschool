@@ -271,6 +271,11 @@
                     </BCard>
                 </BCol>
             </BRow>
+            <BRow v-else>
+                <BCol>
+                    Aucune personne trouvée…
+                </BCol>
+            </BRow>
         </BOverlay>
     </div>
 </template>
@@ -369,9 +374,12 @@ export default {
                     axios.get(`/annuaire/api/student/${this.matricule}/`)
                         .then((response) => {
                             this.person = response.data;
-                            this.person.courses = this.person.courses.sort((a, b) => a.course.name >= b.course.name);
+                            this.person.courses = this.person.courses ? this.person.courses.sort((a, b) => a.course.name >= b.course.name) : [];
                             this.person.teaching = [this.person.teaching];
                             this.person.classe = this.person.classe ? [this.person.classe] : [];
+                            this.loading = false;
+                        })
+                        .catch(() => {
                             this.loading = false;
                         });
 

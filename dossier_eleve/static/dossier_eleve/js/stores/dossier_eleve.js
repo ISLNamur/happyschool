@@ -28,8 +28,8 @@ export const dossierEleveStore = defineStore("dossierEleveStore", {
         settings: settings,
         filters: [{
             filterType: "scholar_year",
-            tag: currentYear,
-            value: currentYear,
+            tag: current_scholar_year.label,
+            value: current_scholar_year.id,
         }],
         canAddCas: canAddCas,
         canSetSanction: canSetSanction,

@@ -129,7 +129,6 @@ class StudentAbsenceTeacherView(LoginRequiredMixin, PermissionRequiredMixin, Tem
 
 class StudentAbsenceTeacherFilter(BaseFilters):
     student__display = filters.CharFilter(method="people_name_by")
-    classe = filters.CharFilter(method="classe_by")
     activate_absent = filters.BooleanFilter(method="activate_absent_by")
 
     class Meta:
@@ -137,7 +136,6 @@ class StudentAbsenceTeacherFilter(BaseFilters):
             "student",
             "date_absence",
             "student__matricule",
-            "student__classe",
             "period",
             "period__name",
             "datetime_update",
@@ -146,16 +144,6 @@ class StudentAbsenceTeacherFilter(BaseFilters):
         model = StudentAbsenceTeacherModel
         fields = BaseFilters.Meta.generate_filters(fields_to_filter)
         filter_overrides = BaseFilters.Meta.filter_overrides
-
-    def classe_by(self, queryset, field_name, value):
-        if not value[0].isdigit():
-            return queryset
-
-        if len(value) > 0:
-            queryset = queryset.filter(student__classe__year=value[0])
-            if len(value) > 1:
-                queryset = queryset.filter(student__classe__letter__istartswith=value[1:])
-        return queryset
 
     def activate_absent_by(self, queryset, field_name, value):
         return queryset.filter(status=StudentAbsenceTeacherModel.ABSENCE)
@@ -187,9 +175,7 @@ class StudentAbsenceTeacherViewSet(ModelViewSet):
 
 class StudentAbsenceEducFilter(BaseFilters):
     datetime_field = "date_absence"
-
     student__display = filters.CharFilter(method="people_name_by")
-    classe = filters.CharFilter(method="classe_by")
     activate_last_absence = filters.BooleanFilter(method="activate_last_absence_by")
     activate_today_absence = filters.BooleanFilter(method="activate_today_absence_by")
     activate_own_classes = filters.BooleanFilter(method="activate_own_classes_by")
@@ -201,7 +187,6 @@ class StudentAbsenceEducFilter(BaseFilters):
             "date_absence",
             "student__matricule",
             "status",
-            "student__classe",
             "period__name",
             "mail_warning",
         ]
@@ -233,7 +218,11 @@ class StudentAbsenceEducFilter(BaseFilters):
             check_access=True,
             user=self.request.user,
         )
-        return queryset.filter(student__classe__in=classes)
+        resp = ResponsibleModel.objects.get(user=self.request.user)
+        return queryset.filter(
+            student__studentlevelmodel__classe__in=classes,
+            student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+        )
 
     def activate_no_justification_by(self, queryset, name, value):
         if not value:
@@ -351,8 +340,6 @@ class StudentAbsenceEducViewSet(ModelViewSet):
         "date_absence",
         "datetime_update",
         "datetime_creation",
-        "student__classe__year",
-        "student__classe__letter",
         "student__last_name",
         "student__first_name",
         "period__start",
@@ -487,8 +474,10 @@ class OverviewAPI(APIView):
     def _extract_count_from_educator(self, classe, absences, periods, date):
         counts = {"classe": classe.compact_str, "classe__id": classe.id}
 
+        resp = ResponsibleModel.objects.get(user=self.request.user)
         teacher_abs = StudentAbsenceTeacherModel.objects.filter(
-            student__classe=classe,
+            student__studentlevelmodel__classe=classe,
+            student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
             date_absence=date,
         )
         for period in periods:
@@ -515,11 +504,16 @@ class OverviewAPI(APIView):
     def _extract_count_from_teacher(self, classe, absences, periods, date):
         counts = {"classe": classe.compact_str, "classe__id": classe.id}
 
+        resp = ResponsibleModel.objects.get(user=self.request.user)
         teacher_attendance = StudentAbsenceTeacherModel.objects.filter(
-            date_absence=date, student__classe=classe
+            date_absence=date,
+            student__studentlevelmodel__classe=classe,
+            student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
         )
         educ_attendance_day = StudentAbsenceEducModel.objects.filter(
-            date_absence=date, student__classe=classe
+            date_absence=date,
+            student__studentlevelmodel__classe=classe,
+            student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
         )
 
         for period in PeriodModel.objects.all():
@@ -556,6 +550,7 @@ class OverviewAPI(APIView):
         classes = ClasseModel.objects.order_by("year", "letter").filter(
             teaching__in=get_settings().teachings.all()
         )
+        resp = ResponsibleModel.objects.get(user=self.request.user)
         if class_list == "ownclass":
             classes = get_classes(
                 teaching=get_settings().teachings.all(),
@@ -573,7 +568,11 @@ class OverviewAPI(APIView):
                     StudentAbsenceTeacherModel.objects.exclude(  ## Exclude only LATENESS ????
                         status=StudentAbsenceTeacherModel.LATENESS
                     )
-                    .filter(date_absence=date, student__classe=c)
+                    .filter(
+                        date_absence=date,
+                        student__studentlevelmodel__classe=c,
+                        student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                    )
                     .values("period", "status")
                     .annotate(Count("id")),
                     periods,
@@ -589,7 +588,11 @@ class OverviewAPI(APIView):
             count_by_classe_by_period = [
                 self._extract_count_from_educator(
                     c,
-                    StudentAbsenceEducModel.objects.filter(date_absence=date, student__classe=c)
+                    StudentAbsenceEducModel.objects.filter(
+                        date_absence=date,
+                        student__studentlevelmodel__classe=c,
+                        student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                    )
                     .values("period", "status")
                     .annotate(Count("id")),
                     periods,
@@ -622,10 +625,11 @@ class ExportAbsencesAPI(APIView):
         return days
 
     def get(self, request, document="pdf", date_from=None, date_to=None, format=None):
+        resp = ResponsibleModel.objects.get(user=self.request.user)
         absences = StudentAbsenceTeacherModel.objects.filter(
             date_absence__gte=date_from,
             date_absence__lte=date_to,
-            student__classe__isnull=False,
+            student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
         ).exclude(status=StudentAbsenceTeacherModel.PRESENCE)
 
         # If user cannot see list (overview), only show own absences.
@@ -639,10 +643,16 @@ class ExportAbsencesAPI(APIView):
             classes = get_classes(
                 check_access=True, user=request.user, tenure_class_only=False, educ_by_years="both"
             ).values_list("id")
-            absences = absences.filter(student__classe__id__in=classes)
+            absences = absences.filter(
+                student__studentlevelmodel__classe__id__in=classes,
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            )
 
         absences = absences.order_by(
-            "date_absence", "student__classe__year", "student__classe__letter", "student__last_name"
+            "date_absence",
+            "student__studentlevelmodel__classe__year",
+            "student__studentlevelmodel__classe__letter",
+            "student__last_name",
         )
 
         if document == "csv":
@@ -650,8 +660,8 @@ class ExportAbsencesAPI(APIView):
                 "student__matricule",
                 "student__last_name",
                 "student__first_name",
-                "student__classe__year",
-                "student__classe__letter",
+                "student__studentlevelmodel__classe__year",
+                "student__studentlevelmodel__classe__letter",
                 "student__additionalstudentinfo__group",
                 "date_absence",
                 "status",
@@ -687,8 +697,8 @@ class ExportAbsencesAPI(APIView):
             absences_list = absences.values_list(
                 "student__last_name",
                 "student__first_name",
-                "student__classe__year",
-                "student__classe__letter",
+                "student__studentlevelmodel__classe__year",
+                "student__studentlevelmodel__classe__letter",
                 "date_absence",
                 "status",
                 "period__name",
@@ -1195,8 +1205,12 @@ class MassiveAttendanceAPI(APIView):
         classe = ClasseModel.objects.get(id=class_id)
 
         # Get students already registered.
+        resp = ResponsibleModel.objects.get(user=self.request.user)
         recorded_students = StudentAbsenceEducModel.objects.filter(
-            period__id=period_id, date_absence=date, student__classe__id=class_id
+            period__id=period_id,
+            date_absence=date,
+            student__studentlevelmodel__classe__id=class_id,
+            student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
         ).values_list("student__matricule", flat=True)
 
         # Get all the other students from the class.
@@ -1272,13 +1286,17 @@ class TopExclusionsAPI(APIView):
         )
 
         if own_classes:
+            resp = ResponsibleModel.objects.get(user=self.request.user)
             classes = get_classes(
                 check_access=True,
                 user=self.request.user,
                 tenure_class_only=True,
                 educ_by_years="both",
             ).values_list("id")
-            student_exclusions = student_exclusions.filter(student__classe__id__in=classes)
+            student_exclusions = student_exclusions.filter(
+                student__studentlevelmodel__classe__id__in=classes,
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            )
 
         top_list = (
             student_exclusions.values("student")
