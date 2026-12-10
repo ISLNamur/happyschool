@@ -308,15 +308,15 @@ export default {
                     });
                 return;
             } else if (this.filterType == "scholar_year") {
-                axios.get("/core/api/scholar_year_label/?scholar_year=" + search)
+                axios.get("/core/api/scholar_year/?label__icontains=" + search)
                     .then((response) => {
                         if (this.searchId !== currentSearch)
                             return;
-                        this.filterSearchOptions = Array.from(response.data.map(i => ({
-                            tag: i,
+                        this.filterSearchOptions = response.data.results.map(i => ({
+                            tag: i.label,
                             filterType: "scholar_year",
-                            value: i,
-                        })));
+                            value: i.id,
+                        }));
                     });
                 return;
             } else if (this.filterType.startsWith("activate_")) {

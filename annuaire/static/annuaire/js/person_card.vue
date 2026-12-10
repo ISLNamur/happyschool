@@ -165,7 +165,7 @@ export default {
                     promises.push(axios.get(`/infirmerie/api/passage/?ordering=-datetime_passage&matricule_id=${this.matricule}`));
                 }
                 if (userMenu.apps.find(a => a.app == "lateness")) {
-                    promises.push(axios.get(`/lateness/api/lateness/?ordering=-datetime_creation&student__matricule=${this.matricule}&scholar_year=${getCurrentScholarYear()}`));
+                    promises.push(axios.get(`/lateness/api/lateness/?ordering=-datetime_creation&student__matricule=${this.matricule}&scholar_year=${getCurrentScholarYear().id}`));
                 }
                 Promise.all(promises)
                     .then((response) => {

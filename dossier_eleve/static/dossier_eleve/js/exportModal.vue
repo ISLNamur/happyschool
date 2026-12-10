@@ -197,7 +197,7 @@ export default {
                 path += this.info ? "" : "&no_infos=true";
                 path += this.sanction ? "" : "&no_sanctions=true";
                 // eslint-disable-next-line no-undef
-                path += this.allYears ? "" : "&scholar_year=" + currentYear;
+                path += this.allYears ? "" : "&scholar_year=" + current_scholar_year.id;
                 path += "&ordering=student__last_name,-datetime_modified";
 
                 window.open(path);

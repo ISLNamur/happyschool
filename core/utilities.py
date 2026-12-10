@@ -63,19 +63,7 @@ def get_current_scholar_year() -> ScholarYearModel:
             date_start__lte=current_date, date_end__gte=current_date
         )
     except ObjectDoesNotExist:
-        # Set the first of August as the start of the scholar year.
-        change_date = datetime.date(current_date.year, 8, 1)
-        if current_date >= change_date:
-            year = current_date.year
-        else:
-            year = current_date.year - 1
-
-        scholar_year = ScholarYearModel(
-            label=f"{year}-{year + 1}",
-            date_start=datetime.date(current_date.year, 8, 1),
-            date_end=datetime.date(current_date.year + 1, 7, 31),
-        )
-        scholar_year.save()
+        scholar_year = ScholarYearModel.objects.create()
 
     return scholar_year
 

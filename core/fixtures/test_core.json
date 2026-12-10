@@ -182,6 +182,26 @@
     }
 },
 {
+    "model": "core.coresettingsmodel",
+    "pk": 1,
+    "fields": {
+        "school_name": "",
+        "school_name_short": "",
+        "school_street": "",
+        "school_postal_code": "",
+        "school_city": "",
+        "school_phone": "",
+        "school_fax": "",
+        "school_it_support_email": "",
+        "day_scholar_year_start": 20,
+        "month_scholar_year_start": 8,
+        "student_teacher_relationship": "CL",
+        "root": null,
+        "remote": null,
+        "remote_token": null
+    }
+},
+{
     "model": "core.teachingmodel",
     "pk": 1,
     "fields": {
@@ -198,11 +218,31 @@
     }
 },
 {
+    "model": "core.classegroupmodel",
+    "pk": 1,
+    "fields": {
+        "label": "1ère année",
+        "teaching": 1
+    }
+},
+{
+    "model": "core.classegroupmodel",
+    "pk": 2,
+    "fields": {
+        "label": "3ème année",
+        "teaching": 2
+    }
+},
+{
     "model": "core.classemodel",
     "pk": 1,
     "fields": {
         "year": 1,
         "letter": "a",
+        "form": "",
+        "channel": "",
+        "orientation": "",
+        "classe_group": 1,
         "teaching": 1
     }
 },
@@ -212,6 +252,10 @@
     "fields": {
         "year": 1,
         "letter": "b",
+        "form": "",
+        "channel": "",
+        "orientation": "",
+        "classe_group": 1,
         "teaching": 1
     }
 },
@@ -221,7 +265,59 @@
     "fields": {
         "year": 3,
         "letter": "B",
+        "form": "",
+        "channel": "",
+        "orientation": "",
+        "classe_group": 2,
         "teaching": 2
+    }
+},
+{
+    "model": "core.coursemodel",
+    "pk": 1,
+    "fields": {
+        "short_name": "English",
+        "long_name": "English",
+        "teaching": 1
+    }
+},
+{
+    "model": "core.coursemodel",
+    "pk": 2,
+    "fields": {
+        "short_name": "Math",
+        "long_name": "Mathématique",
+        "teaching": 1
+    }
+},
+{
+    "model": "core.givencoursemodel",
+    "pk": 1,
+    "fields": {
+        "course": 1,
+        "group": "abc",
+        "scholar_year": 1,
+        "hours_per_week": 4
+    }
+},
+{
+    "model": "core.givencoursemodel",
+    "pk": 2,
+    "fields": {
+        "course": 2,
+        "group": "A",
+        "scholar_year": 1,
+        "hours_per_week": 5
+    }
+},
+{
+    "model": "core.givencoursemodel",
+    "pk": 4,
+    "fields": {
+        "course": 1,
+        "group": "def",
+        "scholar_year": 1,
+        "hours_per_week": 4
     }
 },
 {
@@ -231,23 +327,10 @@
         "first_name": "Toto",
         "last_name": "Tutu",
         "teaching": 1,
-        "classe": 1,
-        "user": [
-            "student"
-        ]
-    }
-},
-{
-    "model": "core.studentmodel",
-    "pk": 9876,
-    "fields": {
-        "first_name": "Truc",
-        "last_name": "Machin",
-        "teaching": 2,
-        "classe": 3,
-        "user": [
-            "student"
-        ]
+        "user": 5,
+        "inactive_from": null,
+        "contact": null,
+        "uuid": "a40b8823-9bd0-4ff0-a84e-d91c37cc23f7"
     }
 },
 {
@@ -257,8 +340,70 @@
         "first_name": "Jacques",
         "last_name": "Chirac",
         "teaching": 2,
+        "user": null,
+        "inactive_from": null,
+        "contact": null,
+        "uuid": "d9d0c583-f88c-412e-ab60-9390beb17c3e"
+    }
+},
+{
+    "model": "core.studentmodel",
+    "pk": 9876,
+    "fields": {
+        "first_name": "Truc",
+        "last_name": "Machin",
+        "teaching": 2,
+        "user": 5,
+        "inactive_from": null,
+        "contact": null,
+        "uuid": "a84aa2a3-a2e4-40c1-9fd7-3219baffe461"
+    }
+},
+{
+    "model": "core.studentlevelmodel",
+    "pk": 1,
+    "fields": {
+        "student": 1234,
+        "classe": 1,
+        "scholar_year": 1
+    }
+},
+{
+    "model": "core.studentlevelmodel",
+    "pk": 2,
+    "fields": {
+        "student": 9876,
         "classe": 3,
-        "user": null
+        "scholar_year": 1
+    }
+},
+{
+    "model": "core.studentlevelmodel",
+    "pk": 3,
+    "fields": {
+        "student": 2222,
+        "classe": 3,
+        "scholar_year": 1
+    }
+},
+{
+    "model": "core.studentlevelcoursemodel",
+    "pk": 1,
+    "fields": {
+        "student_level": 1,
+        "course": 2,
+        "date_start": "2026-09-01",
+        "date_end": "2027-06-30"
+    }
+},
+{
+    "model": "core.studentlevelcoursemodel",
+    "pk": 2,
+    "fields": {
+        "student_level": 1,
+        "course": 1,
+        "date_start": "2026-09-01",
+        "date_end": "2026-06-30"
     }
 },
 {
@@ -270,11 +415,14 @@
         "matricule": 123,
         "email": "tea.cher@happy.org",
         "email_school": null,
+        "phone": "",
         "is_teacher": true,
         "is_educator": false,
-        "user": [
-            "teacher"
-        ],
+        "is_secretary": false,
+        "user": 3,
+        "is_sync": true,
+        "inactive_from": null,
+        "birth_date": null,
         "teaching": [
             1
         ],
@@ -282,6 +430,7 @@
             1,
             2
         ],
+        "courses": [],
         "tenure": [
             2
         ]
@@ -296,17 +445,21 @@
         "matricule": 321,
         "email": "coord.onator@happy.org",
         "email_school": null,
+        "phone": "",
         "is_teacher": true,
         "is_educator": false,
-        "user": [
-            "coordonator"
-        ],
+        "is_secretary": false,
+        "user": 6,
+        "is_sync": true,
+        "inactive_from": null,
+        "birth_date": null,
         "teaching": [
             1
         ],
         "classe": [
             1
         ],
+        "courses": [],
         "tenure": [
             1
         ]
@@ -321,15 +474,19 @@
         "matricule": 12,
         "email": "tedu.cator@happy.org",
         "email_school": null,
+        "phone": "",
         "is_teacher": false,
         "is_educator": true,
-        "user": [
-            "educator"
-        ],
+        "is_secretary": false,
+        "user": 4,
+        "is_sync": true,
+        "inactive_from": null,
+        "birth_date": null,
         "teaching": [
             1
         ],
         "classe": [],
+        "courses": [],
         "tenure": []
     }
 },
@@ -342,15 +499,44 @@
         "matricule": 1,
         "email": "tres.sible@happy.org",
         "email_school": null,
+        "phone": "",
         "is_teacher": false,
         "is_educator": false,
-        "user": [
-            "director"
-        ],
+        "is_secretary": false,
+        "user": 7,
+        "is_sync": true,
+        "inactive_from": null,
+        "birth_date": null,
         "teaching": [
             1
         ],
         "classe": [],
+        "courses": [],
+        "tenure": []
+    }
+},
+{
+    "model": "core.responsiblemodel",
+    "pk": 5,
+    "fields": {
+        "first_name": "Sys",
+        "last_name": "Admin",
+        "matricule": 12312,
+        "email": null,
+        "email_school": null,
+        "phone": "",
+        "is_teacher": false,
+        "is_educator": false,
+        "is_secretary": false,
+        "user": 2,
+        "is_sync": true,
+        "inactive_from": null,
+        "birth_date": null,
+        "teaching": [
+            1
+        ],
+        "classe": [],
+        "courses": [],
         "tenure": []
     }
 }

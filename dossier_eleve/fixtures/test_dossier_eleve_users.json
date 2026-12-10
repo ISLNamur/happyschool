@@ -254,10 +254,8 @@
         "first_name": "Toto",
         "last_name": "Tutu",
         "teaching": 1,
-        "classe": 1,
         "user": 5,
-        "inactive_from": null,
-        "courses": []
+        "inactive_from": null
     }
 },
 {
@@ -267,10 +265,8 @@
         "first_name": "Jacques",
         "last_name": "Chirac",
         "teaching": 2,
-        "classe": 3,
         "user": null,
-        "inactive_from": null,
-        "courses": []
+        "inactive_from": null
     }
 },
 {
@@ -280,10 +276,35 @@
         "first_name": "Truc",
         "last_name": "Machin",
         "teaching": 2,
-        "classe": 3,
         "user": 5,
-        "inactive_from": null,
-        "courses": []
+        "inactive_from": null
+    }
+},
+{
+    "model": "core.studentlevelmodel",
+    "pk": 1,
+    "fields": {
+        "student": 1234,
+        "classe": 1,
+        "scholar_year": 1
+    }
+},
+{
+    "model": "core.studentlevelmodel",
+    "pk": 2,
+    "fields": {
+        "student": 9876,
+        "classe": 3,
+        "scholar_year": 1
+    }
+},
+{
+    "model": "core.studentlevelmodel",
+    "pk": 3,
+    "fields": {
+        "student": 2222,
+        "classe": 3,
+        "scholar_year": 1
     }
 },
 {

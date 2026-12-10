@@ -220,7 +220,7 @@ export default {
                 if (this.search.type === "student") {
                     searchFilter = `&student__matricule=${this.search.id}`;
                 } else {
-                    searchFilter = `&student__classe=${this.search.id}`;
+                    searchFilter = `&classe_id=${this.search.id}`;
                 }
             }
             let url = "status=A"
@@ -231,7 +231,7 @@ export default {
               + searchFilter
               + "&ordering=-date_absence,datetime_creation"
             // eslint-disable-next-line no-undef
-              + `&scholar_year=${current_scholar_year}-${current_scholar_year + 1}`;
+              + `&scholar_year=${current_scholar_year.id}`;
             return url;
         },
     },

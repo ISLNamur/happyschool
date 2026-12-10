@@ -17,13 +17,16 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with HappySchool.  If not, see <http://www.gnu.org/licenses/>.
 
+import json
+
 from django import template
 
 from core.utilities import get_current_scholar_year
+from core.serializers import ScholarYearSerializer
 
 register = template.Library()
 
 
 @register.simple_tag
 def current_scholar_year():
-    return get_current_scholar_year().label
+    return json.dumps(ScholarYearSerializer(get_current_scholar_year()).data)

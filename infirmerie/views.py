@@ -115,7 +115,6 @@ class PassageFilter(BaseFilters):
     class Meta:
         fields_to_filter = [
             "matricule_id",
-            "matricule__classe",
             "datetime_arrive",
             "datetime_sortie",
         ]

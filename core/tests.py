@@ -17,9 +17,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with HappySchool.  If not, see <http://www.gnu.org/licenses/>.
 
-from datetime import date, datetime
-
-from unittest.mock import patch, Mock
+import datetime
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.firefox.webdriver import WebDriver
@@ -30,7 +28,7 @@ from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.test import TestCase
 from django.contrib.auth.models import User
 
-from .people import (
+from core.people import (
     People,
     STUDENT,
     get_years,
@@ -41,9 +39,15 @@ from .people import (
 )
 
 
-from .utilities import in_scholar_year, get_scholar_year, extract_day_of_week
+from core.utilities import in_scholar_year, extract_day_of_week
 
-from .models import TeachingModel, StudentModel, ClasseModel, ResponsibleModel, CoreSettingsModel
+from core.models import (
+    TeachingModel,
+    StudentModel,
+    ClasseModel,
+    ResponsibleModel,
+    CoreSettingsModel,
+)
 
 
 class SeleniumTestBase(StaticLiveServerTestCase):
@@ -89,22 +93,18 @@ class PeopleTest(TestCase):
 
     def _assert_student_exist(self, student: StudentModel):
         self.assertIsNotNone(student)
-        # student: StudentModel # Only supported in python 3.6
         self.assertEqual(student.first_name, "Guy")
 
     def _assert_teacher_exist(self, teacher: ResponsibleModel):
         self.assertIsNotNone(teacher)
-        # teacher: ResponsibleModel # Only supported in python 3.6
         self.assertEqual(teacher.first_name, "Jean")
 
     def _assert_educator_exist(self, educator: ResponsibleModel):
         self.assertIsNotNone(educator)
-        # educator: ResponsibleModel # Only supported in python 3.6
         self.assertEqual(educator.first_name, "Audrey")
 
     def _assert_responsible_exist(self, responsible: ResponsibleModel):
         self.assertIsNotNone(responsible)
-        # responsible: ResponsibleModel # Only supported in python 3.6
         self.assertEqual(responsible.first_name, "Jean")
 
     def test_get_person(self):
@@ -236,36 +236,9 @@ class PeopleTest(TestCase):
         self.assertEqual(len(result), 0)
 
     def test_get_students_by_classe(self):
-        result = People().get_students_by_classe("1")
-        self.assertEqual(result.count(), 210)
-        result = People().get_students_by_classe("1A")
-        self.assertEqual(result.count(), 30)
-        result_lower_case = People().get_students_by_classe("1a")
-        self.assertEqual(result.count(), result_lower_case.count())
-
-        teaching_secondaire = TeachingModel.objects.filter(name="secondaire")
-        teaching_primaire = TeachingModel.objects.filter(name="primaire")
-        result = People().get_students_by_classe("1", teaching=teaching_secondaire)
-        self.assertEqual(result.count(), 105)
-        result = People().get_students_by_classe("1A", teaching=("secondaire",))
+        one_a = ClasseModel.objects.get(year=1, letter="A", teaching__id=1)
+        result = People().get_students_by_classe(one_a)
         self.assertEqual(result.count(), 15)
-        result = People().get_students_by_classe("1z", teaching=teaching_primaire)
-        self.assertEqual(result.count(), 0)
-
-        result = People().get_students_by_classe("")
-        self.assertEqual(result.count(), 0)
-
-        result = People().get_students_by_classe("a")
-        self.assertEqual(result.count(), 0)
-
-        classe = ClasseModel.objects.get(
-            year=1, letter__iexact="a", teaching=teaching_secondaire.first()
-        )
-        result = People().get_students_by_classe(classe)
-        self.assertEqual(result.count(), 15)
-
-        result = People().get_students_by_classe(None)
-        self.assertEqual(result.count(), 0)
 
 
 class AccessTest(TestCase):
@@ -527,75 +500,40 @@ class CheckStudentTeacherRelationship(TestCase):
         self.assertEqual(students.count(), 105)
 
 
-# Mocking the get_scholar_year and get_settings functions for testing purposes
-def mock_get_scholar_year():
-    return 2023
+# Default scholar year starts 1st of september.
+now = datetime.datetime.now()
+current_start_year = now.year
+if now.month < 9:
+    current_start_year - 1
 
 
-def mock_get_settings():
-    return CoreSettingsModel(month_scholar_year_start=9, day_scholar_year_start=1)
-
-
-@patch("core.utilities.get_scholar_year", return_value=2023)
-@patch(
-    "core.views.get_core_settings",
-    return_value=CoreSettingsModel(month_scholar_year_start=9, day_scholar_year_start=1),
-)
 class TestInScholarYear(TestCase):
-    def test_in_scholar_year_happy_path(self, mock_get_settings, mock_get_scholar_year):
+    def test_in_scholar_year_happy_path(self):
         # Test cases for the happy path
-        self.assertTrue(in_scholar_year(date(2023, 10, 1)))  # After start date in current year
-        self.assertTrue(in_scholar_year(date(2024, 8, 31)))  # Before start date in next year
-        self.assertFalse(in_scholar_year(date(2022, 9, 1)))  # Before start date in previous year
-
-    def test_in_scholar_year_edge_cases(self, mock_get_settings, mock_get_scholar_year):
-        # Test cases for edge cases
-        self.assertTrue(in_scholar_year(date(2023, 9, 1)))  # Start date of the scholar year
+        self.assertTrue(
+            in_scholar_year(datetime.date(current_start_year, 10, 1))
+        )  # After start date in current year
+        self.assertTrue(
+            in_scholar_year(datetime.date(current_start_year + 1, 5, 1))
+        )  # Before start date in next year
         self.assertFalse(
-            in_scholar_year(date(2023, 8, 31))
+            in_scholar_year(datetime.date(current_start_year, 7, 1))
+        )  # Before start date in previous year
+
+    def test_in_scholar_year_edge_cases(self):
+        # Test cases for edge cases
+        self.assertTrue(
+            in_scholar_year(datetime.date(current_start_year, 9, 1))
+        )  # Start date of the scholar year
+        self.assertFalse(
+            in_scholar_year(datetime.date(current_start_year, 8, 31))
         )  # Day before start date in current year
-        self.assertFalse(in_scholar_year(date(2024, 9, 1)))  # Start date of the next scholar year
-        self.assertTrue(in_scholar_year(date(2024, 8, 31)))  # Day before start date in next year
-
-
-@patch("core.views.timezone.now")
-@patch(
-    "core.views.get_core_settings",
-    return_value=CoreSettingsModel(month_scholar_year_start=9, day_scholar_year_start=1),
-)
-class TestGetScholarYear(TestCase):
-
-    def test_happy_path(self, mock_get_settings, mock_now):
-        # Set up the mock to return a date after the start of the scholar year
-        mock_now.return_value = datetime(2023, 10, 15)
-
-        # Call the function and check if it returns the correct year
-        result = get_scholar_year()
-        self.assertEqual(result, 2023)
-
-    def test_before_start_of_scholar_year(self, mock_get_settings, mock_now):
-        # Set up the mock to return a date before the start of the scholar year
-        mock_now.return_value = datetime(2023, 8, 14)
-
-        # Call the function and check if it returns the correct year (previous year)
-        result = get_scholar_year()
-        self.assertEqual(result, 2022)
-
-    def test_on_start_of_scholar_year(self, mock_get_settings, mock_now):
-        # Set up the mock to return a date exactly at the start of the scholar year
-        mock_now.return_value = datetime(2023, 9, 1)
-
-        # Call the function and check if it returns the correct year (current year)
-        result = get_scholar_year()
-        self.assertEqual(result, 2023)
-
-    def test_just_before_start_of_scholar_year(self, mock_get_settings, mock_now):
-        # Set up the mock to return a date just before the start of the scholar year
-        mock_now.return_value = datetime(2023, 8, 30)
-
-        # Call the function and check if it returns the correct year (previous year)
-        result = get_scholar_year()
-        self.assertEqual(result, 2022)
+        self.assertFalse(
+            in_scholar_year(datetime.date(current_start_year + 1, 9, 1))
+        )  # Start date of the next scholar year
+        self.assertTrue(
+            in_scholar_year(datetime.date(current_start_year + 1, 8, 31))
+        )  # Day before start date in next year
 
 
 class TestExtractDayOfWeek(TestCase):

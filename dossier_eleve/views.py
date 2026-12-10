@@ -369,7 +369,11 @@ class CasEleveViewSet(BaseModelViewSet, ForceVisibilityMixin):
         # Give access to tenures
         try:
             resp = ResponsibleModel.objects.get(user=self.request.user)
-            filter_by_groups |= Q(student__classe__in=resp.tenure.all(), visible_by_tenure=True)
+            filter_by_groups |= Q(
+                student__studentlevelmodel__classe__in=resp.tenure.all(),
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                visible_by_tenure=True,
+            )
         except ObjectDoesNotExist:
             pass
 
@@ -501,10 +505,10 @@ class AskSanctionsViewSet(ModelViewSet, ForceVisibilityMixin):
     ordering_fields = (
         "datetime_encodage",
         "date_sanction",
-        "student__classe__year",
-        "student__classe__letter",
         "student__last_name",
         "sanction_decision__sanction_decision",
+        "student__studentlevelmodel__classe__year",
+        "student__studentlevelmodel__classe__letter",
     )
 
     def get_queryset(self):
@@ -518,11 +522,36 @@ class AskSanctionsViewSet(ModelViewSet, ForceVisibilityMixin):
         # Give access to tenures
         try:
             resp = ResponsibleModel.objects.get(user=self.request.user)
-            filter_by_groups |= Q(student__classe__in=resp.tenure.all(), visible_by_tenure=True)
+            filter_by_groups |= Q(
+                student__studentlevelmodel__classe__in=resp.tenure.all(),
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                visible_by_tenure=True,
+            )
         except ObjectDoesNotExist:
             pass
 
         queryset = queryset.filter(filter_by_groups).distinct()
+
+        return queryset
+
+    def filter_queryset(self, queryset):
+        queryset = super().filter_queryset(queryset)
+        ordering_by = self.request.query_params.get("ordering", None)
+        if ordering_by and "classes" in ordering_by:
+            try:
+                resp = ResponsibleModel.objects.get(user=self.request.user)
+            except ObjectDoesNotExist:
+                return queryset
+
+            ordering_by: list[str] = ordering_by.split(",")
+            classes_index: int = ordering_by.index("classes")
+            ordering_by[classes_index] = "student__studentlevelmodel__classe__year"
+            ordering_by.insert(classes_index + 1, "student__studentlevelmodel__classe__letter")
+
+            scholar_year = resp.last_scholar_year_access
+            return queryset.filter(
+                **{f"student__studentlevelmodel__scholar_year": scholar_year}
+            ).order_by(*ordering_by)
 
         return queryset
 
@@ -583,9 +612,13 @@ class StatisticAPI(APIView):
         all_access = get_settings().all_access.all()
         queryset = CasEleve.objects.all()
         if not user_from.groups.intersection(all_access).exists():
-            teachings = ResponsibleModel.objects.get(user=user_from).teaching.all()
+            resp = ResponsibleModel.objects.get(user=user_from)
+            teachings = resp.teaching.all()
             classes = get_classes(list(map(lambda t: t.name, teachings)), True, user_from)
-            queryset = queryset.filter(student__classe__in=classes)
+            queryset = queryset.filter(
+                student__studentlevelmodel__classe__in=classes,
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            )
 
         cas_discip = queryset.filter(info=None, student=student).filter(
             Q(sanction_faite=True) | Q(sanction_faite__isnull=True)
@@ -593,7 +626,7 @@ class StatisticAPI(APIView):
         cas_info = queryset.filter(sanction_decision=None, student=student)
 
         if not all_years:
-            limit_date = get_current_scholar_year().date_end
+            limit_date = get_current_scholar_year().date_start
             cas_discip = cas_discip.filter(datetime_encodage__gte=limit_date)
             cas_info = cas_info.filter(datetime_encodage__gte=limit_date)
 
@@ -652,7 +685,11 @@ class AttachmentView(APIView):
                 filter_by_groups |= Q(visible_by_groups=g)
             filter_by_groups |= Q(created_by=request.user)
             resp = ResponsibleModel.objects.get(user=request.user)
-            filter_by_groups |= Q(student__classe__in=resp.tenure.all(), visible_by_tenure=True)
+            filter_by_groups |= Q(
+                student__studentlevelmodel__classe__in=resp.tenure.all(),
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                visible_by_tenure=True,
+            )
             queryset = queryset.filter(filter_by_groups).distinct()
             if not queryset.exists():
                 return HttpResponse(status=404)
@@ -941,7 +978,11 @@ if "proeco" in settings.INSTALLED_APPS:
                     tenure_class_only=False,
                     educ_by_years=False,
                 )
-                sanctions.filter(student__classe__in=list(classes))
+                resp = ResponsibleModel.objects.get(user=self.request.user)
+                sanctions.filter(
+                    student__studentlevelmodel__classe__in=list(classes),
+                    student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                )
 
             if export_type == "council":
                 sanctions = sanctions.filter(

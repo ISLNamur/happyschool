@@ -152,7 +152,7 @@ export default {
     mounted: function () {
         this.store.getOptions();
         // eslint-disable-next-line no-undef
-        axios.get(`/student_absence_teacher/api/absence_educ/?student__matricule=${this.studentId}&status=A&ordering=-date_absence&activate_no_justification=true&scholar_year=${current_scholar_year}`)
+        axios.get(`/student_absence_teacher/api/absence_educ/?student__matricule=${this.studentId}&status=A&ordering=-date_absence&activate_no_justification=true&scholar_year=${current_scholar_year.id}`)
             .then((resp) => {
                 this.absenceWarned = resp.data.results.map(() => true);
                 this.lastAbsences = resp.data.results;

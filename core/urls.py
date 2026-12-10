@@ -29,7 +29,6 @@ app_name = "core"
 urlpatterns = [
     path("profil/", views.ProfilView.as_view(), name="profil"),
     path("members/", views.MembersView.as_view(), name="members"),
-    path("api/scholar_year_label/", views.ScholarYearAPI.as_view()),
     path("admin/", admin_views.AdminView.as_view()),
     path(
         "parentsettings/<uuid:student_uuid>/",

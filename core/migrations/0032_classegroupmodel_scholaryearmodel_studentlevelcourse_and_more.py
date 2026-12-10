@@ -39,9 +39,9 @@ class Migration(migrations.Migration):
                         auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
                     ),
                 ),
-                ("label", models.CharField(max_length=9)),
-                ("date_start", models.DateField()),
-                ("date_end", models.DateField()),
+                ("label", models.CharField(max_length=9,default=core.models.default_scholar_year_label, unique=True)),
+                ("date_start", models.DateField(default=core.models.default_scholar_year_end)),
+                ("date_end", models.DateField(default=core.models.default_scholar_year_end)),
             ],
         ),
         migrations.CreateModel(

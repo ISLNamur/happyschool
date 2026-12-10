@@ -18,7 +18,7 @@
 <!-- along with Happyschool.  If not, see <http://www.gnu.org/licenses/>. -->
 
 <template>
-    <div>
+    <BApp>
         <app-menu :menu-info="menuInfo" />
         <BContainer v-cloak>
             <h1>Gestion du personnels</h1>
@@ -26,7 +26,7 @@
                 <BCol>
                     <p class="card-text mb-2 ml-3">
                         <BButton
-                            v-b-modal.addGroupModal
+                            v-BModal.addGroupModal
                             variant="primary"
                         >
                             <IBiPlus
@@ -50,7 +50,7 @@
             <BRow>
                 <BCol>
                     <BCardGroup columns>
-                        <BCard header="<b>Secrétaires</b>">
+                        <BCard header="Secrétaires">
                             <BListGroup>
                                 <BListGroupItem
                                     v-for="item in secretary"
@@ -74,12 +74,12 @@
                                     v-for="item in others"
                                     :key="item.pk"
                                     class="d-flex justify-content-between align-items-center"
-                                    v-b-popover.hover="item.email"
+                                    v-b-tooltip="item.email ? item.email : ''"
                                 >
                                     {{ item.last_name }} {{ item.first_name }}
                                     <div>
                                         <BButton
-                                            v-b-modal.addModal
+                                            v-BModal.addModal
                                             variant="light"
                                             @click="fillModal(item)"
                                         >
@@ -89,7 +89,7 @@
                                             />
                                         </BButton>
                                         <BButton
-                                            v-b-modal.deleteModal
+                                            v-BModal.deleteModal
                                             variant="light"
                                             class="card-link"
                                             @click="currentItem = item"
@@ -103,7 +103,7 @@
                             </BListGroup>
                             <p class="card-text mt-2">
                                 <BButton
-                                    v-b-modal.addModal
+                                    v-BModal.addModal
                                     variant="light"
                                 >
                                     <IBiPlus
@@ -132,7 +132,7 @@
                                         </BButton>
                                     </span>
                                     <BButton
-                                        v-b-modal.deleteGroupModal
+                                        v-BModal.deleteGroupModal
                                         size="sm"
                                         variant="light"
                                         class="card-link"
@@ -153,7 +153,7 @@
                                     {{ p.last_name }} {{ p.first_name }}
                                     <div>
                                         <BButton
-                                            v-b-modal.addModal
+                                            v-BModal.addModal
                                             variant="light"
                                             @click="fillModal(p)"
                                         >
@@ -162,7 +162,7 @@
                                             />
                                         </BButton>
                                         <BButton
-                                            v-b-modal.deleteModal
+                                            v-BModal.deleteModal
                                             variant="light"
                                             class="card-link"
                                             @click="currentItem = p"
@@ -176,7 +176,7 @@
                             </BListGroup>
                             <p class="card-text mt-2">
                                 <BButton
-                                    v-b-modal.addModal
+                                    v-BModal.addModal
                                     variant="light"
                                     @click="group = g.id"
                                 >
@@ -192,7 +192,7 @@
                 </BCol>
             </BRow>
         </BContainer>
-        <b-modal
+        <BModal
             id="deleteModal"
             cancel-title="Annuler"
             hide-header
@@ -200,8 +200,8 @@
             @ok="deleteCoreEntry"
         >
             Êtes-vous sûr de vouloir supprimer {{ currentItem.last_name }} {{ currentItem.first_name }} ?
-        </b-modal>
-        <b-modal
+        </BModal>
+        <BModal
             id="deleteGroupModal"
             cancel-title="Annuler"
             hide-header
@@ -209,8 +209,8 @@
             @ok="deleteGroup"
         >
             Êtes-vous sûr de vouloir supprimer {{ currentGroup.name }} ?
-        </b-modal>
-        <b-modal
+        </BModal>
+        <BModal
             id="addGroupModal"
             ref="addGroupModal"
             cancel-title="Annuler"
@@ -226,8 +226,8 @@
                     placeholder="Nom du groupe"
                 />
             </BForm>
-        </b-modal>
-        <b-modal
+        </BModal>
+        <BModal
             id="addModal"
             ref="addModal"
             cancel-title="Annuler"
@@ -272,8 +272,8 @@
                     {{ errorMsg('email') }}
                 </BFormInvalidFeedback>
             </form>
-        </b-modal>
-    </div>
+        </BModal>
+    </BApp>
 </template>
 
 <script>
@@ -383,7 +383,7 @@ export default {
             let isCore = !("group" in this.currentItem);
             let path = isCore ? "/core/api/members/" : "/mail_notification/api/other_email/";
             let id = isCore ? this.currentItem.pk : this.currentItem.id;
-            axios.delete(path + id, token)
+            axios.delete(`${path}${id}/`, token)
                 .then(() => {
                     if (isCore) {
                         this.loadCorePeople("others");
@@ -457,13 +457,12 @@ export default {
         },
     },
     mounted: function () {
-        // eslint-disable-next-line no-undef
         this.menuInfo = menu;
         // Load people.
         this.loadCorePeople("secretary");
         this.loadCorePeople("others");
 
-        // Load other people (non core) if mail notification is enabled.
+        // // Load other people (non core) if mail notification is enabled.
         if (!this.mail_notification) return;
 
         this.loadGroups();

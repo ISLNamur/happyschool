@@ -224,8 +224,8 @@ export default {
                 axios.get(`/annuaire/api/studentclasse/?classe=${classId}`),
                 axios.get("/student_absence_teacher/api/period_teacher/"),
                 axios.get("/student_absence_teacher/api/period_educ/"),
-                axios.get(`/student_absence_teacher/api/absence_teacher/?student__classe=${classId}&date_absence=${date}&page_size=500`),
-                axios.get(`/student_absence_teacher/api/absence_educ/?student__classe=${classId}&date_absence=${date}&page_size=500`),
+                axios.get(`/student_absence_teacher/api/absence_teacher/?classe_id=${classId}&date_absence=${date}&page_size=500`),
+                axios.get(`/student_absence_teacher/api/absence_educ/?classe_id=${classId}&date_absence=${date}&page_size=500`),
             ];
 
             let additonalColumn = [];

@@ -209,6 +209,35 @@
         }
     },
     {
+        "model": "core.scholaryearmodel",
+        "pk": 1,
+        "fields": {
+            "label": "2026-2027",
+            "date_start": "2026-08-01",
+            "date_end": "2027-07-31"
+        }
+    },
+    {
+        "model": "core.coresettingsmodel",
+        "pk": 1,
+        "fields": {
+            "school_name": "",
+            "school_name_short": "",
+            "school_street": "",
+            "school_postal_code": "",
+            "school_city": "",
+            "school_phone": "",
+            "school_fax": "",
+            "school_it_support_email": "",
+            "day_scholar_year_start": 20,
+            "month_scholar_year_start": 8,
+            "student_teacher_relationship": "CL",
+            "root": null,
+            "remote": null,
+            "remote_token": null
+        }
+    },
+    {
         "model": "core.teachingmodel",
         "pk": 1,
         "fields": {
@@ -258,7 +287,6 @@
             "first_name": "Toto",
             "last_name": "Tutu",
             "teaching": 1,
-            "classe": 1,
             "user": [
                 "student"
             ]
@@ -271,10 +299,27 @@
             "first_name": "Truc",
             "last_name": "Machin",
             "teaching": 2,
-            "classe": 3,
             "user": [
                 "student"
             ]
+        }
+    },
+    {
+        "model": "core.studentlevelmodel",
+        "pk": 1,
+        "fields": {
+            "student": 1234,
+            "classe": 1,
+            "scholar_year": 1
+        }
+    },
+    {
+        "model": "core.studentlevelmodel",
+        "pk": 2,
+        "fields": {
+            "student": 9876,
+            "classe": 3,
+            "scholar_year": 1
         }
     },
     {
@@ -284,10 +329,18 @@
             "first_name": "Jacques",
             "last_name": "Chirac",
             "teaching": 2,
-            "classe": 3,
             "user": null
         }
     },
+    {
+    "model": "core.studentlevelmodel",
+    "pk": 3,
+    "fields": {
+        "student": 2222,
+        "classe": 3,
+        "scholar_year": 1
+    }
+},
     {
         "model": "core.responsiblemodel",
         "pk": 1,

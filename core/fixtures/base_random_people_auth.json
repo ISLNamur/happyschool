@@ -1,302 +1,4647 @@
 [
 {
-  "model": "auth.group",
-  "pk": 1,
-  "fields": {
-    "name": "sysadmin",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 1,
+    "fields": {
+        "name": "Can add log entry",
+        "content_type": 1,
+        "codename": "add_logentry"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 2,
-  "fields": {
-    "name": "direction",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 2,
+    "fields": {
+        "name": "Can change log entry",
+        "content_type": 1,
+        "codename": "change_logentry"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 3,
-  "fields": {
-    "name": "professeur",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 3,
+    "fields": {
+        "name": "Can delete log entry",
+        "content_type": 1,
+        "codename": "delete_logentry"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 4,
-  "fields": {
-    "name": "educateur",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 4,
+    "fields": {
+        "name": "Can view log entry",
+        "content_type": 1,
+        "codename": "view_logentry"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 5,
-  "fields": {
-    "name": "coordonateur",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 5,
+    "fields": {
+        "name": "Can add permission",
+        "content_type": 2,
+        "codename": "add_permission"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 6,
-  "fields": {
-    "name": "secretaire",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 6,
+    "fields": {
+        "name": "Can change permission",
+        "content_type": 2,
+        "codename": "change_permission"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 7,
-  "fields": {
-    "name": "pms",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 7,
+    "fields": {
+        "name": "Can delete permission",
+        "content_type": 2,
+        "codename": "delete_permission"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 8,
-  "fields": {
-    "name": "accueil",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 8,
+    "fields": {
+        "name": "Can view permission",
+        "content_type": 2,
+        "codename": "view_permission"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 9,
-  "fields": {
-    "name": "coord1",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 9,
+    "fields": {
+        "name": "Can add group",
+        "content_type": 3,
+        "codename": "add_group"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 10,
-  "fields": {
-    "name": "educ1",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 10,
+    "fields": {
+        "name": "Can change group",
+        "content_type": 3,
+        "codename": "change_group"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 11,
-  "fields": {
-    "name": "coord2",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 11,
+    "fields": {
+        "name": "Can delete group",
+        "content_type": 3,
+        "codename": "delete_group"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 12,
-  "fields": {
-    "name": "educ2",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 12,
+    "fields": {
+        "name": "Can view group",
+        "content_type": 3,
+        "codename": "view_group"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 13,
-  "fields": {
-    "name": "coord3",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 13,
+    "fields": {
+        "name": "Can add user",
+        "content_type": 4,
+        "codename": "add_user"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 14,
-  "fields": {
-    "name": "educ3",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 14,
+    "fields": {
+        "name": "Can change user",
+        "content_type": 4,
+        "codename": "change_user"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 15,
-  "fields": {
-    "name": "coord4",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 15,
+    "fields": {
+        "name": "Can delete user",
+        "content_type": 4,
+        "codename": "delete_user"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 16,
-  "fields": {
-    "name": "educ4",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 16,
+    "fields": {
+        "name": "Can view user",
+        "content_type": 4,
+        "codename": "view_user"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 17,
-  "fields": {
-    "name": "coord5",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 17,
+    "fields": {
+        "name": "Can add content type",
+        "content_type": 5,
+        "codename": "add_contenttype"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 18,
-  "fields": {
-    "name": "educ5",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 18,
+    "fields": {
+        "name": "Can change content type",
+        "content_type": 5,
+        "codename": "change_contenttype"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 19,
-  "fields": {
-    "name": "coord6",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 19,
+    "fields": {
+        "name": "Can delete content type",
+        "content_type": 5,
+        "codename": "delete_contenttype"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 20,
-  "fields": {
-    "name": "educ6",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 20,
+    "fields": {
+        "name": "Can view content type",
+        "content_type": 5,
+        "codename": "view_contenttype"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 21,
-  "fields": {
-    "name": "coord7",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 21,
+    "fields": {
+        "name": "Can add session",
+        "content_type": 6,
+        "codename": "add_session"
+    }
 },
 {
-  "model": "auth.group",
-  "pk": 22,
-  "fields": {
-    "name": "educ7",
-    "permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 22,
+    "fields": {
+        "name": "Can change session",
+        "content_type": 6,
+        "codename": "change_session"
+    }
 },
 {
-  "model": "auth.user",
-  "pk": 1,
-  "fields": {
-    "password": "pbkdf2_sha256$150000$tzLq5LivJ6FF$ikx0XKNCuGakKpdyDDMh78fnVxbA6ZuiTBD6cXw8dlU=",
-    "last_login": "2020-05-14T09:51:33Z",
-    "is_superuser": true,
-    "username": "admin",
-    "first_name": "Jean",
-    "last_name": "Dupont",
-    "email": "admin@ecole.org",
-    "is_staff": true,
-    "is_active": true,
-    "date_joined": "2019-08-24T08:48:27Z",
-    "groups": [
-      1
-    ],
-    "user_permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 23,
+    "fields": {
+        "name": "Can delete session",
+        "content_type": 6,
+        "codename": "delete_session"
+    }
 },
 {
-  "model": "auth.user",
-  "pk": 137,
-  "fields": {
-    "password": "pbkdf2_sha256$150000$AJu5Au8H6uqt$BVaSfnE/PIMvBc4Y8ZEEW3tN0JdlB2fWhhYSaiRQaEA=",
-    "last_login": null,
-    "is_superuser": false,
-    "username": "director",
-    "first_name": "",
-    "last_name": "",
-    "email": "",
-    "is_staff": false,
-    "is_active": true,
-    "date_joined": "2020-05-24T15:02:27Z",
-    "groups": [
-      2
-    ],
-    "user_permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 24,
+    "fields": {
+        "name": "Can view session",
+        "content_type": 6,
+        "codename": "view_session"
+    }
 },
 {
-  "model": "auth.user",
-  "pk": 138,
-  "fields": {
-    "password": "pbkdf2_sha256$150000$bzphR7VQ0GKF$UTeFtxyykNQI1prTP6yL3yC9OQyO+82DUeBQF20wx4E=",
-    "last_login": null,
-    "is_superuser": false,
-    "username": "coordonator",
-    "first_name": "",
-    "last_name": "",
-    "email": "",
-    "is_staff": false,
-    "is_active": true,
-    "date_joined": "2020-05-24T15:02:42Z",
-    "groups": [
-      5,
-      9,
-      11,
-      13
-    ],
-    "user_permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 25,
+    "fields": {
+        "name": "Can add Token",
+        "content_type": 7,
+        "codename": "add_token"
+    }
 },
 {
-  "model": "auth.user",
-  "pk": 139,
-  "fields": {
-    "password": "pbkdf2_sha256$150000$jMDz0KMsDieh$kTMhHrTodmXpy6a6CKBNO8i1ySsfBqd9fwWceikRZ9Q=",
-    "last_login": null,
-    "is_superuser": false,
-    "username": "educator",
-    "first_name": "",
-    "last_name": "",
-    "email": "",
-    "is_staff": false,
-    "is_active": true,
-    "date_joined": "2020-05-24T15:02:54Z",
-    "groups": [
-      4,
-      18,
-      20,
-      22
-    ],
-    "user_permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 26,
+    "fields": {
+        "name": "Can change Token",
+        "content_type": 7,
+        "codename": "change_token"
+    }
 },
 {
-  "model": "auth.user",
-  "pk": 140,
-  "fields": {
-    "password": "pbkdf2_sha256$150000$SkGhrfzlkrbM$Zuy5GEiNTNr4LwVHWWHs64aZUkLdF3B4qU8hiRdgFFw=",
-    "last_login": null,
-    "is_superuser": false,
-    "username": "teacher",
-    "first_name": "",
-    "last_name": "",
-    "email": "",
-    "is_staff": false,
-    "is_active": true,
-    "date_joined": "2020-05-24T15:03:07Z",
-    "groups": [
-      3
-    ],
-    "user_permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 27,
+    "fields": {
+        "name": "Can delete Token",
+        "content_type": 7,
+        "codename": "delete_token"
+    }
 },
 {
-  "model": "auth.user",
-  "pk": 141,
-  "fields": {
-    "password": "pbkdf2_sha256$150000$ZTySiGkrt2b5$IRX31JAC1ynkQEmqTJU3fg64GnCdnYWFZld9DuS41U8=",
-    "last_login": null,
-    "is_superuser": false,
-    "username": "student",
-    "first_name": "",
-    "last_name": "",
-    "email": "",
-    "is_staff": false,
-    "is_active": true,
-    "date_joined": "2020-05-24T15:32:08Z",
-    "groups": [],
-    "user_permissions": []
-  }
+    "model": "auth.permission",
+    "pk": 28,
+    "fields": {
+        "name": "Can view Token",
+        "content_type": 7,
+        "codename": "view_token"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 29,
+    "fields": {
+        "name": "Can add Token",
+        "content_type": 8,
+        "codename": "add_tokenproxy"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 30,
+    "fields": {
+        "name": "Can change Token",
+        "content_type": 8,
+        "codename": "change_tokenproxy"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 31,
+    "fields": {
+        "name": "Can delete Token",
+        "content_type": 8,
+        "codename": "delete_tokenproxy"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 32,
+    "fields": {
+        "name": "Can view Token",
+        "content_type": 8,
+        "codename": "view_tokenproxy"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 33,
+    "fields": {
+        "name": "Can add classe model",
+        "content_type": 9,
+        "codename": "add_classemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 34,
+    "fields": {
+        "name": "Can change classe model",
+        "content_type": 9,
+        "codename": "change_classemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 35,
+    "fields": {
+        "name": "Can delete classe model",
+        "content_type": 9,
+        "codename": "delete_classemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 36,
+    "fields": {
+        "name": "Can view classe model",
+        "content_type": 9,
+        "codename": "view_classemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 37,
+    "fields": {
+        "name": "Can add core settings model",
+        "content_type": 10,
+        "codename": "add_coresettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 38,
+    "fields": {
+        "name": "Can change core settings model",
+        "content_type": 10,
+        "codename": "change_coresettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 39,
+    "fields": {
+        "name": "Can delete core settings model",
+        "content_type": 10,
+        "codename": "delete_coresettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 40,
+    "fields": {
+        "name": "Can view core settings model",
+        "content_type": 10,
+        "codename": "view_coresettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 41,
+    "fields": {
+        "name": "Can add email model",
+        "content_type": 11,
+        "codename": "add_emailmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 42,
+    "fields": {
+        "name": "Can change email model",
+        "content_type": 11,
+        "codename": "change_emailmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 43,
+    "fields": {
+        "name": "Can delete email model",
+        "content_type": 11,
+        "codename": "delete_emailmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 44,
+    "fields": {
+        "name": "Can view email model",
+        "content_type": 11,
+        "codename": "view_emailmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 45,
+    "fields": {
+        "name": "Can add responsible model",
+        "content_type": 12,
+        "codename": "add_responsiblemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 46,
+    "fields": {
+        "name": "Can change responsible model",
+        "content_type": 12,
+        "codename": "change_responsiblemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 47,
+    "fields": {
+        "name": "Can delete responsible model",
+        "content_type": 12,
+        "codename": "delete_responsiblemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 48,
+    "fields": {
+        "name": "Can view responsible model",
+        "content_type": 12,
+        "codename": "view_responsiblemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 49,
+    "fields": {
+        "name": "Can add student model",
+        "content_type": 13,
+        "codename": "add_studentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 50,
+    "fields": {
+        "name": "Can change student model",
+        "content_type": 13,
+        "codename": "change_studentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 51,
+    "fields": {
+        "name": "Can delete student model",
+        "content_type": 13,
+        "codename": "delete_studentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 52,
+    "fields": {
+        "name": "Can view student model",
+        "content_type": 13,
+        "codename": "view_studentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 53,
+    "fields": {
+        "name": "Can add teaching model",
+        "content_type": 14,
+        "codename": "add_teachingmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 54,
+    "fields": {
+        "name": "Can change teaching model",
+        "content_type": 14,
+        "codename": "change_teachingmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 55,
+    "fields": {
+        "name": "Can delete teaching model",
+        "content_type": 14,
+        "codename": "delete_teachingmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 56,
+    "fields": {
+        "name": "Can view teaching model",
+        "content_type": 14,
+        "codename": "view_teachingmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 57,
+    "fields": {
+        "name": "Can add year model",
+        "content_type": 15,
+        "codename": "add_yearmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 58,
+    "fields": {
+        "name": "Can change year model",
+        "content_type": 15,
+        "codename": "change_yearmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 59,
+    "fields": {
+        "name": "Can delete year model",
+        "content_type": 15,
+        "codename": "delete_yearmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 60,
+    "fields": {
+        "name": "Can view year model",
+        "content_type": 15,
+        "codename": "view_yearmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 61,
+    "fields": {
+        "name": "Can add additional student info",
+        "content_type": 16,
+        "codename": "add_additionalstudentinfo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 62,
+    "fields": {
+        "name": "Can change additional student info",
+        "content_type": 16,
+        "codename": "change_additionalstudentinfo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 63,
+    "fields": {
+        "name": "Can delete additional student info",
+        "content_type": 16,
+        "codename": "delete_additionalstudentinfo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 64,
+    "fields": {
+        "name": "Can view additional student info",
+        "content_type": 16,
+        "codename": "view_additionalstudentinfo"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 65,
+    "fields": {
+        "name": "Can add import calendar model",
+        "content_type": 17,
+        "codename": "add_importcalendarmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 66,
+    "fields": {
+        "name": "Can change import calendar model",
+        "content_type": 17,
+        "codename": "change_importcalendarmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 67,
+    "fields": {
+        "name": "Can delete import calendar model",
+        "content_type": 17,
+        "codename": "delete_importcalendarmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 68,
+    "fields": {
+        "name": "Can view import calendar model",
+        "content_type": 17,
+        "codename": "view_importcalendarmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 69,
+    "fields": {
+        "name": "Can add course model",
+        "content_type": 18,
+        "codename": "add_coursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 70,
+    "fields": {
+        "name": "Can change course model",
+        "content_type": 18,
+        "codename": "change_coursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 71,
+    "fields": {
+        "name": "Can delete course model",
+        "content_type": 18,
+        "codename": "delete_coursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 72,
+    "fields": {
+        "name": "Can view course model",
+        "content_type": 18,
+        "codename": "view_coursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 73,
+    "fields": {
+        "name": "Can add given course model",
+        "content_type": 19,
+        "codename": "add_givencoursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 74,
+    "fields": {
+        "name": "Can change given course model",
+        "content_type": 19,
+        "codename": "change_givencoursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 75,
+    "fields": {
+        "name": "Can delete given course model",
+        "content_type": 19,
+        "codename": "delete_givencoursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 76,
+    "fields": {
+        "name": "Can view given course model",
+        "content_type": 19,
+        "codename": "view_givencoursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 77,
+    "fields": {
+        "name": "Can add period core model",
+        "content_type": 20,
+        "codename": "add_periodcoremodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 78,
+    "fields": {
+        "name": "Can change period core model",
+        "content_type": 20,
+        "codename": "change_periodcoremodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 79,
+    "fields": {
+        "name": "Can delete period core model",
+        "content_type": 20,
+        "codename": "delete_periodcoremodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 80,
+    "fields": {
+        "name": "Can view period core model",
+        "content_type": 20,
+        "codename": "view_periodcoremodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 81,
+    "fields": {
+        "name": "Can add course schedule model",
+        "content_type": 21,
+        "codename": "add_courseschedulemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 82,
+    "fields": {
+        "name": "Can change course schedule model",
+        "content_type": 21,
+        "codename": "change_courseschedulemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 83,
+    "fields": {
+        "name": "Can delete course schedule model",
+        "content_type": 21,
+        "codename": "delete_courseschedulemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 84,
+    "fields": {
+        "name": "Can view course schedule model",
+        "content_type": 21,
+        "codename": "view_courseschedulemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 85,
+    "fields": {
+        "name": "Can add menu entry model",
+        "content_type": 22,
+        "codename": "add_menuentrymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 86,
+    "fields": {
+        "name": "Can change menu entry model",
+        "content_type": 22,
+        "codename": "change_menuentrymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 87,
+    "fields": {
+        "name": "Can delete menu entry model",
+        "content_type": 22,
+        "codename": "delete_menuentrymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 88,
+    "fields": {
+        "name": "Can view menu entry model",
+        "content_type": 22,
+        "codename": "view_menuentrymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 89,
+    "fields": {
+        "name": "Can add column to field import model",
+        "content_type": 23,
+        "codename": "add_columntofieldimportmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 90,
+    "fields": {
+        "name": "Can change column to field import model",
+        "content_type": 23,
+        "codename": "change_columntofieldimportmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 91,
+    "fields": {
+        "name": "Can delete column to field import model",
+        "content_type": 23,
+        "codename": "delete_columntofieldimportmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 92,
+    "fields": {
+        "name": "Can view column to field import model",
+        "content_type": 23,
+        "codename": "view_columntofieldimportmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 93,
+    "fields": {
+        "name": "Can add notification log model",
+        "content_type": 24,
+        "codename": "add_notificationlogmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 94,
+    "fields": {
+        "name": "Can change notification log model",
+        "content_type": 24,
+        "codename": "change_notificationlogmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 95,
+    "fields": {
+        "name": "Can delete notification log model",
+        "content_type": 24,
+        "codename": "delete_notificationlogmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 96,
+    "fields": {
+        "name": "Can view notification log model",
+        "content_type": 24,
+        "codename": "view_notificationlogmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 97,
+    "fields": {
+        "name": "Can add contact model",
+        "content_type": 25,
+        "codename": "add_contactmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 98,
+    "fields": {
+        "name": "Can change contact model",
+        "content_type": 25,
+        "codename": "change_contactmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 99,
+    "fields": {
+        "name": "Can delete contact model",
+        "content_type": 25,
+        "codename": "delete_contactmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 100,
+    "fields": {
+        "name": "Can view contact model",
+        "content_type": 25,
+        "codename": "view_contactmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 101,
+    "fields": {
+        "name": "Can add parent setting model",
+        "content_type": 26,
+        "codename": "add_parentsettingmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 102,
+    "fields": {
+        "name": "Can change parent setting model",
+        "content_type": 26,
+        "codename": "change_parentsettingmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 103,
+    "fields": {
+        "name": "Can delete parent setting model",
+        "content_type": 26,
+        "codename": "delete_parentsettingmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 104,
+    "fields": {
+        "name": "Can view parent setting model",
+        "content_type": 26,
+        "codename": "view_parentsettingmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 105,
+    "fields": {
+        "name": "Can add parent notification settings model",
+        "content_type": 27,
+        "codename": "add_parentnotificationsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 106,
+    "fields": {
+        "name": "Can change parent notification settings model",
+        "content_type": 27,
+        "codename": "change_parentnotificationsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 107,
+    "fields": {
+        "name": "Can delete parent notification settings model",
+        "content_type": 27,
+        "codename": "delete_parentnotificationsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 108,
+    "fields": {
+        "name": "Can view parent notification settings model",
+        "content_type": 27,
+        "codename": "view_parentnotificationsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 109,
+    "fields": {
+        "name": "Can add student relative model",
+        "content_type": 28,
+        "codename": "add_studentrelativemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 110,
+    "fields": {
+        "name": "Can change student relative model",
+        "content_type": 28,
+        "codename": "change_studentrelativemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 111,
+    "fields": {
+        "name": "Can delete student relative model",
+        "content_type": 28,
+        "codename": "delete_studentrelativemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 112,
+    "fields": {
+        "name": "Can view student relative model",
+        "content_type": 28,
+        "codename": "view_studentrelativemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 113,
+    "fields": {
+        "name": "Can add home settings model",
+        "content_type": 29,
+        "codename": "add_homesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 114,
+    "fields": {
+        "name": "Can change home settings model",
+        "content_type": 29,
+        "codename": "change_homesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 115,
+    "fields": {
+        "name": "Can delete home settings model",
+        "content_type": 29,
+        "codename": "delete_homesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 116,
+    "fields": {
+        "name": "Can view home settings model",
+        "content_type": 29,
+        "codename": "view_homesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 117,
+    "fields": {
+        "name": "Can add home news model",
+        "content_type": 30,
+        "codename": "add_homenewsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 118,
+    "fields": {
+        "name": "Can change home news model",
+        "content_type": 30,
+        "codename": "change_homenewsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 119,
+    "fields": {
+        "name": "Can delete home news model",
+        "content_type": 30,
+        "codename": "delete_homenewsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 120,
+    "fields": {
+        "name": "Can view home news model",
+        "content_type": 30,
+        "codename": "view_homenewsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 121,
+    "fields": {
+        "name": "Can add schedule change model",
+        "content_type": 31,
+        "codename": "add_schedulechangemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 122,
+    "fields": {
+        "name": "Can change schedule change model",
+        "content_type": 31,
+        "codename": "change_schedulechangemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 123,
+    "fields": {
+        "name": "Can delete schedule change model",
+        "content_type": 31,
+        "codename": "delete_schedulechangemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 124,
+    "fields": {
+        "name": "Can view schedule change model",
+        "content_type": 31,
+        "codename": "view_schedulechangemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 125,
+    "fields": {
+        "name": "Can add schedule change settings model",
+        "content_type": 32,
+        "codename": "add_schedulechangesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 126,
+    "fields": {
+        "name": "Can change schedule change settings model",
+        "content_type": 32,
+        "codename": "change_schedulechangesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 127,
+    "fields": {
+        "name": "Can delete schedule change settings model",
+        "content_type": 32,
+        "codename": "delete_schedulechangesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 128,
+    "fields": {
+        "name": "Can view schedule change settings model",
+        "content_type": 32,
+        "codename": "view_schedulechangesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 129,
+    "fields": {
+        "name": "Can add schedule change category model",
+        "content_type": 33,
+        "codename": "add_schedulechangecategorymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 130,
+    "fields": {
+        "name": "Can change schedule change category model",
+        "content_type": 33,
+        "codename": "change_schedulechangecategorymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 131,
+    "fields": {
+        "name": "Can delete schedule change category model",
+        "content_type": 33,
+        "codename": "delete_schedulechangecategorymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 132,
+    "fields": {
+        "name": "Can view schedule change category model",
+        "content_type": 33,
+        "codename": "view_schedulechangecategorymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 133,
+    "fields": {
+        "name": "Can add schedule change place model",
+        "content_type": 34,
+        "codename": "add_schedulechangeplacemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 134,
+    "fields": {
+        "name": "Can change schedule change place model",
+        "content_type": 34,
+        "codename": "change_schedulechangeplacemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 135,
+    "fields": {
+        "name": "Can delete schedule change place model",
+        "content_type": 34,
+        "codename": "delete_schedulechangeplacemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 136,
+    "fields": {
+        "name": "Can view schedule change place model",
+        "content_type": 34,
+        "codename": "view_schedulechangeplacemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 137,
+    "fields": {
+        "name": "Can add schedule change type model",
+        "content_type": 35,
+        "codename": "add_schedulechangetypemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 138,
+    "fields": {
+        "name": "Can change schedule change type model",
+        "content_type": 35,
+        "codename": "change_schedulechangetypemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 139,
+    "fields": {
+        "name": "Can delete schedule change type model",
+        "content_type": 35,
+        "codename": "delete_schedulechangetypemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 140,
+    "fields": {
+        "name": "Can view schedule change type model",
+        "content_type": 35,
+        "codename": "view_schedulechangetypemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 141,
+    "fields": {
+        "name": "Can add annuaire settings model",
+        "content_type": 36,
+        "codename": "add_annuairesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 142,
+    "fields": {
+        "name": "Can change annuaire settings model",
+        "content_type": 36,
+        "codename": "change_annuairesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 143,
+    "fields": {
+        "name": "Can delete annuaire settings model",
+        "content_type": 36,
+        "codename": "delete_annuairesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 144,
+    "fields": {
+        "name": "Can view annuaire settings model",
+        "content_type": 36,
+        "codename": "view_annuairesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 145,
+    "fields": {
+        "name": "Can add infirmerie settings model",
+        "content_type": 37,
+        "codename": "add_infirmeriesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 146,
+    "fields": {
+        "name": "Can change infirmerie settings model",
+        "content_type": 37,
+        "codename": "change_infirmeriesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 147,
+    "fields": {
+        "name": "Can delete infirmerie settings model",
+        "content_type": 37,
+        "codename": "delete_infirmeriesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 148,
+    "fields": {
+        "name": "Can view infirmerie settings model",
+        "content_type": 37,
+        "codename": "view_infirmeriesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 149,
+    "fields": {
+        "name": "Can add passage",
+        "content_type": 38,
+        "codename": "add_passage"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 150,
+    "fields": {
+        "name": "Can change passage",
+        "content_type": 38,
+        "codename": "change_passage"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 151,
+    "fields": {
+        "name": "Can delete passage",
+        "content_type": 38,
+        "codename": "delete_passage"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 152,
+    "fields": {
+        "name": "Can view passage",
+        "content_type": 38,
+        "codename": "view_passage"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 153,
+    "fields": {
+        "name": "Can add appel",
+        "content_type": 39,
+        "codename": "add_appel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 154,
+    "fields": {
+        "name": "Can change appel",
+        "content_type": 39,
+        "codename": "change_appel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 155,
+    "fields": {
+        "name": "Can delete appel",
+        "content_type": 39,
+        "codename": "delete_appel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 156,
+    "fields": {
+        "name": "Can view appel",
+        "content_type": 39,
+        "codename": "view_appel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 157,
+    "fields": {
+        "name": "Can add appels settings model",
+        "content_type": 40,
+        "codename": "add_appelssettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 158,
+    "fields": {
+        "name": "Can change appels settings model",
+        "content_type": 40,
+        "codename": "change_appelssettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 159,
+    "fields": {
+        "name": "Can delete appels settings model",
+        "content_type": 40,
+        "codename": "delete_appelssettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 160,
+    "fields": {
+        "name": "Can view appels settings model",
+        "content_type": 40,
+        "codename": "view_appelssettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 161,
+    "fields": {
+        "name": "Can add motive model",
+        "content_type": 41,
+        "codename": "add_motivemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 162,
+    "fields": {
+        "name": "Can change motive model",
+        "content_type": 41,
+        "codename": "change_motivemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 163,
+    "fields": {
+        "name": "Can delete motive model",
+        "content_type": 41,
+        "codename": "delete_motivemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 164,
+    "fields": {
+        "name": "Can view motive model",
+        "content_type": 41,
+        "codename": "view_motivemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 165,
+    "fields": {
+        "name": "Can add object model",
+        "content_type": 42,
+        "codename": "add_objectmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 166,
+    "fields": {
+        "name": "Can change object model",
+        "content_type": 42,
+        "codename": "change_objectmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 167,
+    "fields": {
+        "name": "Can delete object model",
+        "content_type": 42,
+        "codename": "delete_objectmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 168,
+    "fields": {
+        "name": "Can view object model",
+        "content_type": 42,
+        "codename": "view_objectmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 169,
+    "fields": {
+        "name": "Can add absence",
+        "content_type": 43,
+        "codename": "add_absence"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 170,
+    "fields": {
+        "name": "Can change absence",
+        "content_type": 43,
+        "codename": "change_absence"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 171,
+    "fields": {
+        "name": "Can delete absence",
+        "content_type": 43,
+        "codename": "delete_absence"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 172,
+    "fields": {
+        "name": "Can view absence",
+        "content_type": 43,
+        "codename": "view_absence"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 173,
+    "fields": {
+        "name": "Can add motif absence",
+        "content_type": 44,
+        "codename": "add_motifabsence"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 174,
+    "fields": {
+        "name": "Can change motif absence",
+        "content_type": 44,
+        "codename": "change_motifabsence"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 175,
+    "fields": {
+        "name": "Can delete motif absence",
+        "content_type": 44,
+        "codename": "delete_motifabsence"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 176,
+    "fields": {
+        "name": "Can view motif absence",
+        "content_type": 44,
+        "codename": "view_motifabsence"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 177,
+    "fields": {
+        "name": "Can add absence prof settings model",
+        "content_type": 45,
+        "codename": "add_absenceprofsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 178,
+    "fields": {
+        "name": "Can change absence prof settings model",
+        "content_type": 45,
+        "codename": "change_absenceprofsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 179,
+    "fields": {
+        "name": "Can delete absence prof settings model",
+        "content_type": 45,
+        "codename": "delete_absenceprofsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 180,
+    "fields": {
+        "name": "Can view absence prof settings model",
+        "content_type": 45,
+        "codename": "view_absenceprofsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 181,
+    "fields": {
+        "name": "Can add cas attachment",
+        "content_type": 46,
+        "codename": "add_casattachment"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 182,
+    "fields": {
+        "name": "Can change cas attachment",
+        "content_type": 46,
+        "codename": "change_casattachment"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 183,
+    "fields": {
+        "name": "Can delete cas attachment",
+        "content_type": 46,
+        "codename": "delete_casattachment"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 184,
+    "fields": {
+        "name": "Can view cas attachment",
+        "content_type": 46,
+        "codename": "view_casattachment"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 185,
+    "fields": {
+        "name": "Can add cas eleve",
+        "content_type": 47,
+        "codename": "add_caseleve"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 186,
+    "fields": {
+        "name": "Can change cas eleve",
+        "content_type": 47,
+        "codename": "change_caseleve"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 187,
+    "fields": {
+        "name": "Can delete cas eleve",
+        "content_type": 47,
+        "codename": "delete_caseleve"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 188,
+    "fields": {
+        "name": "Can view cas eleve",
+        "content_type": 47,
+        "codename": "view_caseleve"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 189,
+    "fields": {
+        "name": "Can set sanction",
+        "content_type": 47,
+        "codename": "set_sanction"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 190,
+    "fields": {
+        "name": "Can ask sanction",
+        "content_type": 47,
+        "codename": "ask_sanction"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 191,
+    "fields": {
+        "name": "Can add dossier eleve settings model",
+        "content_type": 48,
+        "codename": "add_dossierelevesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 192,
+    "fields": {
+        "name": "Can change dossier eleve settings model",
+        "content_type": 48,
+        "codename": "change_dossierelevesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 193,
+    "fields": {
+        "name": "Can delete dossier eleve settings model",
+        "content_type": 48,
+        "codename": "delete_dossierelevesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 194,
+    "fields": {
+        "name": "Can view dossier eleve settings model",
+        "content_type": 48,
+        "codename": "view_dossierelevesettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 195,
+    "fields": {
+        "name": "Can add info eleve",
+        "content_type": 49,
+        "codename": "add_infoeleve"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 196,
+    "fields": {
+        "name": "Can change info eleve",
+        "content_type": 49,
+        "codename": "change_infoeleve"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 197,
+    "fields": {
+        "name": "Can delete info eleve",
+        "content_type": 49,
+        "codename": "delete_infoeleve"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 198,
+    "fields": {
+        "name": "Can view info eleve",
+        "content_type": 49,
+        "codename": "view_infoeleve"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 199,
+    "fields": {
+        "name": "Can add sanction decision disciplinaire",
+        "content_type": 50,
+        "codename": "add_sanctiondecisiondisciplinaire"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 200,
+    "fields": {
+        "name": "Can change sanction decision disciplinaire",
+        "content_type": 50,
+        "codename": "change_sanctiondecisiondisciplinaire"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 201,
+    "fields": {
+        "name": "Can delete sanction decision disciplinaire",
+        "content_type": 50,
+        "codename": "delete_sanctiondecisiondisciplinaire"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 202,
+    "fields": {
+        "name": "Can view sanction decision disciplinaire",
+        "content_type": 50,
+        "codename": "view_sanctiondecisiondisciplinaire"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 203,
+    "fields": {
+        "name": "Can add sanction statistics model",
+        "content_type": 51,
+        "codename": "add_sanctionstatisticsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 204,
+    "fields": {
+        "name": "Can change sanction statistics model",
+        "content_type": 51,
+        "codename": "change_sanctionstatisticsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 205,
+    "fields": {
+        "name": "Can delete sanction statistics model",
+        "content_type": 51,
+        "codename": "delete_sanctionstatisticsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 206,
+    "fields": {
+        "name": "Can view sanction statistics model",
+        "content_type": 51,
+        "codename": "view_sanctionstatisticsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 207,
+    "fields": {
+        "name": "Can add notify sanction model",
+        "content_type": 52,
+        "codename": "add_notifysanctionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 208,
+    "fields": {
+        "name": "Can change notify sanction model",
+        "content_type": 52,
+        "codename": "change_notifysanctionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 209,
+    "fields": {
+        "name": "Can delete notify sanction model",
+        "content_type": 52,
+        "codename": "delete_notifysanctionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 210,
+    "fields": {
+        "name": "Can view notify sanction model",
+        "content_type": 52,
+        "codename": "view_notifysanctionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 211,
+    "fields": {
+        "name": "Can add info statistics model",
+        "content_type": 53,
+        "codename": "add_infostatisticsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 212,
+    "fields": {
+        "name": "Can change info statistics model",
+        "content_type": 53,
+        "codename": "change_infostatisticsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 213,
+    "fields": {
+        "name": "Can delete info statistics model",
+        "content_type": 53,
+        "codename": "delete_infostatisticsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 214,
+    "fields": {
+        "name": "Can view info statistics model",
+        "content_type": 53,
+        "codename": "view_infostatisticsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 215,
+    "fields": {
+        "name": "Can add group case model",
+        "content_type": 54,
+        "codename": "add_groupcasemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 216,
+    "fields": {
+        "name": "Can change group case model",
+        "content_type": 54,
+        "codename": "change_groupcasemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 217,
+    "fields": {
+        "name": "Can delete group case model",
+        "content_type": 54,
+        "codename": "delete_groupcasemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 218,
+    "fields": {
+        "name": "Can view group case model",
+        "content_type": 54,
+        "codename": "view_groupcasemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 219,
+    "fields": {
+        "name": "Can add email attachment",
+        "content_type": 55,
+        "codename": "add_emailattachment"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 220,
+    "fields": {
+        "name": "Can change email attachment",
+        "content_type": 55,
+        "codename": "change_emailattachment"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 221,
+    "fields": {
+        "name": "Can delete email attachment",
+        "content_type": 55,
+        "codename": "delete_emailattachment"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 222,
+    "fields": {
+        "name": "Can view email attachment",
+        "content_type": 55,
+        "codename": "view_emailattachment"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 223,
+    "fields": {
+        "name": "Can add email notification",
+        "content_type": 56,
+        "codename": "add_emailnotification"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 224,
+    "fields": {
+        "name": "Can change email notification",
+        "content_type": 56,
+        "codename": "change_emailnotification"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 225,
+    "fields": {
+        "name": "Can delete email notification",
+        "content_type": 56,
+        "codename": "delete_emailnotification"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 226,
+    "fields": {
+        "name": "Can view email notification",
+        "content_type": 56,
+        "codename": "view_emailnotification"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 227,
+    "fields": {
+        "name": "Can access to mail notification",
+        "content_type": 56,
+        "codename": "access_mail_notification"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 228,
+    "fields": {
+        "name": "Can add email notification settings model",
+        "content_type": 57,
+        "codename": "add_emailnotificationsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 229,
+    "fields": {
+        "name": "Can change email notification settings model",
+        "content_type": 57,
+        "codename": "change_emailnotificationsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 230,
+    "fields": {
+        "name": "Can delete email notification settings model",
+        "content_type": 57,
+        "codename": "delete_emailnotificationsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 231,
+    "fields": {
+        "name": "Can view email notification settings model",
+        "content_type": 57,
+        "codename": "view_emailnotificationsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 232,
+    "fields": {
+        "name": "Can add email sender",
+        "content_type": 58,
+        "codename": "add_emailsender"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 233,
+    "fields": {
+        "name": "Can change email sender",
+        "content_type": 58,
+        "codename": "change_emailsender"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 234,
+    "fields": {
+        "name": "Can delete email sender",
+        "content_type": 58,
+        "codename": "delete_emailsender"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 235,
+    "fields": {
+        "name": "Can view email sender",
+        "content_type": 58,
+        "codename": "view_emailsender"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 236,
+    "fields": {
+        "name": "Can add email tag",
+        "content_type": 59,
+        "codename": "add_emailtag"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 237,
+    "fields": {
+        "name": "Can change email tag",
+        "content_type": 59,
+        "codename": "change_emailtag"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 238,
+    "fields": {
+        "name": "Can delete email tag",
+        "content_type": 59,
+        "codename": "delete_emailtag"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 239,
+    "fields": {
+        "name": "Can view email tag",
+        "content_type": 59,
+        "codename": "view_emailtag"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 240,
+    "fields": {
+        "name": "Can add other email group model",
+        "content_type": 60,
+        "codename": "add_otheremailgroupmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 241,
+    "fields": {
+        "name": "Can change other email group model",
+        "content_type": 60,
+        "codename": "change_otheremailgroupmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 242,
+    "fields": {
+        "name": "Can delete other email group model",
+        "content_type": 60,
+        "codename": "delete_otheremailgroupmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 243,
+    "fields": {
+        "name": "Can view other email group model",
+        "content_type": 60,
+        "codename": "view_otheremailgroupmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 244,
+    "fields": {
+        "name": "Can add other email model",
+        "content_type": 61,
+        "codename": "add_otheremailmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 245,
+    "fields": {
+        "name": "Can change other email model",
+        "content_type": 61,
+        "codename": "change_otheremailmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 246,
+    "fields": {
+        "name": "Can delete other email model",
+        "content_type": 61,
+        "codename": "delete_otheremailmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 247,
+    "fields": {
+        "name": "Can view other email model",
+        "content_type": 61,
+        "codename": "view_otheremailmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 248,
+    "fields": {
+        "name": "Can add choice model",
+        "content_type": 62,
+        "codename": "add_choicemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 249,
+    "fields": {
+        "name": "Can change choice model",
+        "content_type": 62,
+        "codename": "change_choicemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 250,
+    "fields": {
+        "name": "Can delete choice model",
+        "content_type": 62,
+        "codename": "delete_choicemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 251,
+    "fields": {
+        "name": "Can view choice model",
+        "content_type": 62,
+        "codename": "view_choicemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 252,
+    "fields": {
+        "name": "Can add mail answer model",
+        "content_type": 63,
+        "codename": "add_mailanswermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 253,
+    "fields": {
+        "name": "Can change mail answer model",
+        "content_type": 63,
+        "codename": "change_mailanswermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 254,
+    "fields": {
+        "name": "Can delete mail answer model",
+        "content_type": 63,
+        "codename": "delete_mailanswermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 255,
+    "fields": {
+        "name": "Can view mail answer model",
+        "content_type": 63,
+        "codename": "view_mailanswermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 256,
+    "fields": {
+        "name": "Can add mail answer settings model",
+        "content_type": 64,
+        "codename": "add_mailanswersettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 257,
+    "fields": {
+        "name": "Can change mail answer settings model",
+        "content_type": 64,
+        "codename": "change_mailanswersettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 258,
+    "fields": {
+        "name": "Can delete mail answer settings model",
+        "content_type": 64,
+        "codename": "delete_mailanswersettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 259,
+    "fields": {
+        "name": "Can view mail answer settings model",
+        "content_type": 64,
+        "codename": "view_mailanswersettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 260,
+    "fields": {
+        "name": "Can add mail template model",
+        "content_type": 65,
+        "codename": "add_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 261,
+    "fields": {
+        "name": "Can change mail template model",
+        "content_type": 65,
+        "codename": "change_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 262,
+    "fields": {
+        "name": "Can delete mail template model",
+        "content_type": 65,
+        "codename": "delete_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 263,
+    "fields": {
+        "name": "Can view mail template model",
+        "content_type": 65,
+        "codename": "view_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 264,
+    "fields": {
+        "name": "Can add option model",
+        "content_type": 66,
+        "codename": "add_optionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 265,
+    "fields": {
+        "name": "Can change option model",
+        "content_type": 66,
+        "codename": "change_optionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 266,
+    "fields": {
+        "name": "Can delete option model",
+        "content_type": 66,
+        "codename": "delete_optionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 267,
+    "fields": {
+        "name": "Can view option model",
+        "content_type": 66,
+        "codename": "view_optionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 268,
+    "fields": {
+        "name": "Can add lesson model",
+        "content_type": 67,
+        "codename": "add_lessonmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 269,
+    "fields": {
+        "name": "Can change lesson model",
+        "content_type": 67,
+        "codename": "change_lessonmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 270,
+    "fields": {
+        "name": "Can delete lesson model",
+        "content_type": 67,
+        "codename": "delete_lessonmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 271,
+    "fields": {
+        "name": "Can view lesson model",
+        "content_type": 67,
+        "codename": "view_lessonmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 272,
+    "fields": {
+        "name": "Can add period model",
+        "content_type": 68,
+        "codename": "add_periodmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 273,
+    "fields": {
+        "name": "Can change period model",
+        "content_type": 68,
+        "codename": "change_periodmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 274,
+    "fields": {
+        "name": "Can delete period model",
+        "content_type": 68,
+        "codename": "delete_periodmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 275,
+    "fields": {
+        "name": "Can view period model",
+        "content_type": 68,
+        "codename": "view_periodmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 276,
+    "fields": {
+        "name": "Can add student absence teacher settings model",
+        "content_type": 69,
+        "codename": "add_studentabsenceteachersettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 277,
+    "fields": {
+        "name": "Can change student absence teacher settings model",
+        "content_type": 69,
+        "codename": "change_studentabsenceteachersettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 278,
+    "fields": {
+        "name": "Can delete student absence teacher settings model",
+        "content_type": 69,
+        "codename": "delete_studentabsenceteachersettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 279,
+    "fields": {
+        "name": "Can view student absence teacher settings model",
+        "content_type": 69,
+        "codename": "view_studentabsenceteachersettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 280,
+    "fields": {
+        "name": "Can add student absence teacher model",
+        "content_type": 70,
+        "codename": "add_studentabsenceteachermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 281,
+    "fields": {
+        "name": "Can change student absence teacher model",
+        "content_type": 70,
+        "codename": "change_studentabsenceteachermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 282,
+    "fields": {
+        "name": "Can delete student absence teacher model",
+        "content_type": 70,
+        "codename": "delete_studentabsenceteachermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 283,
+    "fields": {
+        "name": "Can view student absence teacher model",
+        "content_type": 70,
+        "codename": "view_studentabsenceteachermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 284,
+    "fields": {
+        "name": "Can add justification model",
+        "content_type": 71,
+        "codename": "add_justificationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 285,
+    "fields": {
+        "name": "Can change justification model",
+        "content_type": 71,
+        "codename": "change_justificationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 286,
+    "fields": {
+        "name": "Can delete justification model",
+        "content_type": 71,
+        "codename": "delete_justificationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 287,
+    "fields": {
+        "name": "Can view justification model",
+        "content_type": 71,
+        "codename": "view_justificationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 288,
+    "fields": {
+        "name": "Can add period educ model",
+        "content_type": 72,
+        "codename": "add_periodeducmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 289,
+    "fields": {
+        "name": "Can change period educ model",
+        "content_type": 72,
+        "codename": "change_periodeducmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 290,
+    "fields": {
+        "name": "Can delete period educ model",
+        "content_type": 72,
+        "codename": "delete_periodeducmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 291,
+    "fields": {
+        "name": "Can view period educ model",
+        "content_type": 72,
+        "codename": "view_periodeducmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 292,
+    "fields": {
+        "name": "Can add student absence educ model",
+        "content_type": 73,
+        "codename": "add_studentabsenceeducmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 293,
+    "fields": {
+        "name": "Can change student absence educ model",
+        "content_type": 73,
+        "codename": "change_studentabsenceeducmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 294,
+    "fields": {
+        "name": "Can delete student absence educ model",
+        "content_type": 73,
+        "codename": "delete_studentabsenceeducmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 295,
+    "fields": {
+        "name": "Can view student absence educ model",
+        "content_type": 73,
+        "codename": "view_studentabsenceeducmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 296,
+    "fields": {
+        "name": "Can add just motive model",
+        "content_type": 74,
+        "codename": "add_justmotivemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 297,
+    "fields": {
+        "name": "Can change just motive model",
+        "content_type": 74,
+        "codename": "change_justmotivemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 298,
+    "fields": {
+        "name": "Can delete just motive model",
+        "content_type": 74,
+        "codename": "delete_justmotivemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 299,
+    "fields": {
+        "name": "Can view just motive model",
+        "content_type": 74,
+        "codename": "view_justmotivemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 300,
+    "fields": {
+        "name": "Can add mail template model",
+        "content_type": 75,
+        "codename": "add_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 301,
+    "fields": {
+        "name": "Can change mail template model",
+        "content_type": 75,
+        "codename": "change_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 302,
+    "fields": {
+        "name": "Can delete mail template model",
+        "content_type": 75,
+        "codename": "delete_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 303,
+    "fields": {
+        "name": "Can view mail template model",
+        "content_type": 75,
+        "codename": "view_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 304,
+    "fields": {
+        "name": "Can add mail trigger model",
+        "content_type": 76,
+        "codename": "add_mailtriggermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 305,
+    "fields": {
+        "name": "Can change mail trigger model",
+        "content_type": 76,
+        "codename": "change_mailtriggermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 306,
+    "fields": {
+        "name": "Can delete mail trigger model",
+        "content_type": 76,
+        "codename": "delete_mailtriggermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 307,
+    "fields": {
+        "name": "Can view mail trigger model",
+        "content_type": 76,
+        "codename": "view_mailtriggermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 308,
+    "fields": {
+        "name": "Can add sanction trigger model",
+        "content_type": 77,
+        "codename": "add_sanctiontriggermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 309,
+    "fields": {
+        "name": "Can change sanction trigger model",
+        "content_type": 77,
+        "codename": "change_sanctiontriggermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 310,
+    "fields": {
+        "name": "Can delete sanction trigger model",
+        "content_type": 77,
+        "codename": "delete_sanctiontriggermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 311,
+    "fields": {
+        "name": "Can view sanction trigger model",
+        "content_type": 77,
+        "codename": "view_sanctiontriggermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 312,
+    "fields": {
+        "name": "Can add lateness settings model",
+        "content_type": 78,
+        "codename": "add_latenesssettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 313,
+    "fields": {
+        "name": "Can change lateness settings model",
+        "content_type": 78,
+        "codename": "change_latenesssettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 314,
+    "fields": {
+        "name": "Can delete lateness settings model",
+        "content_type": 78,
+        "codename": "delete_latenesssettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 315,
+    "fields": {
+        "name": "Can view lateness settings model",
+        "content_type": 78,
+        "codename": "view_latenesssettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 316,
+    "fields": {
+        "name": "Can add lateness model",
+        "content_type": 79,
+        "codename": "add_latenessmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 317,
+    "fields": {
+        "name": "Can change lateness model",
+        "content_type": 79,
+        "codename": "change_latenessmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 318,
+    "fields": {
+        "name": "Can delete lateness model",
+        "content_type": 79,
+        "codename": "delete_latenessmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 319,
+    "fields": {
+        "name": "Can view lateness model",
+        "content_type": 79,
+        "codename": "view_latenessmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 320,
+    "fields": {
+        "name": "Can add mail template model",
+        "content_type": 80,
+        "codename": "add_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 321,
+    "fields": {
+        "name": "Can change mail template model",
+        "content_type": 80,
+        "codename": "change_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 322,
+    "fields": {
+        "name": "Can delete mail template model",
+        "content_type": 80,
+        "codename": "delete_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 323,
+    "fields": {
+        "name": "Can view mail template model",
+        "content_type": 80,
+        "codename": "view_mailtemplatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 324,
+    "fields": {
+        "name": "Can add assessment model",
+        "content_type": 81,
+        "codename": "add_assessmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 325,
+    "fields": {
+        "name": "Can change assessment model",
+        "content_type": 81,
+        "codename": "change_assessmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 326,
+    "fields": {
+        "name": "Can delete assessment model",
+        "content_type": 81,
+        "codename": "delete_assessmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 327,
+    "fields": {
+        "name": "Can view assessment model",
+        "content_type": 81,
+        "codename": "view_assessmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 328,
+    "fields": {
+        "name": "Can add branch model",
+        "content_type": 82,
+        "codename": "add_branchmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 329,
+    "fields": {
+        "name": "Can change branch model",
+        "content_type": 82,
+        "codename": "change_branchmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 330,
+    "fields": {
+        "name": "Can delete branch model",
+        "content_type": 82,
+        "codename": "delete_branchmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 331,
+    "fields": {
+        "name": "Can view branch model",
+        "content_type": 82,
+        "codename": "view_branchmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 332,
+    "fields": {
+        "name": "Can add disorder model",
+        "content_type": 83,
+        "codename": "add_disordermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 333,
+    "fields": {
+        "name": "Can change disorder model",
+        "content_type": 83,
+        "codename": "change_disordermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 334,
+    "fields": {
+        "name": "Can delete disorder model",
+        "content_type": 83,
+        "codename": "delete_disordermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 335,
+    "fields": {
+        "name": "Can view disorder model",
+        "content_type": 83,
+        "codename": "view_disordermodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 336,
+    "fields": {
+        "name": "Can add disorder response model",
+        "content_type": 84,
+        "codename": "add_disorderresponsemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 337,
+    "fields": {
+        "name": "Can change disorder response model",
+        "content_type": 84,
+        "codename": "change_disorderresponsemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 338,
+    "fields": {
+        "name": "Can delete disorder response model",
+        "content_type": 84,
+        "codename": "delete_disorderresponsemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 339,
+    "fields": {
+        "name": "Can view disorder response model",
+        "content_type": 84,
+        "codename": "view_disorderresponsemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 340,
+    "fields": {
+        "name": "Can add pia settings model",
+        "content_type": 85,
+        "codename": "add_piasettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 341,
+    "fields": {
+        "name": "Can change pia settings model",
+        "content_type": 85,
+        "codename": "change_piasettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 342,
+    "fields": {
+        "name": "Can delete pia settings model",
+        "content_type": 85,
+        "codename": "delete_piasettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 343,
+    "fields": {
+        "name": "Can view pia settings model",
+        "content_type": 85,
+        "codename": "view_piasettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 344,
+    "fields": {
+        "name": "Can add pia model",
+        "content_type": 86,
+        "codename": "add_piamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 345,
+    "fields": {
+        "name": "Can change pia model",
+        "content_type": 86,
+        "codename": "change_piamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 346,
+    "fields": {
+        "name": "Can delete pia model",
+        "content_type": 86,
+        "codename": "delete_piamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 347,
+    "fields": {
+        "name": "Can view pia model",
+        "content_type": 86,
+        "codename": "view_piamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 348,
+    "fields": {
+        "name": "Can add schedule adjustment model",
+        "content_type": 87,
+        "codename": "add_scheduleadjustmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 349,
+    "fields": {
+        "name": "Can change schedule adjustment model",
+        "content_type": 87,
+        "codename": "change_scheduleadjustmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 350,
+    "fields": {
+        "name": "Can delete schedule adjustment model",
+        "content_type": 87,
+        "codename": "delete_scheduleadjustmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 351,
+    "fields": {
+        "name": "Can view schedule adjustment model",
+        "content_type": 87,
+        "codename": "view_scheduleadjustmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 352,
+    "fields": {
+        "name": "Can add class council pia model",
+        "content_type": 88,
+        "codename": "add_classcouncilpiamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 353,
+    "fields": {
+        "name": "Can change class council pia model",
+        "content_type": 88,
+        "codename": "change_classcouncilpiamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 354,
+    "fields": {
+        "name": "Can delete class council pia model",
+        "content_type": 88,
+        "codename": "delete_classcouncilpiamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 355,
+    "fields": {
+        "name": "Can view class council pia model",
+        "content_type": 88,
+        "codename": "view_classcouncilpiamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 356,
+    "fields": {
+        "name": "Can add branch goal item model",
+        "content_type": 89,
+        "codename": "add_branchgoalitemmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 357,
+    "fields": {
+        "name": "Can change branch goal item model",
+        "content_type": 89,
+        "codename": "change_branchgoalitemmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 358,
+    "fields": {
+        "name": "Can delete branch goal item model",
+        "content_type": 89,
+        "codename": "delete_branchgoalitemmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 359,
+    "fields": {
+        "name": "Can view branch goal item model",
+        "content_type": 89,
+        "codename": "view_branchgoalitemmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 360,
+    "fields": {
+        "name": "Can add cross goal item model",
+        "content_type": 90,
+        "codename": "add_crossgoalitemmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 361,
+    "fields": {
+        "name": "Can change cross goal item model",
+        "content_type": 90,
+        "codename": "change_crossgoalitemmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 362,
+    "fields": {
+        "name": "Can delete cross goal item model",
+        "content_type": 90,
+        "codename": "delete_crossgoalitemmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 363,
+    "fields": {
+        "name": "Can view cross goal item model",
+        "content_type": 90,
+        "codename": "view_crossgoalitemmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 364,
+    "fields": {
+        "name": "Can add cross goal model",
+        "content_type": 91,
+        "codename": "add_crossgoalmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 365,
+    "fields": {
+        "name": "Can change cross goal model",
+        "content_type": 91,
+        "codename": "change_crossgoalmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 366,
+    "fields": {
+        "name": "Can delete cross goal model",
+        "content_type": 91,
+        "codename": "delete_crossgoalmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 367,
+    "fields": {
+        "name": "Can view cross goal model",
+        "content_type": 91,
+        "codename": "view_crossgoalmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 368,
+    "fields": {
+        "name": "Can add branch goal model",
+        "content_type": 92,
+        "codename": "add_branchgoalmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 369,
+    "fields": {
+        "name": "Can change branch goal model",
+        "content_type": 92,
+        "codename": "change_branchgoalmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 370,
+    "fields": {
+        "name": "Can delete branch goal model",
+        "content_type": 92,
+        "codename": "delete_branchgoalmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 371,
+    "fields": {
+        "name": "Can view branch goal model",
+        "content_type": 92,
+        "codename": "view_branchgoalmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 372,
+    "fields": {
+        "name": "Can add attachment model",
+        "content_type": 93,
+        "codename": "add_attachmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 373,
+    "fields": {
+        "name": "Can change attachment model",
+        "content_type": 93,
+        "codename": "change_attachmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 374,
+    "fields": {
+        "name": "Can delete attachment model",
+        "content_type": 93,
+        "codename": "delete_attachmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 375,
+    "fields": {
+        "name": "Can view attachment model",
+        "content_type": 93,
+        "codename": "view_attachmentmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 376,
+    "fields": {
+        "name": "Can add student project model",
+        "content_type": 94,
+        "codename": "add_studentprojectmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 377,
+    "fields": {
+        "name": "Can change student project model",
+        "content_type": 94,
+        "codename": "change_studentprojectmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 378,
+    "fields": {
+        "name": "Can delete student project model",
+        "content_type": 94,
+        "codename": "delete_studentprojectmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 379,
+    "fields": {
+        "name": "Can view student project model",
+        "content_type": 94,
+        "codename": "view_studentprojectmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 380,
+    "fields": {
+        "name": "Can add parents opinion model",
+        "content_type": 95,
+        "codename": "add_parentsopinionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 381,
+    "fields": {
+        "name": "Can change parents opinion model",
+        "content_type": 95,
+        "codename": "change_parentsopinionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 382,
+    "fields": {
+        "name": "Can delete parents opinion model",
+        "content_type": 95,
+        "codename": "delete_parentsopinionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 383,
+    "fields": {
+        "name": "Can view parents opinion model",
+        "content_type": 95,
+        "codename": "view_parentsopinionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 384,
+    "fields": {
+        "name": "Can add resource difficulty model",
+        "content_type": 96,
+        "codename": "add_resourcedifficultymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 385,
+    "fields": {
+        "name": "Can change resource difficulty model",
+        "content_type": 96,
+        "codename": "change_resourcedifficultymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 386,
+    "fields": {
+        "name": "Can delete resource difficulty model",
+        "content_type": 96,
+        "codename": "delete_resourcedifficultymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 387,
+    "fields": {
+        "name": "Can view resource difficulty model",
+        "content_type": 96,
+        "codename": "view_resourcedifficultymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 388,
+    "fields": {
+        "name": "Can add student state model",
+        "content_type": 97,
+        "codename": "add_studentstatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 389,
+    "fields": {
+        "name": "Can change student state model",
+        "content_type": 97,
+        "codename": "change_studentstatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 390,
+    "fields": {
+        "name": "Can delete student state model",
+        "content_type": 97,
+        "codename": "delete_studentstatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 391,
+    "fields": {
+        "name": "Can view student state model",
+        "content_type": 97,
+        "codename": "view_studentstatemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 392,
+    "fields": {
+        "name": "Can add other statement model",
+        "content_type": 98,
+        "codename": "add_otherstatementmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 393,
+    "fields": {
+        "name": "Can change other statement model",
+        "content_type": 98,
+        "codename": "change_otherstatementmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 394,
+    "fields": {
+        "name": "Can delete other statement model",
+        "content_type": 98,
+        "codename": "delete_otherstatementmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 395,
+    "fields": {
+        "name": "Can view other statement model",
+        "content_type": 98,
+        "codename": "view_otherstatementmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 396,
+    "fields": {
+        "name": "Can add log pia model",
+        "content_type": 99,
+        "codename": "add_logpiamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 397,
+    "fields": {
+        "name": "Can change log pia model",
+        "content_type": 99,
+        "codename": "change_logpiamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 398,
+    "fields": {
+        "name": "Can delete log pia model",
+        "content_type": 99,
+        "codename": "delete_logpiamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 399,
+    "fields": {
+        "name": "Can view log pia model",
+        "content_type": 99,
+        "codename": "view_logpiamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 400,
+    "fields": {
+        "name": "Can add disorder response category model",
+        "content_type": 100,
+        "codename": "add_disorderresponsecategorymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 401,
+    "fields": {
+        "name": "Can change disorder response category model",
+        "content_type": 100,
+        "codename": "change_disorderresponsecategorymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 402,
+    "fields": {
+        "name": "Can delete disorder response category model",
+        "content_type": 100,
+        "codename": "delete_disorderresponsecategorymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 403,
+    "fields": {
+        "name": "Can view disorder response category model",
+        "content_type": 100,
+        "codename": "view_disorderresponsecategorymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 404,
+    "fields": {
+        "name": "Can add selected disorder response model",
+        "content_type": 101,
+        "codename": "add_selecteddisorderresponsemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 405,
+    "fields": {
+        "name": "Can change selected disorder response model",
+        "content_type": 101,
+        "codename": "change_selecteddisorderresponsemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 406,
+    "fields": {
+        "name": "Can delete selected disorder response model",
+        "content_type": 101,
+        "codename": "delete_selecteddisorderresponsemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 407,
+    "fields": {
+        "name": "Can view selected disorder response model",
+        "content_type": 101,
+        "codename": "view_selecteddisorderresponsemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 408,
+    "fields": {
+        "name": "Can add disorder care model",
+        "content_type": 102,
+        "codename": "add_disordercaremodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 409,
+    "fields": {
+        "name": "Can change disorder care model",
+        "content_type": 102,
+        "codename": "change_disordercaremodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 410,
+    "fields": {
+        "name": "Can delete disorder care model",
+        "content_type": 102,
+        "codename": "delete_disordercaremodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 411,
+    "fields": {
+        "name": "Can view disorder care model",
+        "content_type": 102,
+        "codename": "view_disordercaremodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 412,
+    "fields": {
+        "name": "Can add selected disorder response new model",
+        "content_type": 103,
+        "codename": "add_selecteddisorderresponsenewmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 413,
+    "fields": {
+        "name": "Can change selected disorder response new model",
+        "content_type": 103,
+        "codename": "change_selecteddisorderresponsenewmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 414,
+    "fields": {
+        "name": "Can delete selected disorder response new model",
+        "content_type": 103,
+        "codename": "delete_selecteddisorderresponsenewmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 415,
+    "fields": {
+        "name": "Can view selected disorder response new model",
+        "content_type": 103,
+        "codename": "view_selecteddisorderresponsenewmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 416,
+    "fields": {
+        "name": "Can add schedule adjustment plan model",
+        "content_type": 104,
+        "codename": "add_scheduleadjustmentplanmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 417,
+    "fields": {
+        "name": "Can change schedule adjustment plan model",
+        "content_type": 104,
+        "codename": "change_scheduleadjustmentplanmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 418,
+    "fields": {
+        "name": "Can delete schedule adjustment plan model",
+        "content_type": 104,
+        "codename": "delete_scheduleadjustmentplanmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 419,
+    "fields": {
+        "name": "Can view schedule adjustment plan model",
+        "content_type": 104,
+        "codename": "view_scheduleadjustmentplanmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 420,
+    "fields": {
+        "name": "Can add other adjustments model",
+        "content_type": 105,
+        "codename": "add_otheradjustmentsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 421,
+    "fields": {
+        "name": "Can change other adjustments model",
+        "content_type": 105,
+        "codename": "change_otheradjustmentsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 422,
+    "fields": {
+        "name": "Can delete other adjustments model",
+        "content_type": 105,
+        "codename": "delete_otheradjustmentsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 423,
+    "fields": {
+        "name": "Can view other adjustments model",
+        "content_type": 105,
+        "codename": "view_otheradjustmentsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 424,
+    "fields": {
+        "name": "Can add course reinforcement model",
+        "content_type": 106,
+        "codename": "add_coursereinforcementmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 425,
+    "fields": {
+        "name": "Can change course reinforcement model",
+        "content_type": 106,
+        "codename": "change_coursereinforcementmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 426,
+    "fields": {
+        "name": "Can delete course reinforcement model",
+        "content_type": 106,
+        "codename": "delete_coursereinforcementmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 427,
+    "fields": {
+        "name": "Can view course reinforcement model",
+        "content_type": 106,
+        "codename": "view_coursereinforcementmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 428,
+    "fields": {
+        "name": "Can add activity support model",
+        "content_type": 107,
+        "codename": "add_activitysupportmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 429,
+    "fields": {
+        "name": "Can change activity support model",
+        "content_type": 107,
+        "codename": "change_activitysupportmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 430,
+    "fields": {
+        "name": "Can delete activity support model",
+        "content_type": 107,
+        "codename": "delete_activitysupportmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 431,
+    "fields": {
+        "name": "Can view activity support model",
+        "content_type": 107,
+        "codename": "view_activitysupportmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 432,
+    "fields": {
+        "name": "Can add intermediate evaluation model",
+        "content_type": 108,
+        "codename": "add_intermediateevaluationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 433,
+    "fields": {
+        "name": "Can change intermediate evaluation model",
+        "content_type": 108,
+        "codename": "change_intermediateevaluationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 434,
+    "fields": {
+        "name": "Can delete intermediate evaluation model",
+        "content_type": 108,
+        "codename": "delete_intermediateevaluationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 435,
+    "fields": {
+        "name": "Can view intermediate evaluation model",
+        "content_type": 108,
+        "codename": "view_intermediateevaluationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 436,
+    "fields": {
+        "name": "Can add overwrite data model",
+        "content_type": 109,
+        "codename": "add_overwritedatamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 437,
+    "fields": {
+        "name": "Can change overwrite data model",
+        "content_type": 109,
+        "codename": "change_overwritedatamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 438,
+    "fields": {
+        "name": "Can delete overwrite data model",
+        "content_type": 109,
+        "codename": "delete_overwritedatamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 439,
+    "fields": {
+        "name": "Can view overwrite data model",
+        "content_type": 109,
+        "codename": "view_overwritedatamodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 440,
+    "fields": {
+        "name": "Can add template selection model",
+        "content_type": 110,
+        "codename": "add_templateselectionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 441,
+    "fields": {
+        "name": "Can change template selection model",
+        "content_type": 110,
+        "codename": "change_templateselectionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 442,
+    "fields": {
+        "name": "Can delete template selection model",
+        "content_type": 110,
+        "codename": "delete_templateselectionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 443,
+    "fields": {
+        "name": "Can view template selection model",
+        "content_type": 110,
+        "codename": "view_templateselectionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 444,
+    "fields": {
+        "name": "Can add pro eco write model",
+        "content_type": 111,
+        "codename": "add_proecowritemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 445,
+    "fields": {
+        "name": "Can change pro eco write model",
+        "content_type": 111,
+        "codename": "change_proecowritemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 446,
+    "fields": {
+        "name": "Can delete pro eco write model",
+        "content_type": 111,
+        "codename": "delete_proecowritemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 447,
+    "fields": {
+        "name": "Can view pro eco write model",
+        "content_type": 111,
+        "codename": "view_proecowritemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 448,
+    "fields": {
+        "name": "Can add meal model",
+        "content_type": 112,
+        "codename": "add_mealmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 449,
+    "fields": {
+        "name": "Can change meal model",
+        "content_type": 112,
+        "codename": "change_mealmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 450,
+    "fields": {
+        "name": "Can delete meal model",
+        "content_type": 112,
+        "codename": "delete_mealmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 451,
+    "fields": {
+        "name": "Can view meal model",
+        "content_type": 112,
+        "codename": "view_mealmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 452,
+    "fields": {
+        "name": "Can add reservation model",
+        "content_type": 113,
+        "codename": "add_reservationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 453,
+    "fields": {
+        "name": "Can change reservation model",
+        "content_type": 113,
+        "codename": "change_reservationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 454,
+    "fields": {
+        "name": "Can delete reservation model",
+        "content_type": 113,
+        "codename": "delete_reservationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 455,
+    "fields": {
+        "name": "Can view reservation model",
+        "content_type": 113,
+        "codename": "view_reservationmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 456,
+    "fields": {
+        "name": "Can add classe group model",
+        "content_type": 114,
+        "codename": "add_classegroupmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 457,
+    "fields": {
+        "name": "Can change classe group model",
+        "content_type": 114,
+        "codename": "change_classegroupmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 458,
+    "fields": {
+        "name": "Can delete classe group model",
+        "content_type": 114,
+        "codename": "delete_classegroupmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 459,
+    "fields": {
+        "name": "Can view classe group model",
+        "content_type": 114,
+        "codename": "view_classegroupmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 460,
+    "fields": {
+        "name": "Can add scholar year model",
+        "content_type": 115,
+        "codename": "add_scholaryearmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 461,
+    "fields": {
+        "name": "Can change scholar year model",
+        "content_type": 115,
+        "codename": "change_scholaryearmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 462,
+    "fields": {
+        "name": "Can delete scholar year model",
+        "content_type": 115,
+        "codename": "delete_scholaryearmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 463,
+    "fields": {
+        "name": "Can view scholar year model",
+        "content_type": 115,
+        "codename": "view_scholaryearmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 464,
+    "fields": {
+        "name": "Can add student level course model",
+        "content_type": 116,
+        "codename": "add_studentlevelcoursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 465,
+    "fields": {
+        "name": "Can change student level course model",
+        "content_type": 116,
+        "codename": "change_studentlevelcoursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 466,
+    "fields": {
+        "name": "Can delete student level course model",
+        "content_type": 116,
+        "codename": "delete_studentlevelcoursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 467,
+    "fields": {
+        "name": "Can view student level course model",
+        "content_type": 116,
+        "codename": "view_studentlevelcoursemodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 468,
+    "fields": {
+        "name": "Can add student level model",
+        "content_type": 117,
+        "codename": "add_studentlevelmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 469,
+    "fields": {
+        "name": "Can change student level model",
+        "content_type": 117,
+        "codename": "change_studentlevelmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 470,
+    "fields": {
+        "name": "Can delete student level model",
+        "content_type": 117,
+        "codename": "delete_studentlevelmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 471,
+    "fields": {
+        "name": "Can view student level model",
+        "content_type": 117,
+        "codename": "view_studentlevelmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 472,
+    "fields": {
+        "name": "Can add activity model",
+        "content_type": 118,
+        "codename": "add_activitymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 473,
+    "fields": {
+        "name": "Can change activity model",
+        "content_type": 118,
+        "codename": "change_activitymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 474,
+    "fields": {
+        "name": "Can delete activity model",
+        "content_type": 118,
+        "codename": "delete_activitymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 475,
+    "fields": {
+        "name": "Can view activity model",
+        "content_type": 118,
+        "codename": "view_activitymodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 476,
+    "fields": {
+        "name": "Can add afterschool settings model",
+        "content_type": 119,
+        "codename": "add_afterschoolsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 477,
+    "fields": {
+        "name": "Can change afterschool settings model",
+        "content_type": 119,
+        "codename": "change_afterschoolsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 478,
+    "fields": {
+        "name": "Can delete afterschool settings model",
+        "content_type": 119,
+        "codename": "delete_afterschoolsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 479,
+    "fields": {
+        "name": "Can view afterschool settings model",
+        "content_type": 119,
+        "codename": "view_afterschoolsettingsmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 480,
+    "fields": {
+        "name": "Can add activity subscription model",
+        "content_type": 120,
+        "codename": "add_activitysubscriptionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 481,
+    "fields": {
+        "name": "Can change activity subscription model",
+        "content_type": 120,
+        "codename": "change_activitysubscriptionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 482,
+    "fields": {
+        "name": "Can delete activity subscription model",
+        "content_type": 120,
+        "codename": "delete_activitysubscriptionmodel"
+    }
+},
+{
+    "model": "auth.permission",
+    "pk": 483,
+    "fields": {
+        "name": "Can view activity subscription model",
+        "content_type": 120,
+        "codename": "view_activitysubscriptionmodel"
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 1,
+    "fields": {
+        "name": "sysadmin",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 2,
+    "fields": {
+        "name": "direction",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 3,
+    "fields": {
+        "name": "professeur",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 4,
+    "fields": {
+        "name": "educateur",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 5,
+    "fields": {
+        "name": "coordonateur",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 6,
+    "fields": {
+        "name": "secretaire",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 7,
+    "fields": {
+        "name": "pms",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 8,
+    "fields": {
+        "name": "accueil",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 9,
+    "fields": {
+        "name": "coord1",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 10,
+    "fields": {
+        "name": "educ1",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 11,
+    "fields": {
+        "name": "coord2",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 12,
+    "fields": {
+        "name": "educ2",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 13,
+    "fields": {
+        "name": "coord3",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 14,
+    "fields": {
+        "name": "educ3",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 15,
+    "fields": {
+        "name": "coord4",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 16,
+    "fields": {
+        "name": "educ4",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 17,
+    "fields": {
+        "name": "coord5",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 18,
+    "fields": {
+        "name": "educ5",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 19,
+    "fields": {
+        "name": "coord6",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 20,
+    "fields": {
+        "name": "educ6",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 21,
+    "fields": {
+        "name": "coord7",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.group",
+    "pk": 22,
+    "fields": {
+        "name": "educ7",
+        "permissions": []
+    }
+},
+{
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+        "password": "pbkdf2_sha256$1000000$0RUNrnFklTHEaR3iBpqSRj$/HtqT47KLRc+O4W5g+u3bUFg9iNagzgykuE4Lpq/hh4=",
+        "last_login": "2026-11-30T09:51:05.086Z",
+        "is_superuser": true,
+        "username": "admin",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2017-10-09T10:03:33Z",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "auth.user",
+    "pk": 137,
+    "fields": {
+        "password": "pbkdf2_sha256$150000$AJu5Au8H6uqt$BVaSfnE/PIMvBc4Y8ZEEW3tN0JdlB2fWhhYSaiRQaEA=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "director",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2020-05-24T15:02:27Z",
+        "groups": [
+            2
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "auth.user",
+    "pk": 138,
+    "fields": {
+        "password": "pbkdf2_sha256$150000$bzphR7VQ0GKF$UTeFtxyykNQI1prTP6yL3yC9OQyO+82DUeBQF20wx4E=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "coordonator",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2020-05-24T15:02:42Z",
+        "groups": [
+            9,
+            13,
+            11,
+            5
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "auth.user",
+    "pk": 139,
+    "fields": {
+        "password": "pbkdf2_sha256$150000$jMDz0KMsDieh$kTMhHrTodmXpy6a6CKBNO8i1ySsfBqd9fwWceikRZ9Q=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "educator",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2020-05-24T15:02:54Z",
+        "groups": [
+            18,
+            4,
+            20,
+            22
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "auth.user",
+    "pk": 140,
+    "fields": {
+        "password": "pbkdf2_sha256$150000$SkGhrfzlkrbM$Zuy5GEiNTNr4LwVHWWHs64aZUkLdF3B4qU8hiRdgFFw=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "teacher",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2020-05-24T15:03:07Z",
+        "groups": [
+            3
+        ],
+        "user_permissions": []
+    }
+},
+{
+    "model": "auth.user",
+    "pk": 141,
+    "fields": {
+        "password": "pbkdf2_sha256$150000$ZTySiGkrt2b5$IRX31JAC1ynkQEmqTJU3fg64GnCdnYWFZld9DuS41U8=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "student",
+        "first_name": "",
+        "last_name": "",
+        "email": "",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2020-05-24T15:32:08Z",
+        "groups": [],
+        "user_permissions": []
+    }
 }
 ]

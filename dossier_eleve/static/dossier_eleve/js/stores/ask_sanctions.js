@@ -33,9 +33,9 @@ export const askSanctionsStore = defineStore("askSanctionsStore", {
             {
                 filterType: "scholar_year",
 
-                tag: currentYear,
+                tag: current_scholar_year.label,
 
-                value: currentYear,
+                value: current_scholar_year.id,
             },
             {
                 filterType: "activate_own_classes",

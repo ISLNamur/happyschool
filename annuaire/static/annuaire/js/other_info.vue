@@ -314,7 +314,7 @@ export default {
             apps.push("infirmerie");
         }
         if (userMenu.apps.find(a => a.app == "lateness")) {
-            promises.push(axios.get(`/lateness/api/lateness/?ordering=-datetime_creation&student__matricule=${this.$route.params.matricule}&scholar_year=${getCurrentScholarYear()}`));
+            promises.push(axios.get(`/lateness/api/lateness/?ordering=-datetime_creation&student__matricule=${this.$route.params.matricule}&scholar_year=${getCurrentScholarYear().id}`));
             apps.push("lateness");
         }
         Promise.all(promises)
