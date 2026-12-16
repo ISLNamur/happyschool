@@ -85,7 +85,7 @@ class GetAllTeachingTest(TestCase):
 
     def test_get_all_teaching(self):
         teachings = get_all_teachings()
-        self.assertListEqual(teachings, ["secondaire", "primaire"])
+        self.assertListEqual(teachings, ["primaire", "secondaire"])
 
 
 class PeopleTest(TestCase):

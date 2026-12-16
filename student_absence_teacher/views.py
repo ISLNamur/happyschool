@@ -219,9 +219,12 @@ class StudentAbsenceEducFilter(BaseFilters):
             user=self.request.user,
         )
         resp = ResponsibleModel.objects.get(user=self.request.user)
+        today = datetime.datetime.now().date()
         return queryset.filter(
             student__studentlevelmodel__classe__in=classes,
             student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            student__studentlevelmodel__date_start__lte=today,
+            student__studentlevelmodel__date_end__gte=today,
         )
 
     def activate_no_justification_by(self, queryset, name, value):
@@ -475,9 +478,12 @@ class OverviewAPI(APIView):
         counts = {"classe": classe.compact_str, "classe__id": classe.id}
 
         resp = ResponsibleModel.objects.get(user=self.request.user)
+        today = datetime.datetime.now().date()
         teacher_abs = StudentAbsenceTeacherModel.objects.filter(
             student__studentlevelmodel__classe=classe,
             student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            student__studentlevelmodel__date_start__lte=today,
+            student__studentlevelmodel__date_end__gte=today,
             date_absence=date,
         )
         for period in periods:
@@ -505,15 +511,20 @@ class OverviewAPI(APIView):
         counts = {"classe": classe.compact_str, "classe__id": classe.id}
 
         resp = ResponsibleModel.objects.get(user=self.request.user)
+        today = datetime.datetime.now().date()
         teacher_attendance = StudentAbsenceTeacherModel.objects.filter(
             date_absence=date,
             student__studentlevelmodel__classe=classe,
             student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            student__studentlevelmodel__date_start__lte=today,
+            student__studentlevelmodel__date_end__gte=today,
         )
         educ_attendance_day = StudentAbsenceEducModel.objects.filter(
             date_absence=date,
             student__studentlevelmodel__classe=classe,
             student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            student__studentlevelmodel__date_start__lte=today,
+            student__studentlevelmodel__date_end__gte=today,
         )
 
         for period in PeriodModel.objects.all():
@@ -562,6 +573,7 @@ class OverviewAPI(APIView):
 
         if point_of_view == "teacher":
             periods = PeriodModel.objects.order_by("start")
+            today = datetime.datetime.now().date()
             count_by_classe_by_period = [
                 self._extract_count_from_teacher(
                     c,
@@ -572,6 +584,8 @@ class OverviewAPI(APIView):
                         date_absence=date,
                         student__studentlevelmodel__classe=c,
                         student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                        student__studentlevelmodel__date_start__lte=today,
+                        student__studentlevelmodel__date_end__gte=today,
                     )
                     .values("period", "status")
                     .annotate(Count("id")),
@@ -585,6 +599,7 @@ class OverviewAPI(APIView):
         elif point_of_view == "educator":
 
             periods = PeriodEducModel.objects.order_by("start")
+            today = datetime.datetime.now().date()
             count_by_classe_by_period = [
                 self._extract_count_from_educator(
                     c,
@@ -592,6 +607,8 @@ class OverviewAPI(APIView):
                         date_absence=date,
                         student__studentlevelmodel__classe=c,
                         student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                        student__studentlevelmodel__date_start__lte=today,
+                        student__studentlevelmodel__date_end__gte=today,
                     )
                     .values("period", "status")
                     .annotate(Count("id")),
@@ -626,10 +643,13 @@ class ExportAbsencesAPI(APIView):
 
     def get(self, request, document="pdf", date_from=None, date_to=None, format=None):
         resp = ResponsibleModel.objects.get(user=self.request.user)
+        today = datetime.datetime.now().date()
         absences = StudentAbsenceTeacherModel.objects.filter(
             date_absence__gte=date_from,
             date_absence__lte=date_to,
             student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            student__studentlevelmodel__date_start__lte=today,
+            student__studentlevelmodel__date_end__gte=today,
         ).exclude(status=StudentAbsenceTeacherModel.PRESENCE)
 
         # If user cannot see list (overview), only show own absences.
@@ -646,6 +666,8 @@ class ExportAbsencesAPI(APIView):
             absences = absences.filter(
                 student__studentlevelmodel__classe__id__in=classes,
                 student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                student__studentlevelmodel__date_start__lte=today,
+                student__studentlevelmodel__date_end__gte=today,
             )
 
         absences = absences.order_by(
@@ -1206,11 +1228,14 @@ class MassiveAttendanceAPI(APIView):
 
         # Get students already registered.
         resp = ResponsibleModel.objects.get(user=self.request.user)
+        today = datetime.datetime.now().date()
         recorded_students = StudentAbsenceEducModel.objects.filter(
             period__id=period_id,
             date_absence=date,
             student__studentlevelmodel__classe__id=class_id,
             student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            student__studentlevelmodel__date_start__lte=today,
+            student__studentlevelmodel__date_end__gte=today,
         ).values_list("student__matricule", flat=True)
 
         # Get all the other students from the class.
@@ -1293,9 +1318,12 @@ class TopExclusionsAPI(APIView):
                 tenure_class_only=True,
                 educ_by_years="both",
             ).values_list("id")
+            today = datetime.datetime.now().date()
             student_exclusions = student_exclusions.filter(
                 student__studentlevelmodel__classe__id__in=classes,
                 student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                student__studentlevelmodel__date_start__lte=today,
+                student__studentlevelmodel__date_end__gte=today,
             )
 
         top_list = (

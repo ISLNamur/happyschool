@@ -136,12 +136,21 @@ class CourseScheduleAdmin(admin.ModelAdmin):
 
 
 class StudentLevelAdmin(admin.ModelAdmin):
-    list_display = ["student__matricule", "student__last_name", "student__first_name", "classe"]
+    list_display = [
+        "student__matricule",
+        "student__last_name",
+        "student__first_name",
+        "classe",
+        "scholar_year",
+    ]
+    list_filter = ["scholar_year", "classe"]
     search_fields = ["student__last_name", "student__first_name"]
+    raw_id_fields = ["student"]
 
 
 class StudentLevelCourseAdmin(admin.ModelAdmin):
     list_display = ["student_level", "course", "date_start", "date_end"]
+    raw_id_fields = ["student_level", "course"]
 
 
 admin.site.register(StudentModel, StudentCoreAdmin)

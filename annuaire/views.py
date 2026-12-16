@@ -19,7 +19,7 @@
 
 import json
 import xlsxwriter
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
 
 from PyPDF2 import PdfWriter
 from io import BytesIO
@@ -178,13 +178,14 @@ def search_people(
     truncate_limit = 50
 
     # Check if user can see inactive people. Otherwise revert boolean parameter.
-    if active == False:
+    if not active:
         annuaire_settings = get_settings()
         if not annuaire_settings.can_see_inactives.all().intersection(user.groups.all()):
             active = True
 
     people = []
     if people_type == "all":
+
         classe_years = (
             get_classes(teachings, check_access=True, user=user) if check_access else None
         )
@@ -204,7 +205,6 @@ def search_people(
                     result["responsible"][0][: truncate_limit / 2], many=True
                 ).data
             )
-
     if people_type == "student":
         classe_years = (
             get_classes(
@@ -217,6 +217,7 @@ def search_people(
             if check_access
             else None
         )
+
         if query == "everybody":
             students = StudentModel.objects.all()
             if active:
@@ -378,9 +379,12 @@ class StudentGivenCourseAPI(APIView):
         try:
             given_course = GivenCourseModel.objects.get(id=given_course_id)
             scholar_year = get_current_scholar_year()
+            today = datetime.datetime.now().date()
             students = StudentModel.objects.filter(
                 studentlevelmodel__studentlevelcoursemodel__course=given_course,
                 studentlevelmodel__scholar_year=scholar_year,
+                student__studentlevelmodel__date_start__lte=today,
+                student__studentlevelmodel__date_end__gte=today,
             ).order_by("last_name", "first_name")
             serializer = StudentSerializer(students, many=True)
             return Response(serializer.data)
@@ -423,8 +427,11 @@ class StudentInfoViewSet(ReadOnlyModelViewSet):
             self.request.user.groups.all()
         ):
             resp = ResponsibleModel.objects.get(user=self.request.user)
+            now = datetime.now().date()
             queryset = queryset.filter(
-                studentlevelmodel__scholar_year=resp.last_scholar_year_access
+                studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                studentlevelmodel__date_start__lte=now,
+                studentlevelmodel__date_end__gte=now,
             )
 
         return queryset
@@ -470,8 +477,11 @@ class StudentGeneralInfoViewSet(ReadOnlyModelViewSet):
             self.request.user.groups.all()
         ):
             resp = ResponsibleModel.objects.get(user=self.request.user)
+            today = datetime.now().date()
             queryset = queryset.filter(
-                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                student__studentlevelmodel__date_start__lte=today,
+                student__studentlevelmodel__date_end__gte=today,
             )
 
         return queryset
@@ -506,8 +516,11 @@ class StudentContactInfoViewSet(ReadOnlyModelViewSet):
             self.request.user.groups.all()
         ):
             resp = ResponsibleModel.objects.get(user=self.request.user)
+            today = datetime.datetime.now().date()
             queryset = queryset.filter(
-                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access
+                student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                student__studentlevelmodel__date_start__lte=today,
+                student__studentlevelmodel__date_end__gte=today,
             )
 
         return queryset
@@ -618,8 +631,13 @@ class ClasseListPDF(WeasyTemplateView, LoginRequiredMixin):
             context["classe"] = None
             return context
 
+        resp = ResponsibleModel.objects.get(user=self.request.user)
+        today = datetime.now().date()
         context["students"] = StudentModel.objects.filter(
-            studentlevelmodel__classe=classe
+            studentlevelmodel__classe=classe,
+            studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+            studentlevelmodel__date_start__lte=today,
+            studentlevelmodel__date_end__gte=today,
         ).order_by("last_name", "first_name")
         context["students_numb"] = len(context["students"])
         context["tenures"] = ResponsibleModel.objects.filter(tenure=classe)

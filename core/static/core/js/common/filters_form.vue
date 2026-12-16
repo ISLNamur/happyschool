@@ -331,7 +331,7 @@ export default {
             } else if (this.filterType === "student") {
                 const data = {
                     query: search,
-                    people_type: "student",
+                    people: "student",
                     teachings: this.storeState.settings.teachings,
                     check_access: false,
                     active: false,

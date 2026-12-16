@@ -467,9 +467,12 @@ class TopLatenessAPI(APIView):
                 educ_by_years="both",
             ).values_list("id")
             resp = ResponsibleModel.objects.get(user=self.request.user)
+            today = datetime.datetime.now().today()
             latenesses = latenesses.filter(
                 student__studentlevelmodel__classe__id__in=classes,
                 student__studentlevelmodel__scholar_year=resp.last_scholar_year_access,
+                student__studentlevelmodel__date_start__lte=today,
+                student__studentlvelmodel__date_end__gte=today,
             )
         top_list = (
             latenesses.values("student")

@@ -17,6 +17,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with HappySchool.  If not, see <http://www.gnu.org/licenses/>.
 
+import datetime
 import itertools
 from unidecode import unidecode
 from typing import Union
@@ -250,9 +251,17 @@ class People:
             StudentModel, name=name, teaching=teaching, active=active
         )[0]
 
-        if isinstance(classes, QuerySet):
-            if active:
-                students = students.filter(studentlevelmodel__classe__in=classes)
+        if active:
+            today = datetime.datetime.now().date()
+            students = students.filter(
+                studentlevelmodel__date_start__lte=today,
+                studentlevelmodel__date_end__gte=today,
+            )
+
+        if active and isinstance(classes, QuerySet):
+            students = students.filter(
+                studentlevelmodel__classe__id__in=classes.values_list("id"),
+            )
 
         return students.distinct()
 
@@ -331,7 +340,10 @@ class People:
             )
 
         scholar_year = get_current_scholar_year()
-        students = StudentLevelModel.objects.filter(scholar_year=scholar_year)
+        now = datetime.datetime.now().date()
+        students = StudentLevelModel.objects.filter(
+            scholar_year=scholar_year, date_start__lte=now, date_end__gte=now
+        )
 
         students = students.filter(classe__in=classes)
         return StudentModel.objects.filter(studentlevelmodel__in=students).order_by(
@@ -538,21 +550,36 @@ def get_students_from_teacher(resp: ResponsibleModel) -> QuerySet:
         return StudentModel.objects.none()
 
     stud_teach_rel = get_core_settings().student_teacher_relationship
+    now = datetime.datetime.now().date()
 
     if stud_teach_rel == CoreSettingsModel.BY_CLASSES:
         classes = resp.classe.values_list("id").union(resp.tenure.values_list("id"))
-        return StudentModel.objects.filter(studentlevelmodel__classe__in=classes)
+        return StudentModel.objects.filter(
+            studentlevelmodel__classe__in=classes,
+            studentlevelmodel__date_start__lte=now,
+            studentlevelmodel__date_end__gte=now,
+        )
     elif stud_teach_rel == CoreSettingsModel.BY_COURSES:
         courses = resp.courses.values_list("id")
         return StudentModel.objects.filter(
-            studentlevelmodel__studentlevelcoursemodel__course__id__in=courses
+            studentlevelmodel__studentlevelcoursemodel__course__id__in=courses,
+            studentlevelmodel__date_start__lte=now,
+            studentlevelmodel__date_end__gte=now,
         )
     elif stud_teach_rel == CoreSettingsModel.BY_CLASSES_COURSES:
         classes = resp.classe.values_list("id").union(resp.tenure.values_list("id"))
         courses = resp.courses.values_list("id")
         return StudentModel.objects.filter(
-            Q(studentlevelmodel__classe__in=classes)
-            | Q(studentlevelmodel__studentlevelcoursemodel__course__id__in=courses)
+            Q(
+                studentlevelmodel__classe__in=classes,
+                studentlevelmodel__date_start__lte=now,
+                studentlevelmodel__date_end__gte=now,
+            )
+            | Q(
+                studentlevelmodel__studentlevelcoursemodel__course__id__in=courses,
+                studentlevelmodel__date_start__lte=now,
+                studentlevelmodel__date_end__gte=now,
+            )
         ).distinct()
 
     return StudentModel.objects.none()

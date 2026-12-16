@@ -69,6 +69,9 @@ class ScholarYearModel(models.Model):
     date_start = models.DateField(default=default_scholar_year_start)
     date_end = models.DateField(default=default_scholar_year_end)
 
+    class Meta:
+        ordering = ["-label"]
+
     def __str__(self):
         return f"{self.label}"
 
@@ -138,6 +141,9 @@ class CoreSettingsModel(models.Model):
 class TeachingModel(models.Model):
     display_name = models.CharField(max_length=100)
     name = models.CharField(max_length=100, help_text="Nom simple pour la programmation.")
+
+    class Meta:
+        ordering = ["name"]
 
     def __str__(self):
         return "%s (%s)" % (self.display_name, self.name)

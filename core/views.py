@@ -24,6 +24,7 @@ import os
 import calendar
 import itertools
 import copy
+import datetime
 
 from datetime import date, timedelta
 
@@ -154,7 +155,12 @@ class BaseFilters(filters.FilterSet):
             return queryset.none()
 
         try:
-            scholar_year = ScholarYearModel.objects.get(id=value)
+            resp = ResponsibleModel.objects.get(user=self.request.user)
+            # Get Scholar Year and ensure user has access.
+            scholar_year = ScholarYearModel.objects.get(
+                id=value, label__lte=resp.last_scholar_year_access
+            )
+
         except ObjectDoesNotExist:
             return queryset.none()
 
@@ -172,9 +178,16 @@ class BaseFilters(filters.FilterSet):
             return queryset
 
         classe = value.split(",") if "," in value else [value]
+        now = datetime.datetime.now().date()
         query_filter = Q()
         for c in classe:
-            current_filter = Q(**{self.student_field + "__studentlevelmodel__classe__year": c[0]})
+            current_filter = Q(
+                **{
+                    self.student_field + "__studentlevelmodel__classe__year": c[0],
+                    self.student_field + "__studentlevelmodel__date_start__lte": now,
+                    self.student_field + "__studentlevelmodel__date_end__gte": now,
+                }
+            )
             if len(c) > 1:
                 current_filter = current_filter & Q(
                     **{
@@ -189,10 +202,11 @@ class BaseFilters(filters.FilterSet):
         if not value:
             return queryset
 
-        resp = ResponsibleModel.objects.get(user=self.request.user)
+        now = datetime.datetime.now().date()
         return queryset.filter(
             **{
-                f"{self.student_field}__studentlevelmodel__scholar_year": resp.last_scholar_year_access,
+                f"{self.student_field}__studentlevelmodel__date_start__lte": now,
+                f"{self.student_field}__studentlevelmodel__date_end__gte": now,
                 f"{self.student_field}__studentlevelmodel__classe__id": value,
             }
         )
@@ -256,9 +270,13 @@ class BaseFilters(filters.FilterSet):
             educ_by_years="both",
         ).order_by("year", "letter")
 
+        now = datetime.datetime.now().date()
+
         return queryset.filter(
             **{
                 f"{self.student_field}__studentlevelmodel__classe__id__in": [c.id for c in classes],
+                f"{self.student_field}__studentlevelmodel__date_start__lte": now,
+                f"{self.student_field}__studentlevelmodel__date_end__gte": now,
                 f"{self.student_field}__studentlevelmodel__scholar_year": resp.last_scholar_year_access,
             }
         )
@@ -325,6 +343,7 @@ class BaseModelViewSet(ModelViewSet):
             stud_teach_rel = get_core_settings().student_teacher_relationship
             try:
                 responsible = ResponsibleModel.objects.get(user=self.request.user)
+                today = timezone.now().date()
 
                 if stud_teach_rel == CoreSettingsModel.BY_CLASSES or self.is_only_tenure():
                     teachings = responsible.teaching.all()
@@ -336,14 +355,12 @@ class BaseModelViewSet(ModelViewSet):
                     ).values_list("id")
 
                     try:
-                        # Select allowed scholar_year.
-                        queryset = self.queryset.filter(
-                            student__studentlevelmodel__scholar_year__label__lte=responsible.last_scholar_year_access.label,
-                        )
                         # Filter student that have a classe in the responsible last scholar year.
-                        queryset = queryset.filter(
+                        queryset = self.queryset.filter(
                             student__studentlevelmodel__classe__id__in=classes,
                             student__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                            student__studentlevelmodel__date_start__lte=today,
+                            student__studentlevelmodel__date_end__gte=today,
                         ).distinct()
 
                     except FieldError:
@@ -355,6 +372,8 @@ class BaseModelViewSet(ModelViewSet):
                         queryset = queryset.filter(
                             matricule__studentlevelmodel__classe__id__in=classes,
                             matricule__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                            matricule__studentlevelmodel__date_start__lte=today,
+                            matricule__studentlevelmodel__date_end__gte=today,
                         ).distinct()
                         warnings.warn(
                             "Use *student* as field name instead of matricule", DeprecationWarning
@@ -368,6 +387,8 @@ class BaseModelViewSet(ModelViewSet):
                         queryset = queryset.filter(
                             student__studentlevelmodel__studentlevelcoursemodel__course__in=responsible.courses.all(),
                             student__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                            student__studentlevelmodel__date_start__lte=today,
+                            student__studentlevelmodel__date_end__gte=today,
                         ).distinct()
                     except FieldError:
                         # Select allowed scholar_year.
@@ -377,6 +398,8 @@ class BaseModelViewSet(ModelViewSet):
                         queryset = queryset.filter(
                             matricule__studentlevelmodel__studentlevelcoursemodel__course__in=responsible.courses.all(),
                             matricule__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                            matricule__studentlevelmodel__date_start__lte=today,
+                            matricule__studentlevelmodel__date_end__gte=today,
                         ).distinct()
                         warnings.warn(
                             "Use *student* as field name instead of matricule", DeprecationWarning
@@ -398,10 +421,14 @@ class BaseModelViewSet(ModelViewSet):
                             Q(
                                 student__studentlevelmodel__classe__id__in=classes,
                                 student__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                                student__studentlevelmodel__date_start__lte=today,
+                                student__studentlevelmodel__date_end__gte=today,
                             )
                             | Q(
                                 student__studentlevelmodel__studentlevelcoursemodel__course__in=responsible.courses.all(),
                                 student__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                                student__studentlevelmodel__date_start__lte=today,
+                                student__studentlevelmodel__date_end__gte=today,
                             )
                         ).distinct()
                     except FieldError:
@@ -412,10 +439,14 @@ class BaseModelViewSet(ModelViewSet):
                             Q(
                                 matricule__studentlevelmodel__classe__id__in=classes,
                                 matricule__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                                matricule__studentlevelmodel__date_start__lte=today,
+                                matricule__studentlevelmodel__date_end__gte=today,
                             )
                             | Q(
                                 matricule__studentlevelmodel__studentlevelcoursemodel__course__in=responsible.courses.all(),
                                 matricule__studentlevelmodel__scholar_year=responsible.last_scholar_year_access,
+                                matricule__studentlevelmodel__date_start__lte=today,
+                                matricule__studentlevelmodel__date_end__gte=today,
                             )
                         ).distinct()
                         warnings.warn(
@@ -749,10 +780,13 @@ class BirthdayAPI(APIView):
         today = timezone.now()
         if people == "student":
             scholar_year = get_current_scholar_year()
+            today = datetime.datetime.now().date()
             students = StudentModel.objects.filter(
                 additionalstudentinfo__birth_date__month=today.month,
                 additionalstudentinfo__birth_date__day=today.day,
                 studentlevelmodel__scholar_year=scholar_year,
+                studentlevelmodel__date_start__lte=today,
+                studentlevelmodel__date_end__gte=today,
             ).order_by("teaching")
             students = students.values_list(
                 "last_name",
